@@ -13,6 +13,7 @@ import 'package:opennutritracker/core/styles/dimens.dart';
 import 'package:opennutritracker/core/utils/calc/unit_calc.dart';
 import 'package:opennutritracker/core/utils/energy_display.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
+import 'package:opennutritracker/features/hu_steps/presentation/steps_widgets.dart';
 import 'package:opennutritracker/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:opennutritracker/features/profile/presentation/widgets/set_weight_dialog.dart';
 import 'package:opennutritracker/features/profile/presentation/widgets/weight_trend_chart.dart';
@@ -87,6 +88,7 @@ class _TrendsView extends StatelessWidget {
               usesImperialUnits: state.usesImperialFoodUnits,
             ),
             const SizedBox(height: Dimens.spacing16),
+            StepsTrendCard(rangeDays: state.windowDays),
             _WeightCard(
               entries: state.weight,
               bodyWeightUnit: state.bodyWeightUnit,

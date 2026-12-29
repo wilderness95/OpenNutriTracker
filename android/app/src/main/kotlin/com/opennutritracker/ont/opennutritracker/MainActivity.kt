@@ -1,12 +1,16 @@
 package com.opennutritracker.ont.opennutritracker
 
 import android.app.LocaleManager
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Build
 import android.os.LocaleList
+import androidx.health.connect.client.HealthConnectClient
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,6 +25,7 @@ class MainActivity : FlutterFragmentActivity() {
     private val localeChannelName = "com.opennutritracker/locale"
     private val healthRationaleChannelName = "com.opennutritracker/health_rationale"
     private val healthConnectChannelName = "com.opennutritracker/health_connect"
+    private val stepsChannelName = "com.opennutritracker/steps"
 
     /**
      * Scope for the Health Connect reads, which are suspend functions.
@@ -109,6 +114,9 @@ class MainActivity : FlutterFragmentActivity() {
                 }
             }
 
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, stepsChannelName)
+            .setMethodCallHandler(::onStepsCall)
+
         // Keeps the app's own language picker and Android's per-app language
         // picker (Settings -> Apps -> OpenNutriTracker -> Language) telling
         // the same story. Without this the OS picker is visible but inert for
@@ -132,6 +140,36 @@ class MainActivity : FlutterFragmentActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    /** Step totals; see [HealthConnectStepsReader]. */
+    private fun onStepsCall(call: MethodCall, result: MethodChannel.Result) {
+        when (call.method) {
+            "hasPermission" -> answerFromHealthConnect(result) {
+                HealthConnectStepsReader.hasPermission(applicationContext)
+            }
+            "readDailySteps" -> answerFromHealthConnect(result) {
+                HealthConnectStepsReader.readDailySteps(
+                    applicationContext,
+                    LocalDate.parse(call.argument<String>("from")!!),
+                    LocalDate.parse(call.argument<String>("toExclusive")!!),
+                )
+            }
+            "readStepsBetween" -> answerFromHealthConnect(result) {
+                HealthConnectStepsReader.readStepsBetween(
+                    applicationContext,
+                    call.argument<Number>("fromMillis")!!.toLong(),
+                    call.argument<Number>("toMillis")!!.toLong(),
+                )
+            }
+            "openHealthConnect" -> try {
+                startActivity(Intent(HealthConnectClient.ACTION_HEALTH_CONNECT_SETTINGS))
+                result.success(true)
+            } catch (e: ActivityNotFoundException) {
+                result.success(false)
+            }
+            else -> result.notImplemented()
+        }
     }
 
     /**

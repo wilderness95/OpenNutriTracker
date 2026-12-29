@@ -11,11 +11,30 @@ Ez a [simonoppowa/OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTrac
 | Android-azonosító | `com.opennutritracker.ont.opennutritracker` | `io.github.wilderness95.kalorianaplo` |
 | Platform | Android, iOS | csak Android |
 | Alapétel-adatbázis | a projekt saját Supabase szervere | alapból kikapcsolva, mert a kulcsa nem nyilvános |
+| Lépésszám | nincs | napi lépések a Health Connectből (kezdőképernyő, napló, trendek) |
+| Termékkeresés | az eszköz országát részesíti előnyben | választható ország, „Csak magyar termékek” szűrő |
 | Hibajelentés, forráskód link | eredeti projekt | ez a repó |
 | CI | áruházi kiadás, Weblate | `Fork CI`: elemzés, tesztek, APK |
 
 A Kotlin-csomagnevek (`namespace`) szándékosan az eredetiek, hogy a frissítések ütközés nélkül behúzhatók legyenek.
 Ugyanezért a fork saját kódja külön mappákba kerül: `lib/features/hu_*`, `assets/fork_icon`.
+
+## Lépésszám
+
+Beállítások → Health Connect → *Lépésszám szinkronizálása*. Alapból ki van kapcsolva, és a `READ_STEPS` engedélyt csak
+bekapcsoláskor kéri. Az eredeti app a Google Play szabályai miatt vette ki ezt az engedélyt; ez a fork nem kerül fel oda.
+
+- Az app a Health Connect napi összesítését olvassa, így a telefon és az óra lépései nem adódnak össze kétszer.
+- Első alkalommal az utolsó 30 nap jön át, utána az app minden megnyitásakor az új lépések.
+- A lépések alapból **nem** növelik a kalóriakeretet, mert az aktivitási szint már számol velük. Külön kapcsolóval a szint
+  feletti lépések beszámíthatók (5000 / 7500 / 10 000 / 12 500 lépés felett, a négy szint sorrendjében). Az importált
+  edzések közben megtett lépések ilyenkor kimaradnak.
+- A JSON-export a `hu_steps.json` fájlban viszi a lépéseket és a napi célt. Az eredeti app ezt a fájlt figyelmen kívül hagyja.
+
+## Mit küld el az app
+
+Mint az eredeti, plusz egy dolog: bekapcsolt „Csak magyar termékek” szűrőnél a keresés mellé a kiválasztott ország is
+elmegy az Open Food Factsnek. Kikapcsolva az ország nem hagyja el a telefont. A lépésszám soha.
 
 ## Kiadás
 

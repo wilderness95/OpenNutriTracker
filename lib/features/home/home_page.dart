@@ -30,6 +30,8 @@ import 'package:opennutritracker/features/home/presentation/widgets/fasting_home
 import 'package:opennutritracker/features/home/presentation/widgets/quick_water_widget.dart';
 import 'package:opennutritracker/core/domain/entity/body_weight_unit_entity.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/quick_weight_widget.dart';
+import 'package:opennutritracker/features/hu_steps/presentation/steps_cubit.dart';
+import 'package:opennutritracker/features/hu_steps/presentation/steps_widgets.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
 class HomePage extends StatefulWidget {
@@ -197,6 +199,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     waterGoalMl: waterGoalMl,
                     usesImperialUnits: usesImperialUnits,
                   ),
+                  const QuickStepsWidget(),
                 ],
               ),
             ),
@@ -559,6 +562,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   /// waiting on this and nowhere to show an error.
   Future<void> _importHealthWorkouts() async {
     final imported = await locator<ImportWorkoutsUsecase>().importIfDue();
+    // After the workouts: steps taken during one earn no calories twice.
+    if (locator.isRegistered<StepsCubit>()) {
+      unawaited(locator<StepsCubit>().refresh());
+    }
     if (imported == 0 || !mounted) return;
     _homeBloc.add(const LoadItemsEvent());
     locator<DiaryBloc>().add(const LoadDiaryYearEvent());

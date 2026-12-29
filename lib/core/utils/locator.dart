@@ -92,6 +92,7 @@ import 'package:opennutritracker/core/utils/daily_reminder_scheduler.dart';
 import 'package:opennutritracker/core/utils/notification_service.dart';
 import 'package:opennutritracker/core/utils/profile_bootstrap.dart';
 import 'package:opennutritracker/core/utils/ont_image_cache_manager.dart';
+import 'package:opennutritracker/core/utils/reload_diary_and_trends.dart';
 import 'package:opennutritracker/core/utils/secure_app_storage_provider.dart';
 import 'package:opennutritracker/core/utils/widget/calorie_widget_writer.dart';
 import 'package:opennutritracker/features/activity_detail/presentation/bloc/activity_detail_bloc.dart';
@@ -124,6 +125,11 @@ import 'package:opennutritracker/features/fasting/presentation/bloc/fasting_bloc
 import 'package:opennutritracker/features/hu_food/data/disabled_sp_food_data_source.dart';
 import 'package:opennutritracker/features/hu_food/data/food_backend_config.dart';
 import 'package:opennutritracker/features/hu_food/data/food_country_store.dart';
+import 'package:opennutritracker/features/hu_steps/data/steps_health_source.dart';
+import 'package:opennutritracker/features/hu_steps/data/steps_store.dart';
+import 'package:opennutritracker/features/hu_steps/domain/step_credit_writer.dart';
+import 'package:opennutritracker/features/hu_steps/domain/sync_steps_usecase.dart';
+import 'package:opennutritracker/features/hu_steps/presentation/steps_cubit.dart';
 import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart';
 import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_detail_bloc.dart';
 import 'package:opennutritracker/features/onboarding/presentation/bloc/onboarding_bloc.dart';
@@ -210,6 +216,7 @@ Future<void> initLocator() async {
       locator<AiCredentialStorage>(),
       calorieWidgetStore: locator<CalorieWidgetStore>(),
       forgetTipRecord: () => locator<TipJarCubit>().forgetTip(),
+      clearStepRecords: () => locator<StepsStore>().clear(),
     ),
   );
 
@@ -579,6 +586,7 @@ Future<void> initLocator() async {
       locator(),
       locator(),
       locator(),
+      stepsStore: locator(),
     ),
   );
   locator.registerLazySingleton(
@@ -591,6 +599,7 @@ Future<void> initLocator() async {
       locator(),
       locator(),
       locator(),
+      stepsStore: locator(),
       restoreTrackedDays:
           (
             write, {
@@ -745,7 +754,32 @@ Future<void> initLocator() async {
   final healthService = await createHealthService();
   locator.registerLazySingleton<HealthService>(() => healthService);
 
-  // Fork: food search country.
+  // Fork: step counter and food search country.
+  locator.registerLazySingleton<StepsStore>(() => StepsStore(hiveDBProvider));
+  locator.registerLazySingleton<StepsHealthSource>(
+    () => HealthConnectStepsSource(),
+  );
+  locator.registerLazySingleton<SyncStepsUsecase>(
+    () => SyncStepsUsecase(
+      locator(),
+      locator(),
+      StepCreditWriter(locator(), locator(), locator(), locator()),
+      locator(),
+    ),
+  );
+  locator.registerLazySingleton<StepsCubit>(
+    () => StepsCubit(
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      hiveDBProvider,
+      () {
+        locator<HomeBloc>().add(const LoadItemsEvent());
+        reloadDiaryAndTrends();
+      },
+    ),
+  );
   final foodCountryStore = FoodCountryStore(hiveDBProvider);
   locator.registerSingleton<FoodCountryStore>(foodCountryStore);
   await foodCountryStore.load();

@@ -70,6 +70,9 @@ class HiveDBProvider extends ChangeNotifier {
   // the app can enumerate and switch profiles before any one of them is
   // active.
   static const profileBoxName = 'ProfileBox';
+  // Fork: daily step totals and step settings (lib/features/hu_steps/).
+  // Opened on demand by StepsStore; listed below so it goes with its profile.
+  static const stepsBoxName = 'HuStepsBox';
   // #471: app-wide settings shared across every profile (theme, language,
   // units, notifications, anonymous-data consent, view preferences, ...).
   // Only the genuinely personal nutrition goals live in the per-profile
@@ -90,6 +93,7 @@ class HiveDBProvider extends ChangeNotifier {
     waterIntakeBoxName,
     fastingBoxName,
     favouriteMealBoxName,
+    stepsBoxName,
   ];
 
   // Global boxes — opened once, never closed on a profile switch.
@@ -125,6 +129,7 @@ class HiveDBProvider extends ChangeNotifier {
   bool _switching = false;
 
   String get activeProfileId => _activeProfileId;
+  String get activeBoxSuffix => _activeBoxSuffix;
 
   Box<ConfigDBO> get configBox => _requireBox(_configBox, configBoxName);
   Box<IntakeDBO> get intakeBox => _requireBox(_intakeBox, intakeBoxName);

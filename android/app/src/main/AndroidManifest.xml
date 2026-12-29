@@ -29,6 +29,10 @@
          Android now uses; iOS still reads body fat from HealthKit. -->
     <uses-permission android:name="android.permission.health.READ_EXERCISE"/>
     <uses-permission android:name="android.permission.health.READ_TOTAL_CALORIES_BURNED"/>
+    <!-- Fork: the step counter (lib/features/hu_steps/). Requested only when
+         step sync is switched on. Upstream dropped it for Google Play; this
+         fork is not published there. -->
+    <uses-permission android:name="android.permission.health.READ_STEPS"/>
 
     <!-- Provide required visibility configuration for API level 30 and above -->
     <queries>

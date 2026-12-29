@@ -23,6 +23,8 @@ import 'package:opennutritracker/core/utils/extensions.dart';
 import 'package:opennutritracker/core/utils/off_micronutrient_repair.dart';
 import 'package:opennutritracker/core/utils/tracked_day_lock.dart';
 import 'package:opennutritracker/core/utils/user_image_storage.dart';
+import 'package:opennutritracker/features/hu_steps/data/steps_store.dart';
+import 'package:opennutritracker/features/hu_steps/domain/steps_backup.dart';
 import 'package:opennutritracker/features/settings/domain/export_import_failure.dart';
 import 'package:opennutritracker/features/settings/domain/goal_settings_backup.dart';
 import 'package:opennutritracker/features/settings/domain/tracked_day_boundary_record.dart';
@@ -63,6 +65,9 @@ class ImportDataUsecase {
   /// Null only in tests that do not look at the rows' keys.
   final RestoreTrackedDays? _restoreTrackedDays;
 
+  /// Null only in tests that do not look at steps.
+  final StepsStore? _stepsStore;
+
   ImportDataUsecase(
     this._userActivityRepository,
     this._intakeRepository,
@@ -74,8 +79,10 @@ class ImportDataUsecase {
     this._favouriteMealRepository, {
     PickImportFile pickFile = _pickAnyFile,
     RestoreTrackedDays? restoreTrackedDays,
+    StepsStore? stepsStore,
   }) : _pickFile = pickFile,
-       _restoreTrackedDays = restoreTrackedDays;
+       _restoreTrackedDays = restoreTrackedDays,
+       _stepsStore = stepsStore;
 
   /// Imports user activity, intake, tracked day, and (optionally) recipe,
   /// weight log, Custom activity template, goal settings and favourites
@@ -168,6 +175,18 @@ class ImportDataUsecase {
             ),
           );
 
+    // Absent from upstream's own exports.
+    final stepsFile = archive.findFile(StepsBackup.jsonFileName);
+    final steps = stepsFile == null
+        ? null
+        : ExportImportFailure.guardSync(
+            ExportImportFailureReason.unreadableOrWrongFormat,
+            'Could not parse ${stepsFile.name}',
+            () => StepsBackup.fromJson(
+              _decodeFinite(utf8.decode(stepsFile.content as List<int>)),
+            ),
+          );
+
     final keyedBy = _decodeBoundary(
       archive.findFile(TrackedDayBoundaryRecord.jsonFileName),
       TrackedDayBoundaryRecord.fromJson,
@@ -205,6 +224,9 @@ class ImportDataUsecase {
           dailyWaterGoalMl: goalSettings.dailyWaterGoalMl,
         );
       }
+
+      final stepsStore = _stepsStore;
+      if (steps != null && stepsStore != null) await steps.restore(stepsStore);
 
       final recipeDir = await UserImageStorage.ensureDirectory(
         UserImageKind.recipe,
