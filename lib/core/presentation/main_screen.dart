@@ -8,9 +8,9 @@ import 'package:opennutritracker/core/utils/locator.dart';
 import 'package:opennutritracker/core/utils/meal_type_suggester.dart';
 import 'package:opennutritracker/core/utils/navigation_options.dart';
 import 'package:opennutritracker/features/diary/diary_page.dart';
-import 'package:opennutritracker/core/presentation/widgets/home_appbar.dart';
-import 'package:opennutritracker/features/home/home_page.dart';
 import 'package:opennutritracker/features/hu_flow/presentation/add_button.dart';
+import 'package:opennutritracker/features/hu_home/presentation/diary_day_request.dart';
+import 'package:opennutritracker/features/hu_home/presentation/hu_home_page.dart';
 import 'package:opennutritracker/core/presentation/widgets/main_appbar.dart';
 import 'package:opennutritracker/features/profile/profile_page.dart';
 import 'package:opennutritracker/features/trends/presentation/trends_page.dart';
@@ -103,13 +103,14 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   @override
   void didChangeDependencies() {
     _bodyPages = [
-      const HomePage(),
+      HuHomePage(onDayTapped: _openDiaryAt),
       const DiaryPage(),
       const TrendsPage(),
       const ProfilePage(),
     ];
     _appbarPages = [
-      const HomeAppbar(),
+      // Home brings its own title; this keeps the status bar as elsewhere.
+      AppBar(toolbarHeight: 0),
       MainAppbar(title: S.of(context).diaryLabel, iconData: Icons.book),
       MainAppbar(title: S.of(context).trendsLabel, iconData: Icons.insights),
       MainAppbar(title: S.of(context).youLabel, iconData: Icons.account_circle),
@@ -200,6 +201,11 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
     setState(() {
       _selectedPageIndex = selectedIndex;
     });
+  }
+
+  void _openDiaryAt(DateTime day) {
+    diaryDayRequest.value = day;
+    _setPage(1);
   }
 
   Future<void> _onFabPressed(BuildContext context) async {

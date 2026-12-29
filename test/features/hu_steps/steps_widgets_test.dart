@@ -129,17 +129,6 @@ void main() {
     }
   }
 
-  testWidgets('home shows no steps until sync is on, then steps and goal', (
-    tester,
-  ) async {
-    await pump(tester, const QuickStepsWidget());
-    expect(_byIdentifier('home-steps-chip'), findsNothing);
-
-    await tester.runAsync(cubit.enable);
-    await tester.pump();
-    expect(find.text('6\u00a0431 / 8\u00a0000 lépés'), findsOneWidget);
-  });
-
   testWidgets('the diary shows only days with a record', (tester) async {
     await tester.runAsync(cubit.enable);
     await pump(tester, StepsDayCard(day: today));
@@ -156,7 +145,6 @@ void main() {
       tester,
       Column(
         children: [
-          const QuickStepsWidget(),
           StepsDayCard(day: today),
           const StepsTrendCard(rangeDays: 7),
           const StepsSettingsSection(isAvailable: true),

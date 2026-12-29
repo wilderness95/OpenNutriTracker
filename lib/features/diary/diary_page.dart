@@ -18,6 +18,7 @@ import 'package:opennutritracker/features/diary/presentation/bloc/diary_bloc.dar
 import 'package:opennutritracker/features/diary/presentation/widgets/diary_table_calendar.dart';
 import 'package:opennutritracker/features/diary/presentation/widgets/day_info_widget.dart';
 import 'package:opennutritracker/features/hu_flow/presentation/swipe_to_delete.dart';
+import 'package:opennutritracker/features/hu_home/presentation/diary_day_request.dart';
 import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_detail_bloc.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
@@ -65,13 +66,22 @@ class _DiaryPageState extends State<DiaryPage> with WidgetsBindingObserver {
     _mealDetailBloc = locator<MealDetailBloc>();
     _activityDetailBloc = locator<ActivityDetailBloc>();
     if (_diaryBloc.state is DiaryLoadedState) _loadedToday = _currentDate;
+    diaryDayRequest.addListener(_openRequestedDay);
     super.initState();
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    diaryDayRequest.removeListener(_openRequestedDay);
     super.dispose();
+  }
+
+  void _openRequestedDay() {
+    final day = diaryDayRequest.value;
+    if (day == null) return;
+    _onDateSelected(day, const {});
+    diaryDayRequest.value = null;
   }
 
   @override

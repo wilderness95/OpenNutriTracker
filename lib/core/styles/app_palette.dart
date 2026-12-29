@@ -66,18 +66,19 @@ class AppPalette {
 
   static const dark = AppPalette(
     brightness: Brightness.dark,
-    canvas: Color(0xFF1B1A18),
-    surface: Color(0xFF252320),
-    surfaceMuted: Color(0xFF302D28),
-    border: Color(0xFF38352F),
+    // Deeper than upstream's, so the cards stand out more.
+    canvas: Color(0xFF151412),
+    surface: Color(0xFF211F1C),
+    surfaceMuted: Color(0xFF34312B),
+    border: Color(0xFF2D2A26),
     shadow: Color(0x33000000),
     accent: Color(0xFF34D08A),
     onAccent: Color(0xFF06281A),
     carbsColor: Color(0xFFF2B45A),
     fatColor: Color(0xFFFF937B),
     proteinColor: Color(0xFF49C9B8),
-    textStrong: Color(0xFFECE8E1),
-    textMuted: Color(0xFFA39E94),
+    textStrong: Color(0xFFF1EDE6),
+    textMuted: Color(0xFFA9A498),
   );
 
   /// Returns a copy with the accent swapped for [newAccent] (accent picker or a

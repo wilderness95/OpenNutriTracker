@@ -7,8 +7,6 @@ import 'package:opennutritracker/core/presentation/widgets/app_card.dart';
 import 'package:opennutritracker/core/styles/app_palette.dart';
 import 'package:opennutritracker/core/styles/dimens.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
-import 'package:opennutritracker/core/utils/navigation_options.dart';
-import 'package:opennutritracker/features/hu_flow/presentation/daily_goal_buzz.dart';
 import 'package:opennutritracker/features/hu_steps/presentation/steps_cubit.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
@@ -38,79 +36,6 @@ AppPalette _paletteOf(BuildContext context) =>
     Theme.of(context).brightness == Brightness.dark
     ? AppPalette.dark
     : AppPalette.light;
-
-/// Home: today's steps against the goal, beside the weight and water chips.
-class QuickStepsWidget extends StatelessWidget {
-  const QuickStepsWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) => StepsBuilder(
-    builder: (context, state) {
-      if (!state.enabled) return const SizedBox.shrink();
-      final palette = _paletteOf(context);
-      final reached = state.stepsToday >= state.goal;
-      return DailyGoalBuzz(
-        counts: [(now: state.stepsToday, goal: state.goal)],
-        child: Semantics(
-          identifier: 'home-steps-chip',
-          child: Material(
-            color: Colors.transparent,
-            borderRadius: Dimens.borderRadiusM,
-            child: InkWell(
-              borderRadius: Dimens.borderRadiusM,
-              onTap: () => Navigator.of(
-                context,
-              ).pushNamed(NavigationOptions.healthSyncRoute),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: Dimens.spacing12,
-                  vertical: Dimens.spacing8,
-                ),
-                decoration: BoxDecoration(
-                  color: palette.surface,
-                  borderRadius: Dimens.borderRadiusM,
-                  border: Border.all(
-                    color: palette.border,
-                    width: Dimens.hairline,
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      reached
-                          ? Icons.check_circle_rounded
-                          : Icons.directions_walk_rounded,
-                      size: 18,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                    const SizedBox(width: Dimens.spacing8),
-                    Flexible(
-                      child: Text(
-                        S
-                            .of(context)
-                            .stepsOfGoalLabel(
-                              formatSteps(context, state.stepsToday),
-                              formatSteps(context, state.goal),
-                            ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: palette.textStrong,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-    },
-  );
-}
 
 /// Diary: the selected day's steps. Nothing on a day without a record.
 class StepsDayCard extends StatelessWidget {

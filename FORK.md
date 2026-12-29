@@ -13,6 +13,7 @@ Ez a [simonoppowa/OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTrac
 | Alapétel-adatbázis | a projekt saját Supabase szervere | alapból kikapcsolva, mert a kulcsa nem nyilvános |
 | Lépésszám | nincs | napi lépések a Health Connectből (kezdőképernyő, napló, trendek) |
 | Termékkeresés | az eszköz országát részesíti előnyben | magyar terméktár a telefonon, választható ország, „Csak magyar termékek” szűrő |
+| Kezdőlap | gyűrű, gombok és négy külön lista egymás alatt | egy képernyőn a nap, lásd [Kezdőlap](#kezdőlap) |
 | Testméretek | nincs | 12 testrész centiben, céllal és grafikonnal |
 | Export | JSON és CSV, a profil, a víz és a böjt nélkül | teljes mentés, Excel és CSV |
 | Kezelés | menü nyílik a + gombra, törlés hosszú nyomásra, újratöltéskor töltőkarika | lásd [Gyorsabb kezelés](#gyorsabb-kezelés) |
@@ -60,10 +61,21 @@ Kódja: `lib/features/hu_flow/`. A meglévő fájlokban csak bekötések vannak.
   tevékenység és a recept is. Az eredeti menü a + hosszú nyomásával jön elő.
 - A kereső minden leütésre azonnal mutatja a telefonon lévő termékeket. Az internetes találatok ezek alá érkeznek, így nem
   ugrik el a sor az ujj alól. Az internetes keresés továbbra is csak a gépelés szünetében indul.
-- Balra húzásra törlődik a bejegyzés a kezdőképernyőn és a naplóban, 5 másodpercig visszavonható.
+- Balra húzásra törlődik a bejegyzés az étkezés oldalán és a naplóban, 5 másodpercig visszavonható.
 - A kezdőképernyő, a napló, a profil és a trendek újratöltés közben a képernyőn maradnak, a gyűrű és a sávok a régi értéktől
   mozdulnak az újig.
 - Finom rezgés naplózáskor, beolvasáskor és a napi cél (kalória, víz, lépés) elérésekor.
+
+## Kezdőlap
+
+Kódja: `lib/features/hu_home/`. A `main_screen.dart` az eredeti `HomePage` helyett ezt mutatja, ugyanarra a `HomeBloc`-ra építve.
+Az eredeti `lib/features/home/home_page.dart` és `dashboard_widget.dart` érintetlenül a helyén maradt, így a frissítések nem
+ütköznek benne. Ha az eredeti kezdőlap új funkciót kap, azt ide külön kell átvenni.
+
+- Felül az utolsó hét nap, napi gyűrűkkel; koppintásra a napló az adott napot nyitja. Mellette a sorozat: hány napja sikerül
+  egyhuzamban a cél közelében maradni (ugyanaz a szabály, mint a napló színeinél). A mai nap csak növelheti.
+- Egy sor egy étkezés. A sorra koppintva az étkezés oldala nyílik, az eredeti listával (szerkesztés, törlés, megosztás). Nyomva
+  tartott étel ott másik étkezésbe húzható.
 
 ## Testméretek
 

@@ -46,7 +46,7 @@ class QuickWeightWidget extends StatelessWidget {
         borderRadius: Dimens.borderRadiusM,
         child: InkWell(
           borderRadius: Dimens.borderRadiusM,
-          onTap: () => _showWeightDialog(context),
+          onTap: () => showWeightDialog(context),
           child: Container(
             padding: const EdgeInsets.symmetric(
               horizontal: Dimens.spacing12,
@@ -83,7 +83,7 @@ class QuickWeightWidget extends StatelessWidget {
     );
   }
 
-  Future<void> _showWeightDialog(BuildContext context) async {
+  Future<void> showWeightDialog(BuildContext context) async {
     final newKg = await showDialog<double>(
       context: context,
       builder: (context) => SetWeightDialog(

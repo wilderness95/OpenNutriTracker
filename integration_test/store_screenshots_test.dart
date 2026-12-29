@@ -14,7 +14,7 @@ import 'package:opennutritracker/core/utils/logger_config.dart';
 import 'package:opennutritracker/features/diary/diary_page.dart';
 import 'package:opennutritracker/features/diary/presentation/widgets/daily_nutrient_panel.dart';
 import 'package:opennutritracker/features/diary/presentation/widgets/diary_table_calendar.dart';
-import 'package:opennutritracker/features/home/home_page.dart';
+import 'package:opennutritracker/features/hu_home/presentation/hu_home_page.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/intake_vertical_list.dart';
 import 'package:opennutritracker/features/profile/profile_page.dart';
 import 'package:opennutritracker/features/trends/presentation/trends_page.dart';
@@ -223,7 +223,7 @@ void main() {
       );
 
       // --- 1. Home: the calorie ring, macros, real logged data -------------
-      await _shoot(tester, binding, outDir, '01-home', find.byType(HomePage));
+      await _shoot(tester, binding, outDir, '01-home', find.byType(HuHomePage));
 
       // --- Diary: three of the six shots come off this one page ------------
       await _tapNav(tester, 'nav-diary');

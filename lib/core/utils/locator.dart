@@ -131,6 +131,7 @@ import 'package:opennutritracker/features/hu_food/data/food_backend_config.dart'
 import 'package:opennutritracker/features/hu_food/data/food_country_store.dart';
 import 'package:opennutritracker/features/hu_food/data/hu_products_repository.dart';
 import 'package:opennutritracker/features/hu_food/data/product_catalog_store.dart';
+import 'package:opennutritracker/features/hu_home/domain/home_extras.dart';
 import 'package:opennutritracker/features/hu_steps/data/steps_health_source.dart';
 import 'package:opennutritracker/features/hu_steps/data/steps_store.dart';
 import 'package:opennutritracker/features/hu_flow/domain/undo_delete_usecase.dart';
@@ -772,7 +773,11 @@ Future<void> initLocator() async {
   final healthService = await createHealthService();
   locator.registerLazySingleton<HealthService>(() => healthService);
 
-  // Fork: full export, body measurements, step counter and food search country.
+  // Fork: Home, full export, body measurements, step counter and food search
+  // country.
+  locator.registerLazySingleton<GetHomeExtrasUsecase>(
+    () => GetHomeExtrasUsecase(locator(), locator(), locator()),
+  );
   locator.registerLazySingleton<FullBackup>(
     () => FullBackup(hiveDBProvider, locator(), locator(), locator()),
   );

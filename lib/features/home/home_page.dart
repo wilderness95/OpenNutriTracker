@@ -30,10 +30,6 @@ import 'package:opennutritracker/features/home/presentation/widgets/fasting_home
 import 'package:opennutritracker/features/home/presentation/widgets/quick_water_widget.dart';
 import 'package:opennutritracker/core/domain/entity/body_weight_unit_entity.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/quick_weight_widget.dart';
-import 'package:opennutritracker/features/hu_flow/presentation/daily_goal_buzz.dart';
-import 'package:opennutritracker/features/hu_flow/presentation/swipe_to_delete.dart';
-import 'package:opennutritracker/features/hu_steps/presentation/steps_cubit.dart';
-import 'package:opennutritracker/features/hu_steps/presentation/steps_widgets.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
 class HomePage extends StatefulWidget {
@@ -72,11 +68,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return BlocBuilder<HomeBloc, HomeState>(
       bloc: _homeBloc,
-      // The page stays while it reloads: taking it down for a spinner made
-      // every change flash, lost the scroll position and left the numbers
-      // nothing to animate from.
-      buildWhen: (previous, next) =>
-          previous is! HomeLoadedState || next is! HomeLoadingState,
       builder: (context, state) {
         if (state is HomeInitial) {
           _homeBloc.add(const LoadItemsEvent());
@@ -84,7 +75,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         } else if (state is HomeLoadingState) {
           return _getLoadingContent();
         } else if (state is HomeLoadedState) {
-          final page = _getLoadedContent(
+          return _getLoadedContent(
             context,
             state.showDisclaimerDialog,
             state.totalKcalDaily,
@@ -119,16 +110,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             state.snackSharePct,
             state.waterMlToday,
             state.waterGoalMl,
-          );
-          return DailyGoalBuzz(
-            counts: [
-              (
-                now: state.totalKcalDaily - state.totalKcalLeft,
-                goal: state.totalKcalDaily,
-              ),
-              (now: state.waterMlToday, goal: state.waterGoalMl),
-            ],
-            child: page,
           );
         } else {
           return _getLoadingContent();
@@ -216,7 +197,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     waterGoalMl: waterGoalMl,
                     usesImperialUnits: usesImperialUnits,
                   ),
-                  const QuickStepsWidget(),
                 ],
               ),
             ),
@@ -280,7 +260,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 addMealType: AddMealType.breakfastType,
                 intakeList: breakfastIntakeList,
                 onDeleteIntakeCallback: onDeleteIntake,
-                onSwipedAwayCallback: _onIntakeSwipedAway,
                 onItemDragCallback: onIntakeItemDrag,
                 onItemTappedCallback: onIntakeItemTapped,
                 usesImperialUnits: usesImperialUnits,
@@ -298,7 +277,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 addMealType: AddMealType.lunchType,
                 intakeList: lunchIntakeList,
                 onDeleteIntakeCallback: onDeleteIntake,
-                onSwipedAwayCallback: _onIntakeSwipedAway,
                 onItemDragCallback: onIntakeItemDrag,
                 onItemTappedCallback: onIntakeItemTapped,
                 usesImperialUnits: usesImperialUnits,
@@ -316,7 +294,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 listIcon: IntakeTypeEntity.dinner.getIconData(),
                 intakeList: dinnerIntakeList,
                 onDeleteIntakeCallback: onDeleteIntake,
-                onSwipedAwayCallback: _onIntakeSwipedAway,
                 onItemDragCallback: onIntakeItemDrag,
                 onItemTappedCallback: onIntakeItemTapped,
                 usesImperialUnits: usesImperialUnits,
@@ -334,7 +311,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 addMealType: AddMealType.snackType,
                 intakeList: snackIntakeList,
                 onDeleteIntakeCallback: onDeleteIntake,
-                onSwipedAwayCallback: _onIntakeSwipedAway,
                 onItemDragCallback: onIntakeItemDrag,
                 onItemTappedCallback: onIntakeItemTapped,
                 usesImperialUnits: usesImperialUnits,
@@ -515,9 +491,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _homeBloc.add(const LoadItemsEvent());
   }
 
-  Future<void> _onIntakeSwipedAway(IntakeEntity intake) =>
-      deleteWithUndo(context, intake, () => onDeleteIntake(intake, null));
-
   void _confirmDelete(BuildContext context, IntakeEntity intake) async {
     bool? delete = await showDialog<bool>(
       context: context,
@@ -586,10 +559,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   /// waiting on this and nowhere to show an error.
   Future<void> _importHealthWorkouts() async {
     final imported = await locator<ImportWorkoutsUsecase>().importIfDue();
-    // After the workouts: steps taken during one earn no calories twice.
-    if (locator.isRegistered<StepsCubit>()) {
-      unawaited(locator<StepsCubit>().refresh());
-    }
     if (imported == 0 || !mounted) return;
     _homeBloc.add(const LoadItemsEvent());
     locator<DiaryBloc>().add(const LoadDiaryYearEvent());

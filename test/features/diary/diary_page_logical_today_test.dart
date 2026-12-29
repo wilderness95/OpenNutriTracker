@@ -14,6 +14,7 @@ import 'package:opennutritracker/features/diary/diary_page.dart';
 import 'package:opennutritracker/features/diary/presentation/bloc/calendar_day_bloc.dart';
 import 'package:opennutritracker/features/diary/presentation/bloc/diary_bloc.dart';
 import 'package:opennutritracker/features/diary/presentation/widgets/diary_table_calendar.dart';
+import 'package:opennutritracker/features/hu_home/presentation/diary_day_request.dart';
 import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_detail_bloc.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -180,5 +181,20 @@ void main() {
     expect(calendar(tester).currentDate, _calendarToday);
     expect(calendar(tester).selectedDate, picked);
     expect(calendarDayBloc.loadedDays.length, loadsBefore);
+  });
+
+  // Fork: the week strip on Home.
+  testWidgets('opens the day Home asks for', (tester) async {
+    await pumpDiary(tester);
+    diaryDayRequest.value = DateTime(2026, 10, 7);
+    await pumpFrames(tester);
+
+    expect(calendar(tester).selectedDate, DateTime(2026, 10, 7));
+    expect(calendarDayBloc.loadedDays.last, DateTime(2026, 10, 7));
+    expect(diaryDayRequest.value, isNull);
+
+    diaryDayRequest.value = _logicalToday;
+    await pumpFrames(tester);
+    expect(calendar(tester).selectedDate, _logicalToday);
   });
 }
