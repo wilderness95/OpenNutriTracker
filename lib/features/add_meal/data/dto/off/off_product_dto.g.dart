@@ -34,7 +34,9 @@ OFFProductDTO _$OFFProductDTOFromJson(Map<String, dynamic> json) =>
       serving_quantity_unit: json['serving_quantity_unit'] as String?,
       nutriments: _nutrimentsFromJson(json['nutriments']),
       popularity_key: offNumFromJson(json['popularity_key']),
-      countries_tags: offStringListFromJson(json['countries_tags']),
+      countries_tags: offStringListFromJson(
+        _readCountries(json, 'countries_tags'),
+      ),
     );
 
 Map<String, dynamic> _$OFFProductDTOToJson(OFFProductDTO instance) =>

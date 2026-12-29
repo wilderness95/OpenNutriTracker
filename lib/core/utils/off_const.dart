@@ -86,6 +86,10 @@ class OFFConst {
   static const _offNutrimentsTag = "nutriments";
   static const _offPopularityKeyTag = "popularity_key";
   static const _offCountriesTagsTag = "countries_tags";
+  // What Search-a-licious calls the same list since it stopped returning
+  // `countries_tags`. The legacy search answers this one with display text,
+  // so both are requested and OFFProductDTO reads whichever is a list.
+  static const _offCountriesTag = "countries";
 
   // Search-a-licious only indexes a thin projection of each product: the
   // serving_* and product_quantity fields are absent from its index, so they
@@ -106,6 +110,7 @@ class OFFConst {
     _offNutrimentsTag,
     _offPopularityKeyTag,
     _offCountriesTagsTag,
+    _offCountriesTag,
   ];
 
   // The v2 product endpoint carries the full record, including the serving

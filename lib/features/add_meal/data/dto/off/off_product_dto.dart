@@ -7,11 +7,15 @@ import 'package:opennutritracker/features/add_meal/data/dto/off/off_product_nutr
 
 part 'off_product_dto.g.dart';
 
+/// Search-a-licious prefixes a brand with its language, `xx` when it has none
+/// (`xx:Nádudvari`). The v2 product endpoint does not.
+final _languagePrefix = RegExp('^[a-z]{2}:');
+
 String? _brandsFromJson(dynamic value) {
   if (value == null) return null;
   if (value is List) {
     final parts = value
-        .map((e) => e?.toString().trim())
+        .map((e) => e?.toString().trim().replaceFirst(_languagePrefix, ''))
         .whereType<String>()
         .where((e) => e.isNotEmpty);
     return parts.isEmpty ? null : parts.join(', ');
@@ -19,6 +23,11 @@ String? _brandsFromJson(dynamic value) {
   final text = value.toString().trim();
   return text.isEmpty ? null : text;
 }
+
+/// Search-a-licious returns the country tags as `countries`; the legacy search
+/// keeps them in `countries_tags` and puts display text in `countries`.
+Object? _readCountries(Map<dynamic, dynamic> json, String key) =>
+    json[key] ?? json['countries'];
 
 OFFProductNutrimentsDTO? _nutrimentsFromJson(dynamic value) {
   final map = offMapFromJson(value);
@@ -78,7 +87,7 @@ class OFFProductDTO {
   // Open Food Facts country tags (e.g. `en:united-kingdom`). Used to softly
   // boost products sold in the user's country up the search ranking. Only
   // present on Search-a-licious results.
-  @JsonKey(fromJson: offStringListFromJson)
+  @JsonKey(readValue: _readCountries, fromJson: offStringListFromJson)
   final List<String>? countries_tags;
 
   // A null or non-object `nutriments` reads as absent.
