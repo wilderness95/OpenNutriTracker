@@ -1835,5 +1835,7 @@
   },
   "logTrayRemoveLabel": "Törlés a listából",
   "logTrayAddedLabel": "Hozzáadva a listához",
-  "logTrayLogFailedLabel": "Nem sikerült rögzíteni ezeket az elemeket. Próbálja meg újra."
+  "logTrayLogFailedLabel": "Nem sikerült rögzíteni ezeket az elemeket. Próbálja meg újra.",
+  "undoLabel": "Visszavonás",
+  "searchingOnlineLabel": "Keresés az interneten…"
 }

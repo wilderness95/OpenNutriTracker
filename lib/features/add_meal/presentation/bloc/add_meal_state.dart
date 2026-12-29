@@ -26,11 +26,18 @@ class AddMealLoadedState extends AddMealState {
   /// screen, so it needs the same setting.
   final bool defaultToRawFoodUnits;
 
+  final bool showActivityTracking;
+
   const AddMealLoadedState({
     this.usesImperialUnits = false,
     this.defaultToRawFoodUnits = false,
+    this.showActivityTracking = true,
   });
 
   @override
-  List<Object?> get props => [usesImperialUnits, defaultToRawFoodUnits];
+  List<Object?> get props => [
+    usesImperialUnits,
+    defaultToRawFoodUnits,
+    showActivityTracking,
+  ];
 }

@@ -29,6 +29,7 @@ import 'package:opennutritracker/features/add_meal/presentation/widgets/quick_ad
 import 'package:opennutritracker/features/diary/presentation/bloc/calendar_day_bloc.dart';
 import 'package:opennutritracker/features/diary/presentation/bloc/diary_bloc.dart';
 import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart';
+import 'package:opennutritracker/features/hu_flow/presentation/haptics.dart';
 import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_detail_bloc.dart';
 import 'package:opennutritracker/features/meal_detail/util/meal_quantity_converter.dart';
 import 'package:opennutritracker/features/settings/settings_screen.dart';
@@ -1901,6 +1902,7 @@ class _BulkAddScreenState extends State<BulkAddScreen> {
     }
 
     if (!mounted) return;
+    Haptics.done();
 
     locator<HomeBloc>().add(const LoadItemsEvent());
     locator<DiaryBloc>().add(const LoadDiaryYearEvent());

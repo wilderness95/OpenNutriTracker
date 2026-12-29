@@ -41,6 +41,9 @@ class CalendarDayLoaded extends CalendarDayState {
   // falls back to DiarySortType.timeAdded.
   final Map<String, int>? diarySortPreferences;
 
+  /// The day all of this belongs to.
+  final DateTime? day;
+
   const CalendarDayLoaded(
     this.trackedDayEntity,
     this.userActivityList,
@@ -57,11 +60,17 @@ class CalendarDayLoaded extends CalendarDayState {
     this.dinnerSharePct,
     this.snackSharePct, {
     this.diarySortPreferences,
+    this.day,
   });
 
   @override
   List<Object?> get props => [
         trackedDayEntity,
+        userActivityList,
+        breakfastIntakeList,
+        lunchIntakeList,
+        dinnerIntakeList,
+        snackIntakeList,
         breakfastKcalTarget,
         lunchKcalTarget,
         dinnerKcalTarget,
@@ -71,5 +80,6 @@ class CalendarDayLoaded extends CalendarDayState {
         dinnerSharePct,
         snackSharePct,
         diarySortPreferences,
+        day,
       ];
 }

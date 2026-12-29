@@ -20,6 +20,11 @@ class HuProductsRepository extends ProductsRepository {
   /// The list only helps those who shop in Hungary.
   static bool get _applies => FoodCountry.code == 'HU';
 
+  /// What the phone's own list answers, without the network. Null where that
+  /// list is not used.
+  Future<List<MealEntity>?> searchOnPhone(String searchString) async =>
+      _applies ? (await _catalogs.load()).search(searchString) : null;
+
   @override
   Future<List<MealEntity>> getOFFProductsByString(String searchString) async {
     if (!_applies) return super.getOFFProductsByString(searchString);

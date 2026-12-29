@@ -70,6 +70,10 @@ class DayInfoWidget extends StatefulWidget {
   // open (the Diary follows "today" across a day boundary, #1360), and the
   // row to debit is the entry's day, not the one shown afterwards.
   final Function(IntakeEntity intake, DateTime day) onDeleteIntake;
+
+  /// Deletes an entry swiped off [selectedDay]. When null, entries stay put.
+  final Future<void> Function(IntakeEntity intake, DateTime day)?
+      onIntakeSwipedAway;
   final Function(UserActivityEntity userActivityEntity, DateTime day)
       onDeleteActivity;
   final Function(
@@ -101,6 +105,7 @@ class DayInfoWidget extends StatefulWidget {
     this.showActivityTracking = true,
     this.diarySortPreferences,
     required this.onDeleteIntake,
+    this.onIntakeSwipedAway,
     required this.onDeleteActivity,
     required this.onCopyIntake,
     required this.onCopyActivity,
@@ -310,6 +315,7 @@ class _DayInfoWidgetState extends State<DayInfoWidget> {
                 intakeList: _sortByMeal[IntakeTypeEntity.breakfast]!
                     .apply(widget.breakfastIntake),
                 onDeleteIntakeCallback: _deleteIntakeOnShownDay,
+                onSwipedAwayCallback: _swipedAwayOnShownDay,
                 onItemLongPressedCallback: onIntakeItemLongPressed,
                 onItemTappedCallback: widget.onEditIntake,
                 onCopyIntakeCallback:
@@ -336,6 +342,7 @@ class _DayInfoWidgetState extends State<DayInfoWidget> {
                 intakeList: _sortByMeal[IntakeTypeEntity.lunch]!
                     .apply(widget.lunchIntake),
                 onDeleteIntakeCallback: _deleteIntakeOnShownDay,
+                onSwipedAwayCallback: _swipedAwayOnShownDay,
                 onItemLongPressedCallback: onIntakeItemLongPressed,
                 onItemTappedCallback: widget.onEditIntake,
                 usesImperialUnits: widget.usesImperialUnits,
@@ -362,6 +369,7 @@ class _DayInfoWidgetState extends State<DayInfoWidget> {
                 intakeList: _sortByMeal[IntakeTypeEntity.dinner]!
                     .apply(widget.dinnerIntake),
                 onDeleteIntakeCallback: _deleteIntakeOnShownDay,
+                onSwipedAwayCallback: _swipedAwayOnShownDay,
                 onItemLongPressedCallback: onIntakeItemLongPressed,
                 onItemTappedCallback: widget.onEditIntake,
                 onCopyIntakeCallback:
@@ -387,6 +395,7 @@ class _DayInfoWidgetState extends State<DayInfoWidget> {
                 intakeList: _sortByMeal[IntakeTypeEntity.snack]!
                     .apply(widget.snackIntake),
                 onDeleteIntakeCallback: _deleteIntakeOnShownDay,
+                onSwipedAwayCallback: _swipedAwayOnShownDay,
                 onItemLongPressedCallback: onIntakeItemLongPressed,
                 onItemTappedCallback: widget.onEditIntake,
                 usesImperialUnits: widget.usesImperialUnits,
@@ -440,6 +449,12 @@ class _DayInfoWidgetState extends State<DayInfoWidget> {
   Function(IntakeEntity, TrackedDayEntity?) get _deleteIntakeOnShownDay {
     final day = widget.selectedDay;
     return (intake, _) => widget.onDeleteIntake(intake, day);
+  }
+
+  Future<void> Function(IntakeEntity)? get _swipedAwayOnShownDay {
+    final delete = widget.onIntakeSwipedAway;
+    final day = widget.selectedDay;
+    return delete == null ? null : (intake) => delete(intake, day);
   }
 
   void showCopyOrDeleteIntakeDialog(

@@ -1606,5 +1606,7 @@
   "removeIngredientLabel": "Remove ingredient",
   "@removeIngredientLabel": {
     "description": "Tooltip and screen reader label of the delete button on a recipe ingredient row."
-  }
+  },
+  "undoLabel": "Undo",
+  "searchingOnlineLabel": "Searching online…"
 }

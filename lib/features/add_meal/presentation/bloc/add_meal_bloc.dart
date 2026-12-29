@@ -18,6 +18,7 @@ class AddMealBloc extends Bloc<AddMealEvent, AddMealState> {
         AddMealLoadedState(
           usesImperialUnits: config.usesImperialFoodUnits,
           defaultToRawFoodUnits: config.defaultToRawFoodUnits,
+          showActivityTracking: config.showActivityTracking,
         ),
       );
     });

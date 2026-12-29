@@ -27,6 +27,7 @@ import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart'
 import 'package:opennutritracker/features/home/presentation/screens/import_meal_scanner_screen.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/shared_meal_import_dialogs.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/shared_meal_importer.dart';
+import 'package:opennutritracker/features/hu_flow/presentation/swipe_to_delete.dart';
 import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_detail_bloc.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
@@ -63,6 +64,9 @@ class IntakeVerticalList extends StatefulWidget {
   /// When null, the sort menu is hidden.
   final ValueChanged<DiarySortType>? onSortTypeChanged;
 
+  /// Deletes an entry that was swiped away. When null, entries stay put.
+  final Future<void> Function(IntakeEntity intake)? onSwipedAwayCallback;
+
   const IntakeVerticalList({
     super.key,
     required this.day,
@@ -81,6 +85,7 @@ class IntakeVerticalList extends StatefulWidget {
     this.mealKcalTarget,
     this.sortType,
     this.onSortTypeChanged,
+    this.onSwipedAwayCallback,
   });
 
   /// Whether a meal section is rendered on Home and in the Diary. A 0 % share
@@ -108,23 +113,61 @@ class _IntakeVerticalListState extends State<IntakeVerticalList> {
     super.initState();
   }
 
+  /// Entries swiped away whose deletion has not come back from the store yet.
+  final _swipedAway = <String>{};
+
+  List<IntakeEntity> get _intakes => [
+        for (final intake in widget.intakeList)
+          if (!_swipedAway.contains(intake.id)) intake,
+      ];
+
+  @override
+  void didUpdateWidget(IntakeVerticalList oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Gone from the store too, so an undo can bring it back.
+    final stored = {for (final intake in widget.intakeList) intake.id};
+    _swipedAway.removeWhere((id) => !stored.contains(id));
+  }
+
+  Widget _swipeable(IntakeEntity intake, Widget card) {
+    if (widget.onSwipedAwayCallback == null) return card;
+    return SwipeToDelete(
+      key: ValueKey(intake.id),
+      onSwiped: () => _onSwipedAway(intake),
+      child: card,
+    );
+  }
+
+  Future<void> _onSwipedAway(IntakeEntity intake) async {
+    setState(() => _swipedAway.add(intake.id));
+    try {
+      await widget.onSwipedAwayCallback!(intake);
+    } catch (error, stack) {
+      // Still stored, so it has to be seen.
+      if (mounted) setState(() => _swipedAway.remove(intake.id));
+      FlutterError.reportError(
+        FlutterErrorDetails(exception: error, stack: stack),
+      );
+    }
+  }
+
   double get totalKcal {
-    return widget.intakeList
+    return _intakes
         .fold(0, (previousValue, element) => previousValue + element.totalKcal);
   }
 
   double get totalCarbsGram {
-    return widget.intakeList
+    return _intakes
         .fold(0, (previousValue, element) => previousValue + element.totalCarbsGram);
   }
 
   double get totalFatsGram {
-    return widget.intakeList
+    return _intakes
         .fold(0, (previousValue, element) => previousValue + element.totalFatsGram);
   }
 
   double get totalProteinsGram {
-    return widget.intakeList
+    return _intakes
         .fold(0, (previousValue, element) => previousValue + element.totalProteinsGram);
   }
 
@@ -222,7 +265,7 @@ class _IntakeVerticalListState extends State<IntakeVerticalList> {
                       // The section as it was when the menu was used: the
                       // Diary can move on to another day while a dialog is
                       // open (#1360), rebuilding this list for that day.
-                      final intakes = widget.intakeList;
+                      final intakes = _intakes;
                       final onDeleteIntake = widget.onDeleteIntakeCallback;
                       final trackedDay = widget.trackedDayEntity;
                       switch (selection) {
@@ -329,8 +372,8 @@ class _IntakeVerticalListState extends State<IntakeVerticalList> {
           builder: (context, candidateData, rejectedData) {
             return Column(
               children: [
-                for (final intakeEntity in widget.intakeList)
-                  LongPressDraggable<IntakeEntity>(
+                for (final intakeEntity in _intakes)
+                  _swipeable(intakeEntity, LongPressDraggable<IntakeEntity>(
                     key: ValueKey(intakeEntity.id),
                     data: intakeEntity,
                     onDragStarted: () => widget.onItemDragCallback?.call(true),
@@ -382,7 +425,7 @@ class _IntakeVerticalListState extends State<IntakeVerticalList> {
                       usesImperialUnits: widget.usesImperialUnits,
                       sortType: widget.sortType,
                     ),
-                  ),
+                  )),
                 PlaceholderCard(
                   day: widget.day,
                   onTap: () => _onPlaceholderCardTapped(context),

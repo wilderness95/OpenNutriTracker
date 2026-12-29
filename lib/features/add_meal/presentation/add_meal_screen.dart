@@ -34,6 +34,10 @@ import 'package:opennutritracker/features/diary/presentation/bloc/calendar_day_b
 import 'package:opennutritracker/features/diary/presentation/bloc/diary_bloc.dart';
 import 'package:opennutritracker/features/edit_meal/presentation/edit_meal_screen.dart';
 import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart';
+import 'package:opennutritracker/features/hu_flow/domain/steady_results.dart';
+import 'package:opennutritracker/features/hu_flow/presentation/haptics.dart';
+import 'package:opennutritracker/features/hu_flow/presentation/meal_type_title.dart';
+import 'package:opennutritracker/features/hu_flow/presentation/searching_online_row.dart';
 import 'package:opennutritracker/features/meal_detail/meal_detail_screen.dart';
 import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_detail_bloc.dart';
 import 'package:opennutritracker/features/meal_detail/util/hydrate_off_meal.dart';
@@ -75,6 +79,11 @@ class _AddMealScreenState extends State<AddMealScreen> {
   /// the bottom logs. Handed to the screens this one opens.
   final _logTray = LogTray();
   bool _logging = false;
+  bool _argumentsRead = false;
+
+  /// How long the + waits for the full record. The one at hand already has
+  /// what the diary counts.
+  static const _quickAddPatience = Duration(seconds: 3);
 
   /// Codes whose + is still fetching the full record.
   final _quickAdding = <String>{};
@@ -89,6 +98,10 @@ class _AddMealScreenState extends State<AddMealScreen> {
   // case still upgrades to All on first keystroke, matching existing
   // behavior for someone who never touched the chips).
   bool _stickOnRecent = false;
+
+  /// Holds the first rows still while more results come in.
+  final _steady = SteadyResults();
+  final _resultsScroll = ScrollController();
 
   @override
   void initState() {
@@ -115,15 +128,19 @@ class _AddMealScreenState extends State<AddMealScreen> {
 
   @override
   void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Once: this runs again later, when the title may have changed the meal.
+    if (_argumentsRead) return;
+    _argumentsRead = true;
     final args =
         ModalRoute.of(context)?.settings.arguments as AddMealScreenArguments;
     _mealType = args.mealType;
     _day = args.day;
-    super.didChangeDependencies();
   }
 
   @override
   void dispose() {
+    _resultsScroll.dispose();
     _searchStringListener.dispose();
     _favouriteMealBloc.close();
     _addMealBloc.close();
@@ -164,7 +181,16 @@ class _AddMealScreenState extends State<AddMealScreen> {
       // search bar + tab bar, which otherwise overflows (issue #165 testing).
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
-        title: Text(_mealType.getTypeName(context)),
+        title: BlocBuilder<AddMealBloc, AddMealState>(
+          bloc: _addMealBloc,
+          builder: (context, state) => MealTypeTitle(
+            mealType: _mealType,
+            onChanged: (type) => setState(() => _mealType = type),
+            day: _day,
+            showActivityTracking:
+                state is AddMealLoadedState && state.showActivityTracking,
+          ),
+        ),
         actions: [
           Semantics(
             identifier: 'add-meal-quick-add',
@@ -398,6 +424,8 @@ class _AddMealScreenState extends State<AddMealScreen> {
   /// remote sources debounce via their own *InputChanged events. "All" searches
   /// products and food together into one merged list.
   void _onSearchChanged(String inputText) {
+    // The best match for what was just typed is at the top.
+    if (_resultsScroll.hasClients) _resultsScroll.jumpTo(0);
     final trimmed = inputText.trim();
     final source = _resolveSource(trimmed);
     if (source != _source) setState(() => _source = source);
@@ -557,10 +585,18 @@ class _AddMealScreenState extends State<AddMealScreen> {
                       // answered so one outage doesn't block the other's
                       // results, but it is tracked separately from a genuine
                       // zero-result answer so the two never look the same.
-                      if (_productsPending(ps, query) ||
-                          _foodPending(fs, query)) {
-                        return _pendingSpinner;
+                      final pending =
+                          _productsPending(ps, query) ||
+                          _foodPending(fs, query);
+                      // What the phone found is there at once, and does not
+                      // shift: see [SteadyResults].
+                      if (ps is ProductsLoadedState &&
+                          ps.phoneFirst &&
+                          ps.products.isNotEmpty) {
+                        return _buildSteadyResults(ps, fs, pending: pending);
                       }
+                      _steady.reset();
+                      if (pending) return _pendingSpinner;
                       // A provider timeout or rate limit doesn't fail the
                       // bloc: the use case falls back to local matches and
                       // flags the gap on the loaded state instead.
@@ -700,12 +736,17 @@ class _AddMealScreenState extends State<AddMealScreen> {
                       identifier: 'add-meal-products-list',
                       container: true,
                       child: ListView.builder(
+                        controller: _resultsScroll,
                         itemCount:
                             state.products.length +
-                            (state.remoteSourceEmpty ? 1 : 0),
+                            (state.remoteSourceEmpty || state.searchingOnline
+                                ? 1
+                                : 0),
                         itemBuilder: (context, index) {
                           if (index == state.products.length) {
-                            return const NoResultsWidget();
+                            return state.searchingOnline
+                                ? const SearchingOnlineRow()
+                                : const NoResultsWidget();
                           }
                           return _mealCard(
                             state.products[index],
@@ -846,6 +887,47 @@ class _AddMealScreenState extends State<AddMealScreen> {
     }
   }
 
+  /// The "All" list from the first match the phone finds: the rest joins it
+  /// below, and an outage is reported there too instead of on top.
+  Widget _buildSteadyResults(
+    ProductsLoadedState ps,
+    FoodState fs, {
+    required bool pending,
+  }) {
+    final foods = fs is FoodLoadedState && fs.query == ps.query
+        ? fs.food
+        : const <MealEntity>[];
+    final meals = _steady.arrange(
+      ps.query,
+      mergeAndRankMeals(ps.products, foods, ps.query),
+    );
+    final searching = pending || ps.searchingOnline;
+    final failed =
+        ps.remoteSourceFailed ||
+        fs is FoodFailedState ||
+        (fs is FoodLoadedState && fs.remoteSourceFailed);
+    return Semantics(
+      identifier: 'add-meal-all-list',
+      container: true,
+      child: ListView.builder(
+        controller: _resultsScroll,
+        itemCount: meals.length + (searching || failed ? 1 : 0),
+        itemBuilder: (context, index) {
+          if (index < meals.length) {
+            return _mealCard(meals[index], ps.usesImperialUnits);
+          }
+          return searching
+              ? const SearchingOnlineRow()
+              : PartialResultsNotice(
+                  onRetry: ps.remoteSourceFailed
+                      ? _onAllSourcesRefreshButtonPressed
+                      : _onFoodRefreshButtonPressed,
+                );
+        },
+      ),
+    );
+  }
+
   Widget _buildFavouriteResults(BuildContext context, String query) {
     return BlocBuilder<FavouriteMealBloc, FavouriteMealState>(
       bloc: _favouriteMealBloc,
@@ -917,6 +999,7 @@ class _AddMealScreenState extends State<AddMealScreen> {
     usesImperialUnits: usesImperialUnits,
     logTray: _logTray,
     onQuickAdd: () => _onQuickAddToTray(meal, usesImperialUnits),
+    quickAdding: _quickAdding.contains(meal.code ?? ''),
   );
 
   Future<void> _onQuickAddToTray(
@@ -926,6 +1009,7 @@ class _AddMealScreenState extends State<AddMealScreen> {
     final code = meal.code ?? '';
     // A second tap while the first is still fetching would add it twice.
     if (_quickAdding.contains(code)) return;
+    Haptics.tick();
     // Through setState: the log button waits for these (see build).
     setState(() => _quickAdding.add(code));
     // So a sheet open meanwhile adds to the list rather than logging on its
@@ -978,7 +1062,7 @@ class _AddMealScreenState extends State<AddMealScreen> {
             meal,
             locator<RemoteSearchCacheDataSource>(),
             locator<ProductsRepository>(),
-          ) ??
+          ).timeout(_quickAddPatience) ??
           meal;
     } catch (e, stackTrace) {
       _log.warning('Quick-add hydration failed', e, stackTrace);
@@ -1024,6 +1108,7 @@ class _AddMealScreenState extends State<AddMealScreen> {
       _refreshLoggedDays(written.length);
     }
     if (!mounted) return;
+    Haptics.done();
     _logTray.clear();
     ScaffoldMessenger.of(
       context,

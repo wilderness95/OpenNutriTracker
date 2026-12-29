@@ -34,6 +34,9 @@ class MealItemCard extends StatelessWidget {
   /// amount without opening it. Null keeps the + opening the detail screen.
   final VoidCallback? onQuickAdd;
 
+  /// Whether that + is still at work.
+  final bool quickAdding;
+
   const MealItemCard({
     super.key,
     required this.day,
@@ -43,6 +46,7 @@ class MealItemCard extends StatelessWidget {
     this.favouriteSemanticsIdentifier,
     this.logTray,
     this.onQuickAdd,
+    this.quickAdding = false,
   });
 
   @override
@@ -112,7 +116,16 @@ class MealItemCard extends StatelessWidget {
                   backgroundColor: accent,
                   shape: const RoundedRectangleBorder(borderRadius: Dimens.borderRadiusM),
                 ),
-                icon: const Icon(Icons.add_rounded, size: 24),
+                icon: quickAdding
+                    ? SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2.5,
+                          color: Theme.of(context).colorScheme.onPrimary,
+                        ),
+                      )
+                    : const Icon(Icons.add_rounded, size: 24),
                 onPressed: onQuickAdd ?? () => _onItemPressed(context),
               ),
             ),

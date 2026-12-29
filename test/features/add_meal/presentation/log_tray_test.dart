@@ -744,7 +744,12 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(_logButton());
         await tester.pumpAndSettle();
-        expect(_mealDetailBloc.writes.map((w) => w.name), ['Cake', 'Granola']);
+        // In either order: the + waits a few seconds for the full record,
+        // not until the network answers.
+        expect(
+          _mealDetailBloc.writes.map((w) => w.name),
+          unorderedEquals(['Cake', 'Granola']),
+        );
       },
     );
 

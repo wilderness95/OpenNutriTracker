@@ -20,6 +20,7 @@ import 'package:opennutritracker/features/activity_detail/presentation/widget/ac
 import 'package:opennutritracker/features/diary/presentation/bloc/calendar_day_bloc.dart';
 import 'package:opennutritracker/features/diary/presentation/bloc/diary_bloc.dart';
 import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart';
+import 'package:opennutritracker/features/hu_flow/presentation/haptics.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 import 'package:provider/provider.dart';
 
@@ -310,6 +311,7 @@ class _ActivityDetailScreenState extends State<ActivityDetailScreen> {
 
     // The refreshes below only see the activity once it is stored.
     await persisted;
+    Haptics.done();
 
     // Refresh Home Page
     locator<HomeBloc>().add(const LoadItemsEvent());

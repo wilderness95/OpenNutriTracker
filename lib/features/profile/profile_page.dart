@@ -62,6 +62,8 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     return BlocBuilder<ProfileBloc, ProfileState>(
       bloc: _profileBloc,
+      buildWhen: (previous, next) =>
+          previous is! ProfileLoadedState || next is! ProfileLoadingState,
       builder: (context, state) {
         if (state is ProfileInitial) {
           _profileBloc.add(LoadProfileEvent());

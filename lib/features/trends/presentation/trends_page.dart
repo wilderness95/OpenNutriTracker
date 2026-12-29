@@ -57,6 +57,7 @@ class _TrendsView extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final palette = isDark ? AppPalette.dark : AppPalette.light;
     return BlocBuilder<TrendsBloc, TrendsState>(
+      buildWhen: (_, next) => next is! TrendsLoading,
       builder: (context, state) {
         if (state is! TrendsLoaded) {
           return const Center(child: CircularProgressIndicator());

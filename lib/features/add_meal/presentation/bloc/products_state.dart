@@ -34,17 +34,33 @@ class ProductsLoadedState extends ProductsState {
   /// debouncing/in flight" — the latter shows a spinner, not "no results".
   final String query;
 
+  /// Whether the phone answers a search before the network does. The rows for
+  /// a newer query are then a moment away, so the UI keeps these until then
+  /// rather than showing a spinner between two keystrokes.
+  final bool phoneFirst;
+
+  /// True while [products] is only what the phone found.
+  final bool searchingOnline;
+
   const ProductsLoadedState({
     required this.products,
     this.usesImperialUnits = false,
     this.remoteSourceEmpty = false,
     this.remoteSourceFailed = false,
     this.query = '',
+    this.phoneFirst = false,
+    this.searchingOnline = false,
   });
 
   @override
-  List<Object?> get props =>
-      [products, remoteSourceEmpty, remoteSourceFailed, query];
+  List<Object?> get props => [
+        products,
+        remoteSourceEmpty,
+        remoteSourceFailed,
+        query,
+        phoneFirst,
+        searchingOnline,
+      ];
 }
 
 class ProductsFailedState extends ProductsState {

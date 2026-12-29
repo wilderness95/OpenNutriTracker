@@ -154,6 +154,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
                         // meal) still animate from the old percent, since
                         // that's a real, visible change worth animating.
                         animateToInitialPercent: false,
+                        animateFromLastPercent: true,
                         animationDuration: 800,
                         curve: AppMotion.emphasized,
                         circularStrokeCap: CircularStrokeCap.round,
@@ -284,17 +285,29 @@ class _MacroTile extends StatelessWidget {
             children: [
               Container(width: 9, height: 9, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
               const SizedBox(width: 6),
-              Flexible(child: Text(label, style: textTheme.labelMedium)),
+              // A long single word ("szénhidrátok") would break in the middle.
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label, maxLines: 1, style: textTheme.labelMedium),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: Dimens.spacing12),
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: LinearProgressIndicator(
-              value: pct,
-              minHeight: 8,
-              backgroundColor: palette.surfaceMuted,
-              valueColor: AlwaysStoppedAnimation(color),
+            // In step with the ring above; like it, at once on first sight.
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(end: pct),
+              duration: const Duration(milliseconds: 800),
+              curve: AppMotion.emphasized,
+              builder: (context, value, _) => LinearProgressIndicator(
+                value: value,
+                minHeight: 8,
+                backgroundColor: palette.surfaceMuted,
+                valueColor: AlwaysStoppedAnimation(color),
+              ),
             ),
           ),
           const SizedBox(height: Dimens.spacing12),

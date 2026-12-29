@@ -17,6 +17,7 @@ import 'package:opennutritracker/features/diary/presentation/bloc/calendar_day_b
 import 'package:opennutritracker/features/diary/presentation/bloc/diary_bloc.dart';
 import 'package:opennutritracker/features/diary/presentation/widgets/diary_table_calendar.dart';
 import 'package:opennutritracker/features/diary/presentation/widgets/day_info_widget.dart';
+import 'package:opennutritracker/features/hu_flow/presentation/swipe_to_delete.dart';
 import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_detail_bloc.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
@@ -80,6 +81,9 @@ class _DiaryPageState extends State<DiaryPage> with WidgetsBindingObserver {
       listener: (context, state) {
         if (state is DiaryLoadedState) _followToday();
       },
+      // As on Home: the page stays while it reloads.
+      buildWhen: (previous, next) =>
+          previous is! DiaryLoadedState || next is! DiaryLoadingState,
       builder: (context, state) {
         if (state is DiaryInitial) {
           _diaryBloc.add(const LoadDiaryYearEvent());
@@ -146,19 +150,27 @@ class _DiaryPageState extends State<DiaryPage> with WidgetsBindingObserver {
         const SizedBox(height: Dimens.spacing8),
         // Swipe horizontally on the day's detail to step a day back / forward.
         GestureDetector(
+          // Keeps its place when the button above comes or goes; without it
+          // the day view would start over, with a spinner.
+          key: const ValueKey('diary-day'),
           behavior: HitTestBehavior.opaque,
           onHorizontalDragEnd: (d) => _onDaySwipe(d, trackedDaysMap),
           child: BlocBuilder<CalendarDayBloc, CalendarDayState>(
             bloc: _calendarDayBloc,
+            buildWhen: (previous, next) =>
+                previous is! CalendarDayLoaded || next is! CalendarDayLoading,
             builder: (context, state) {
               if (state is CalendarDayInitial) {
-                _calendarDayBloc.add(LoadCalendarDayEvent(_selectedDate));
+                // Asked for once, however often this is built until then.
+                if (_calendarDayBloc.state is CalendarDayInitial) {
+                  _calendarDayBloc.add(LoadCalendarDayEvent(_selectedDate));
+                }
               } else if (state is CalendarDayLoading) {
                 return _getLoadingContent();
               } else if (state is CalendarDayLoaded) {
                 return DayInfoWidget(
                 trackedDayEntity: state.trackedDayEntity,
-                selectedDay: _selectedDate,
+                selectedDay: _shownDay(state),
                 currentDay: _currentDate,
                 userActivities: state.userActivityList,
                 breakfastIntake: state.breakfastIntakeList,
@@ -166,6 +178,11 @@ class _DiaryPageState extends State<DiaryPage> with WidgetsBindingObserver {
                 dinnerIntake: state.dinnerIntakeList,
                 snackIntake: state.snackIntakeList,
                 onDeleteIntake: _onDeleteIntakeItem,
+                onIntakeSwipedAway: (intake, day) => deleteWithUndo(
+                  context,
+                  intake,
+                  () => _deleteIntake(intake, day),
+                ),
                 onDeleteActivity: _onDeleteActivityItem,
                 onCopyIntake: _onCopyIntakeItem,
                 onCopyActivity: _onCopyActivityItem,
@@ -193,6 +210,15 @@ class _DiaryPageState extends State<DiaryPage> with WidgetsBindingObserver {
     );
   }
 
+  /// The day the entries on screen belong to. While the next day loads that
+  /// is still the one before it, and they must not pass for the new day's.
+  DateTime _shownDay(CalendarDayLoaded state) {
+    final loaded = state.day;
+    return loaded == null || DateUtils.isSameDay(loaded, _selectedDate)
+        ? _selectedDate
+        : loaded;
+  }
+
   void _onDaySwipe(
     DragEndDetails details,
     Map<String, TrackedDayEntity> trackedDaysMap,
@@ -213,7 +239,7 @@ class _DiaryPageState extends State<DiaryPage> with WidgetsBindingObserver {
     }
   }
 
-  void _onDeleteIntakeItem(IntakeEntity intakeEntity, DateTime day) async {
+  Future<void> _deleteIntake(IntakeEntity intakeEntity, DateTime day) async {
     // The day the entry was listed under when it was long-pressed, not
     // `trackedDayEntity?.day ?? DateTime.now()`: on a past day with no
     // tracked-day row that fallback debited today's row for an entry of
@@ -224,6 +250,10 @@ class _DiaryPageState extends State<DiaryPage> with WidgetsBindingObserver {
     _diaryBloc.add(const LoadDiaryYearEvent());
     _calendarDayBloc.add(LoadCalendarDayEvent(_selectedDate));
     _diaryBloc.updateHomePage();
+  }
+
+  void _onDeleteIntakeItem(IntakeEntity intakeEntity, DateTime day) async {
+    await _deleteIntake(intakeEntity, day);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(S.of(context).itemDeletedSnackbar)),

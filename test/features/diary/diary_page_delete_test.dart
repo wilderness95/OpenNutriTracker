@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -38,6 +39,7 @@ import 'package:opennutritracker/core/presentation/widgets/activity_card.dart';
 import 'package:opennutritracker/core/utils/calc/day_boundary_calc.dart';
 import 'package:opennutritracker/core/utils/energy_unit_provider.dart';
 import 'package:opennutritracker/core/utils/extensions.dart';
+import 'package:opennutritracker/core/utils/tracked_day_lock.dart';
 import 'package:opennutritracker/features/activity_detail/presentation/bloc/activity_detail_bloc.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_nutriments_entity.dart';
@@ -46,6 +48,7 @@ import 'package:opennutritracker/features/diary/presentation/bloc/calendar_day_b
 import 'package:opennutritracker/features/diary/presentation/bloc/diary_bloc.dart';
 import 'package:opennutritracker/features/diary/presentation/widgets/day_info_widget.dart';
 import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart';
+import 'package:opennutritracker/features/hu_flow/domain/undo_delete_usecase.dart';
 import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_detail_bloc.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 import 'package:provider/provider.dart';
@@ -69,6 +72,27 @@ class _FakeActivityDetailBloc extends Fake implements ActivityDetailBloc {}
 class _FakeHomeBloc extends Fake implements HomeBloc {
   @override
   void add(HomeEvent event) {}
+}
+
+/// Holds the loading of a day while set.
+Completer<void>? _activitiesGate;
+
+class _GatedActivities extends GetUserActivityUsecase {
+  _GatedActivities(super.userActivityRepository);
+
+  @override
+  Future<List<UserActivityEntity>> getUserActivityByDay(
+    DateTime day, {
+    int dayStartOffsetHours = 0,
+    int dayStartOffsetMinutes = 0,
+  }) async {
+    await _activitiesGate?.future;
+    return super.getUserActivityByDay(
+      day,
+      dayStartOffsetHours: dayStartOffsetHours,
+      dayStartOffsetMinutes: dayStartOffsetMinutes,
+    );
+  }
 }
 
 class _FakeUpdateActivity extends Fake implements UpdateUserActivityUsecase {}
@@ -229,7 +253,7 @@ void main() {
       )
       ..registerSingleton<CalendarDayBloc>(
         CalendarDayBloc(
-          GetUserActivityUsecase(activityRepository),
+          _GatedActivities(activityRepository),
           getIntake,
           DeleteIntakeUsecase(intakeRepository),
           DeleteUserActivityUsecase(activityRepository, configRepository),
@@ -240,6 +264,9 @@ void main() {
           getConfig,
           AddConfigUsecase(configRepository),
         ),
+      )
+      ..registerSingleton<UndoDeleteUsecase>(
+        UndoDeleteUsecase(db, AddTrackedDayUsecase(trackedDayRepository)),
       )
       ..registerFactory<MealDetailBloc>(_FakeMealDetailBloc.new)
       ..registerFactory<ActivityDetailBloc>(_FakeActivityDetailBloc.new)
@@ -322,6 +349,92 @@ void main() {
     expect(rowOf(yesterday)!.calorieGoal, 2000);
     expect(rowOf(today)!.calorieGoal, 2000);
     expect(rowOf(today)!.caloriesTracked, 500);
+  });
+
+  testWidgets('swiping an entry off deletes it, and Undo puts it back', (
+    tester,
+  ) async {
+    await setUpDiary(yesterdayHasRow: true);
+    await openYesterday(tester);
+    final later = intakeBox.values.single;
+    await intakeBox.add(
+      IntakeDBO(
+        id: 'jam',
+        unit: later.unit,
+        amount: 50,
+        type: later.type,
+        meal: later.meal,
+        dateTime: later.dateTime,
+      ),
+    );
+    locator<CalendarDayBloc>().add(const RefreshCalendarDayEvent());
+    await settle(tester);
+
+    final toast = find.byKey(const ValueKey('toast')).first;
+    await tester.ensureVisible(toast);
+    await tester.fling(toast, const Offset(-400, 0), 1500);
+    await settle(tester);
+
+    expect(intakeBox.values.map((i) => i.id), ['jam']);
+    expect(rowOf(yesterday)!.caloriesTracked, 0);
+    expect(find.byKey(const ValueKey('toast')), findsNothing);
+    expect(find.text(l10nEn.itemDeletedSnackbar), findsOneWidget);
+    expect(
+      find.textContaining('${yesterday.day}'),
+      findsWidgets,
+      reason: 'a swipe on an entry does not turn the day',
+    );
+
+    await tester.tap(find.text(l10nEn.undoLabel));
+    await settle(tester);
+
+    expect(intakeBox.values.map((i) => i.id), ['toast', 'jam']);
+    expect(rowOf(yesterday)!.caloriesTracked, 200);
+    expect(rowOf(yesterday)!.carbsTracked, 40);
+    expect(rowOf(today)!.caloriesTracked, 500);
+    expect(find.byKey(const ValueKey('toast')), findsWidgets);
+
+    // The offer ends by itself.
+    await tester.fling(toast, const Offset(-400, 0), 1500);
+    await settle(tester);
+    expect(find.text(l10nEn.undoLabel), findsOneWidget);
+    await tester.pump(const Duration(seconds: 6));
+    await settle(tester);
+    expect(find.text(l10nEn.undoLabel), findsNothing);
+    expect(intakeBox.values.map((i) => i.id), ['jam']);
+  });
+
+  testWidgets('an undo after a profile switch changes nothing', (tester) async {
+    await setUpDiary(yesterdayHasRow: true);
+    final undo = locator<UndoDeleteUsecase>().remember(
+      IntakeEntity.fromIntakeDBO(intakeBox.values.single),
+    );
+    await intakeBox.clear();
+    await withProfileSwitchLock(() async {});
+    await undo();
+    expect(intakeBox.isEmpty, isTrue);
+    expect(rowOf(yesterday)!.caloriesTracked, 200);
+  });
+
+  testWidgets('while another day loads, the entries keep their own date', (
+    tester,
+  ) async {
+    await setUpDiary(yesterdayHasRow: true);
+    await openYesterday(tester);
+
+    DayInfoWidget view() => tester.widget(find.byType(DayInfoWidget));
+    final loading = _activitiesGate = Completer<void>();
+    addTearDown(() => _activitiesGate = null);
+    await tester.tap(find.byIcon(Icons.today_rounded));
+    await settle(tester);
+    expect(find.text('Toast'), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(view().selectedDay.day, yesterday.day);
+
+    loading.complete();
+    await settle(tester);
+    expect(view().selectedDay.day, today.day);
+    expect(find.text('Toast'), findsNothing);
   });
 
   testWidgets('deleting the entries of a past day without a row leaves '

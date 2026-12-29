@@ -15,6 +15,7 @@ import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dar
 import 'package:opennutritracker/features/diary/presentation/bloc/calendar_day_bloc.dart';
 import 'package:opennutritracker/features/diary/presentation/bloc/diary_bloc.dart';
 import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart';
+import 'package:opennutritracker/features/hu_flow/presentation/haptics.dart';
 import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_detail_bloc.dart';
 import 'package:opennutritracker/features/meal_detail/util/quick_serving_option.dart';
 import 'package:opennutritracker/generated/l10n.dart';
@@ -454,6 +455,7 @@ class _MealDetailBottomSheetState extends State<MealDetailBottomSheet> {
           ),
         ),
       );
+      Haptics.tick();
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(S.of(context).logTrayAddedLabel)));
@@ -483,6 +485,7 @@ class _MealDetailBottomSheetState extends State<MealDetailBottomSheet> {
     locator<DiaryBloc>().add(const LoadDiaryYearEvent());
     locator<CalendarDayBloc>().add(const RefreshCalendarDayEvent());
 
+    Haptics.done();
     if (!context.mounted) return;
     // Show snackbar and return to dashboard
     ScaffoldMessenger.of(

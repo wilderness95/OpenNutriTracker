@@ -17,6 +17,7 @@ import 'package:opennutritracker/features/add_meal/presentation/log_tray.dart';
 import 'package:opennutritracker/features/add_meal/presentation/add_meal_type.dart';
 import 'package:opennutritracker/features/home/presentation/screens/import_activity_scanner_screen.dart';
 import 'package:opennutritracker/features/home/presentation/screens/import_meal_scanner_screen.dart';
+import 'package:opennutritracker/features/hu_flow/presentation/haptics.dart';
 import 'package:opennutritracker/features/meal_detail/meal_detail_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/import_recipe_scanner_screen.dart';
 import 'package:opennutritracker/features/scanner/presentation/scanner_bloc.dart';
@@ -226,6 +227,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                     final kind = classifySharedPayload(raw);
                     if (kind != null) {
                       _scannedBarcode = raw;
+                      Haptics.done();
                       log.fine('Shared payload found: $kind');
                       _routeToSharedImport(kind, raw);
                       return;
@@ -234,6 +236,7 @@ class _ScannerScreenState extends State<ScannerScreen>
 
                   if (barcode.type == BarcodeType.product) {
                     _scannedBarcode = raw;
+                    Haptics.done();
                     log.fine('Barcode found: $raw');
                     _scannerBloc.add(ScannerLoadProductEvent(barcode: raw));
                   }

@@ -8,6 +8,7 @@ import 'package:opennutritracker/core/domain/usecase/get_config_usecase.dart';
 import 'package:opennutritracker/core/domain/usecase/get_intake_usecase.dart';
 import 'package:opennutritracker/features/add_meal/data/repository/products_repository.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
+import 'package:opennutritracker/features/hu_food/data/hu_products_repository.dart';
 import 'package:opennutritracker/features/hu_food/domain/fold_accents.dart';
 import 'package:opennutritracker/features/hu_food/domain/food_country.dart';
 import 'package:opennutritracker/features/meal_detail/util/hydrate_off_meal.dart';
@@ -76,6 +77,20 @@ class SearchProductsUseCase {
     await _cacheRemoteResults(remote.meals);
     return _buildResult(searchString, remote.meals,
         remoteFailed: remote.failed, cacheSource: MealSourceEntity.off);
+  }
+
+  /// What the phone can answer at once, or null where it keeps no product
+  /// list. The same rows in the same order open the full answer of
+  /// [searchOFFProductsByString].
+  Future<SearchProductsResult?> searchProductsOnPhone(
+    String searchString,
+  ) async {
+    final products = _productsRepository;
+    if (products is! HuProductsRepository) return null;
+    final found = await products.searchOnPhone(searchString);
+    if (found == null) return null;
+    return _buildResult(searchString, found,
+        onPhone: true, cacheSource: MealSourceEntity.off);
   }
 
   /// Searches the reference-food corpus. "FDC" here names the *data* (USDA
@@ -154,13 +169,15 @@ class SearchProductsUseCase {
     String searchString,
     List<MealEntity> remoteResults, {
     bool remoteSkipped = false,
+    bool onPhone = false,
     bool remoteFailed = false,
     required MealSourceEntity cacheSource,
   }) async {
     // When the remote source was deliberately skipped (short query), don't
     // claim it returned nothing — that would show a misleading "no results"
     // hint while the user is still typing.
-    final remoteSourceEmpty = !remoteSkipped && remoteResults.isEmpty;
+    final remoteSourceEmpty =
+        !remoteSkipped && !onPhone && remoteResults.isEmpty;
 
     final normalizedSearchString = foldAccents(searchString.trim());
     if (normalizedSearchString.isEmpty) {

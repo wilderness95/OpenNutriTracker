@@ -13,6 +13,7 @@ Ez a [simonoppowa/OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTrac
 | Alapétel-adatbázis | a projekt saját Supabase szervere | alapból kikapcsolva, mert a kulcsa nem nyilvános |
 | Lépésszám | nincs | napi lépések a Health Connectből (kezdőképernyő, napló, trendek) |
 | Termékkeresés | az eszköz országát részesíti előnyben | magyar terméktár a telefonon, választható ország, „Csak magyar termékek” szűrő |
+| Kezelés | menü nyílik a + gombra, törlés hosszú nyomásra, újratöltéskor töltőkarika | lásd [Gyorsabb kezelés](#gyorsabb-kezelés) |
 | Hibajelentés, forráskód link | eredeti projekt | ez a repó |
 | CI | áruházi kiadás, Weblate | `Fork CI`: elemzés, tesztek, APK, kiadás |
 
@@ -48,6 +49,19 @@ megnyitásakor az app a friss adatot kéri le. Csak akkor használja, ha a keres
 - Az app egy hónapnál régebbi listánál, legfeljebb hetente, keresés közben nézi meg az újat (kb. 0,5 MB). Kézzel:
   *Beállítások → Élelmiszer-adatbázisok → Magyar termékek a telefonon*.
 - Az adat az Open Food Factsből származik, a licence [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+## Gyorsabb kezelés
+
+Kódja: `lib/features/hu_flow/`. A meglévő fájlokban csak bekötések vannak.
+
+- A **+** gomb egyből a keresőt nyitja, a napszakhoz illő étkezéssel. Az étkezés a kereső címére koppintva váltható, itt van a
+  tevékenység és a recept is. Az eredeti menü a + hosszú nyomásával jön elő.
+- A kereső minden leütésre azonnal mutatja a telefonon lévő termékeket. Az internetes találatok ezek alá érkeznek, így nem
+  ugrik el a sor az ujj alól. Az internetes keresés továbbra is csak a gépelés szünetében indul.
+- Balra húzásra törlődik a bejegyzés a kezdőképernyőn és a naplóban, 5 másodpercig visszavonható.
+- A kezdőképernyő, a napló, a profil és a trendek újratöltés közben a képernyőn maradnak, a gyűrű és a sávok a régi értéktől
+  mozdulnak az újig.
+- Finom rezgés naplózáskor, beolvasáskor és a napi cél (kalória, víz, lépés) elérésekor.
 
 ## Mit küld el az app
 

@@ -129,6 +129,7 @@ import 'package:opennutritracker/features/hu_food/data/hu_products_repository.da
 import 'package:opennutritracker/features/hu_food/data/product_catalog_store.dart';
 import 'package:opennutritracker/features/hu_steps/data/steps_health_source.dart';
 import 'package:opennutritracker/features/hu_steps/data/steps_store.dart';
+import 'package:opennutritracker/features/hu_flow/domain/undo_delete_usecase.dart';
 import 'package:opennutritracker/features/hu_steps/domain/step_credit_writer.dart';
 import 'package:opennutritracker/features/hu_steps/domain/sync_steps_usecase.dart';
 import 'package:opennutritracker/features/hu_steps/presentation/steps_cubit.dart';
@@ -396,7 +397,11 @@ Future<void> initLocator() async {
     () => BulkAddBloc(locator(), locator(), locator()),
   );
   locator.registerFactory<ProductsBloc>(
-    () => ProductsBloc(locator(), locator()),
+    () => ProductsBloc(
+      locator(),
+      locator(),
+      searchOnPhone: locator<SearchProductsUseCase>().searchProductsOnPhone,
+    ),
   );
   locator.registerFactory<FoodBloc>(() => FoodBloc(locator(), locator()));
   locator.registerFactory(() => RecentMealBloc(locator(), locator()));
@@ -545,6 +550,9 @@ Future<void> initLocator() async {
   );
   locator.registerLazySingleton<AddTrackedDayUsecase>(
     () => AddTrackedDayUsecase(locator()),
+  );
+  locator.registerLazySingleton<UndoDeleteUsecase>(
+    () => UndoDeleteUsecase(hiveDBProvider, locator()),
   );
   locator.registerLazySingleton<GetWeightLogUsecase>(
     () => GetWeightLogUsecase(locator()),

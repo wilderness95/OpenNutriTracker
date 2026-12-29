@@ -1,3 +1,4 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:logging/logging.dart';
@@ -16,6 +17,10 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
   final SearchProductsUseCase _searchProductUseCase;
   final GetConfigUsecase _getConfigUsecase;
 
+  /// Answers from the phone alone, or null where it keeps no product list.
+  final Future<SearchProductsResult?> Function(String searchString)?
+      _searchOnPhone;
+
   String _searchString = "";
 
   /// The last query whose results actually made it to the UI. Only ever
@@ -32,14 +37,24 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
   /// still the latest.
   int _generation = 0;
 
-  ProductsBloc(this._searchProductUseCase, this._getConfigUsecase)
-      : super(ProductsInitial()) {
+  ProductsBloc(
+    this._searchProductUseCase,
+    this._getConfigUsecase, {
+    Future<SearchProductsResult?> Function(String searchString)? searchOnPhone,
+  })  : _searchOnPhone = searchOnPhone,
+        super(ProductsInitial()) {
     on<LoadProductsEvent>(
       (event, emit) => _loadProducts(event.searchString, emit, force: true),
     );
     on<SearchInputChangedEvent>(
-      (event, emit) => _loadProducts(event.searchString, emit),
-      transformer: debounceRestartable(searchDebounceDuration),
+      (event, emit) => _loadProducts(
+        event.searchString,
+        emit,
+        debounce: searchDebounceDuration,
+      ),
+      // Debounced inside instead: the phone answers every keystroke at once,
+      // only the network waits for a pause in the typing.
+      transformer: restartable(),
     );
     // Retry re-runs the last query through the normal path, so the result
     // carries the unit preference and provider-failure flag like any other
@@ -63,6 +78,7 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
     String searchString,
     Emitter<ProductsState> emit, {
     bool force = false,
+    Duration debounce = Duration.zero,
   }) async {
     // Sub-threshold queries (blank included) query nothing — not even
     // local sources. Chip taps and tab switches re-submit the current
@@ -86,6 +102,9 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
     // must not orphan the in-flight run it deferred to.
     final run = ++_generation;
     _searchString = searchString;
+    final phoneFirst = await _showProductsOnPhone(searchString, emit, run);
+    if (debounce > Duration.zero) await Future<void>.delayed(debounce);
+    if (emit.isDone || run != _generation) return;
     // The no-blank rule keeps existing results visible while a refinement
     // is in flight — but only when there are results to keep. An empty
     // list would render as a premature "no results", so blank to the
@@ -111,6 +130,7 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
           remoteSourceEmpty: result.remoteSourceEmpty,
           remoteSourceFailed: result.remoteSourceFailed,
           query: searchString,
+          phoneFirst: phoneFirst,
         ),
       );
       _completedQuery = searchString;
@@ -119,6 +139,46 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
       log.severe(error);
       _completedQuery = null;
       if (!emit.isDone) emit(ProductsFailedState());
+    }
+  }
+
+  /// Shows what the phone finds for [searchString], and says whether the
+  /// phone was asked at all.
+  Future<bool> _showProductsOnPhone(
+    String searchString,
+    Emitter<ProductsState> emit,
+    int run,
+  ) async {
+    final search = _searchOnPhone;
+    if (search == null) return false;
+    // A search repeated over its own results only adds to them.
+    final current = state;
+    if (current is ProductsLoadedState &&
+        current.query == searchString &&
+        current.products.isNotEmpty) {
+      return current.phoneFirst;
+    }
+    try {
+      final found = await search(searchString);
+      if (found == null) return false;
+      final config = await _getConfigUsecase.getConfig();
+      if (emit.isDone || run != _generation) return true;
+      _completedQuery = null;
+      emit(
+        found.meals.isEmpty
+            ? ProductsLoadingState()
+            : ProductsLoadedState(
+                products: found.meals,
+                usesImperialUnits: config.usesImperialFoodUnits,
+                query: searchString,
+                phoneFirst: true,
+                searchingOnline: true,
+              ),
+      );
+      return true;
+    } catch (error, stackTrace) {
+      log.warning('Searching the phone failed', error, stackTrace);
+      return false;
     }
   }
 }

@@ -6,6 +6,7 @@ import 'package:opennutritracker/core/styles/dimens.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
 import 'package:opennutritracker/core/utils/navigation_options.dart';
 import 'package:opennutritracker/features/fasting/presentation/bloc/fasting_bloc.dart';
+import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
 /// Renders only while a fasting session is active. The chip is the home
@@ -20,7 +21,17 @@ class FastingHomeChip extends StatelessWidget {
     return BlocProvider(
       create: (_) =>
           locator<FastingBloc>()..add(const FastingLoadRequested()),
-      child: const _FastingHomeChipView(),
+      // Home keeps this chip while it reloads, so it reloads along with it.
+      child: locator.isRegistered<HomeBloc>()
+          ? BlocListener<HomeBloc, HomeState>(
+              bloc: locator<HomeBloc>(),
+              listenWhen: (_, next) => next is HomeLoadedState,
+              listener: (context, _) => context.read<FastingBloc>().add(
+                const FastingLoadRequested(),
+              ),
+              child: const _FastingHomeChipView(),
+            )
+          : const _FastingHomeChipView(),
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:opennutritracker/core/styles/dimens.dart';
 import 'package:opennutritracker/core/utils/calc/unit_calc.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
 import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart';
+import 'package:opennutritracker/features/hu_flow/presentation/haptics.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
 /// #32: simple "how much did you just drink?" dialog. A slider feels
@@ -139,6 +140,7 @@ class _LogWaterDialogState extends State<LogWaterDialog> {
     final navigator = Navigator.of(context);
     if (amount > 0) {
       await locator<HomeBloc>().addWaterIntake(amount);
+      Haptics.done();
     }
     if (mounted) {
       navigator.pop();
