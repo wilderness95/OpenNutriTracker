@@ -1,0 +1,48 @@
+import 'dart:async';
+
+import 'package:logging/logging.dart';
+import 'package:opennutritracker/features/add_meal/data/repository/products_repository.dart';
+import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
+import 'package:opennutritracker/features/hu_food/data/product_catalog_store.dart';
+import 'package:opennutritracker/features/hu_food/domain/food_country.dart';
+
+/// Puts the products sold in Hungary, kept on the phone, in front of what
+/// Open Food Facts answers, and gets by on them when it does not answer.
+class HuProductsRepository extends ProductsRepository {
+  /// How long a search that already has local matches waits for the rest.
+  static const _patience = Duration(seconds: 4);
+
+  final _log = Logger('HuProductsRepository');
+  final ProductCatalogStore _catalogs;
+
+  HuProductsRepository(super.offDataSource, super.spDataSource, this._catalogs);
+
+  /// The list only helps those who shop in Hungary.
+  static bool get _applies => FoodCountry.code == 'HU';
+
+  @override
+  Future<List<MealEntity>> getOFFProductsByString(String searchString) async {
+    if (!_applies) return super.getOFFProductsByString(searchString);
+    // Started first, so that reading the list costs no extra time.
+    final online = super.getOFFProductsByString(searchString)..ignore();
+    final local = (await _catalogs.load()).search(searchString);
+    unawaited(_catalogs.updateIfDue());
+    if (local.isEmpty) return online;
+    try {
+      final codes = {for (final meal in local) meal.code};
+      return [
+        ...local,
+        for (final meal in await online.timeout(_patience))
+          if (!codes.contains(meal.code)) meal,
+      ];
+    } catch (error) {
+      _log.info('Only local products for this search: $error');
+      return local;
+    }
+  }
+
+  /// The product a scan can show at once; its page then fetches the current
+  /// record like that of any search result.
+  Future<MealEntity?> getLocalProduct(String barcode) async =>
+      _applies ? (await _catalogs.load()).byBarcode(barcode) : null;
+}

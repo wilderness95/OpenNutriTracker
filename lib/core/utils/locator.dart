@@ -125,6 +125,8 @@ import 'package:opennutritracker/features/fasting/presentation/bloc/fasting_bloc
 import 'package:opennutritracker/features/hu_food/data/disabled_sp_food_data_source.dart';
 import 'package:opennutritracker/features/hu_food/data/food_backend_config.dart';
 import 'package:opennutritracker/features/hu_food/data/food_country_store.dart';
+import 'package:opennutritracker/features/hu_food/data/hu_products_repository.dart';
+import 'package:opennutritracker/features/hu_food/data/product_catalog_store.dart';
 import 'package:opennutritracker/features/hu_steps/data/steps_health_source.dart';
 import 'package:opennutritracker/features/hu_steps/data/steps_store.dart';
 import 'package:opennutritracker/features/hu_steps/domain/step_credit_writer.dart';
@@ -659,7 +661,7 @@ Future<void> initLocator() async {
     () => IntakeRepository(locator()),
   );
   locator.registerLazySingleton<ProductsRepository>(
-    () => ProductsRepository(locator(), locator()),
+    () => HuProductsRepository(locator(), locator(), locator()),
   );
   locator.registerLazySingleton<UserActivityRepository>(
     () => UserActivityRepository(locator()),
@@ -780,6 +782,7 @@ Future<void> initLocator() async {
       },
     ),
   );
+  locator.registerLazySingleton<ProductCatalogStore>(ProductCatalogStore.new);
   final foodCountryStore = FoodCountryStore(hiveDBProvider);
   locator.registerSingleton<FoodCountryStore>(foodCountryStore);
   await foodCountryStore.load();

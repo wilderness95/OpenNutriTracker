@@ -144,6 +144,8 @@ flutter:
     # in unsplash_attribution.dart). Shipping them means Try Demo never
     # contacts Unsplash's CDN, at seed time or at render time.
     - assets/demo/meals/
+    # Fork: products sold in Hungary (tool/hu_food/build_products.py).
+    - assets/hu_food/products.tsv.gz
 
   fonts:
     - family: CustomIcons

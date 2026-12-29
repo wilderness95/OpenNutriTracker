@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
+import 'package:opennutritracker/features/hu_food/domain/fold_accents.dart';
 
 /// Scores [meal] against [query] on a 0.0-1.0 scale that is comparable
 /// across sources (OFF, Supabase backend, FDC, custom meals, ...). Existing
@@ -232,7 +233,8 @@ double _textScore(
   return (overlap + containsBonus + prefixBonus).clamp(0.0, 0.9);
 }
 
-String _normalize(String? text) => text?.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ') ?? '';
+String _normalize(String? text) =>
+    text == null ? '' : foldAccents(text.trim()).replaceAll(RegExp(r'\s+'), ' ');
 
 Set<String> _tokenize(String normalizedText) =>
     normalizedText.split(RegExp(r'[^\p{L}\p{N}]+', unicode: true)).where((token) => token.isNotEmpty).toSet();

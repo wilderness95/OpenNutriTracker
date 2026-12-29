@@ -5,6 +5,7 @@ import 'package:opennutritracker/core/data/dbo/meal_dbo.dart';
 import 'package:opennutritracker/core/domain/usecase/toggle_favourite_meal_usecase.dart';
 import 'package:opennutritracker/features/add_meal/data/repository/products_repository.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
+import 'package:opennutritracker/features/hu_food/data/hu_products_repository.dart';
 
 /// Looks up the meal corresponding to a scanned barcode. Resolution order:
 ///
@@ -55,6 +56,12 @@ class SearchProductByBarcodeUseCase {
     final cachedMatch = _cachedOffMealDataSource.getDetailedByBarcode(barcode);
     if (cachedMatch != null) {
       return MealEntity.fromMealDBO(cachedMatch);
+    }
+
+    // Fork: a product sold in Hungary is on the phone already.
+    if (_productsRepository case final HuProductsRepository products) {
+      final local = await products.getLocalProduct(barcode);
+      if (local != null) return local;
     }
 
     final remote = await _productsRepository.getOFFProductByBarcode(barcode);

@@ -1,4 +1,5 @@
-# The fork's only workflow: Android checks, an APK, and signed releases.
+# The fork's main workflow: Android checks, an APK, and signed releases.
+# (hu-food-data.yml only refreshes the product list.)
 #
 # The original project's workflows (App Store, Google Play, Weblate, project
 # boards) are deleted here because their accounts and secrets are not ours.

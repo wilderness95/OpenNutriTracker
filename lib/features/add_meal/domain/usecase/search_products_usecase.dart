@@ -8,6 +8,7 @@ import 'package:opennutritracker/core/domain/usecase/get_config_usecase.dart';
 import 'package:opennutritracker/core/domain/usecase/get_intake_usecase.dart';
 import 'package:opennutritracker/features/add_meal/data/repository/products_repository.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
+import 'package:opennutritracker/features/hu_food/domain/fold_accents.dart';
 import 'package:opennutritracker/features/hu_food/domain/food_country.dart';
 import 'package:opennutritracker/features/meal_detail/util/hydrate_off_meal.dart';
 
@@ -161,7 +162,7 @@ class SearchProductsUseCase {
     // hint while the user is still typing.
     final remoteSourceEmpty = !remoteSkipped && remoteResults.isEmpty;
 
-    final normalizedSearchString = searchString.trim().toLowerCase();
+    final normalizedSearchString = foldAccents(searchString.trim());
     if (normalizedSearchString.isEmpty) {
       return SearchProductsResult(
         meals: remoteResults,
@@ -296,9 +297,8 @@ class SearchProductsUseCase {
   }
 
   bool _mealMatchesSearch(MealEntity meal, String normalizedSearchString) {
-    return (meal.name?.toLowerCase().contains(normalizedSearchString) ??
-            false) ||
-        (meal.brands?.toLowerCase().contains(normalizedSearchString) ?? false);
+    return foldAccents(meal.name ?? '').contains(normalizedSearchString) ||
+        foldAccents(meal.brands ?? '').contains(normalizedSearchString);
   }
 
   /// The fresh copy of [cached] when this search's remote page returned the

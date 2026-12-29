@@ -12,9 +12,9 @@ Ez a [simonoppowa/OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTrac
 | Platform | Android, iOS | csak Android |
 | Alapétel-adatbázis | a projekt saját Supabase szervere | alapból kikapcsolva, mert a kulcsa nem nyilvános |
 | Lépésszám | nincs | napi lépések a Health Connectből (kezdőképernyő, napló, trendek) |
-| Termékkeresés | az eszköz országát részesíti előnyben | választható ország, „Csak magyar termékek” szűrő |
+| Termékkeresés | az eszköz országát részesíti előnyben | magyar terméktár a telefonon, választható ország, „Csak magyar termékek” szűrő |
 | Hibajelentés, forráskód link | eredeti projekt | ez a repó |
-| CI | áruházi kiadás, Weblate | `Fork CI`: elemzés, tesztek, APK |
+| CI | áruházi kiadás, Weblate | `Fork CI`: elemzés, tesztek, APK, kiadás |
 
 A Kotlin-csomagnevek (`namespace`) szándékosan az eredetiek, hogy a frissítések ütközés nélkül behúzhatók legyenek.
 Ugyanezért a fork saját kódja külön mappákba kerül: `lib/features/hu_*`, `assets/fork_icon`.
@@ -36,17 +36,40 @@ bekapcsoláskor kéri. Az eredeti app a Google Play szabályai miatt vette ki ez
   edzések közben megtett lépések ilyenkor kimaradnak.
 - A JSON-export a `hu_steps.json` fájlban viszi a lépéseket és a napi célt. Az eredeti app ezt a fájlt figyelmen kívül hagyja.
 
+## Magyar terméktár
+
+A Magyarországon árult, hihető tápértékű termékek az appban vannak (`assets/hu_food/products.tsv.gz`), így internet nélkül
+is kereshetők és beolvashatók. A találatok elejére kerülnek, utánuk jönnek az élő Open Food Facts találatok; egy termék
+megnyitásakor az app a friss adatot kéri le. Csak akkor használja, ha a keresés országa Magyarország.
+
+- Készítése: `tool/hu_food/build_products.py`. A *Hungarian products* workflow havonta újraépíti, és a `hu-food-data`
+  kiadásba tölti. Forkban az időzített futást egyszer kézzel kell engedélyezni: *Actions → Hungarian products → Enable
+  workflow*, majd *Run workflow*.
+- Az app egy hónapnál régebbi listánál, legfeljebb hetente, keresés közben nézi meg az újat (kb. 0,5 MB). Kézzel:
+  *Beállítások → Élelmiszer-adatbázisok → Magyar termékek a telefonon*.
+- Az adat az Open Food Factsből származik, a licence [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
 ## Mit küld el az app
 
-Mint az eredeti, plusz egy dolog: bekapcsolt „Csak magyar termékek” szűrőnél a keresés mellé a kiválasztott ország is
-elmegy az Open Food Factsnek. Kikapcsolva az ország nem hagyja el a telefont. A lépésszám soha.
+Mint az eredeti, plusz két dolog:
+
+- Bekapcsolt „Csak magyar termékek” szűrőnél a keresés mellé a kiválasztott ország is elmegy az Open Food Factsnek.
+  Kikapcsolva az ország nem hagyja el a telefont. A lépésszám soha.
+- A terméktár frissítésekor az app letölt egy fájlt a GitHubról. Ebben nincs adat a felhasználóról.
 
 ## Kiadás
 
-1. Egyszer: *Settings → Secrets and variables → Actions* alatt négy secret: `ANDROID_KEYSTORE_BASE64`,
-   `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
-   A kulcsot őrizd meg: más kulccsal aláírt APK nem telepíthető a régi fölé, újratelepítéskor pedig a napló elvész.
-2. `git tag hu-v1.0.0 && git push origin hu-v1.0.0` → aláírt `kalorianaplo.apk` a GitHub Releases alatt.
+Egyszer kell beállítani:
+
+1. Aláírókulcs (Java vagy Android Studio kell hozzá):
+   `keytool -genkeypair -v -keystore kalorianaplo.jks -alias kalorianaplo -keyalg RSA -keysize 4096 -validity 10000`.
+   A fájlt és a jelszót őrizd meg: más kulccsal aláírt APK nem telepíthető a régi fölé, újratelepítéskor pedig a napló
+   elvész.
+2. *Settings → Secrets and variables → Actions* alatt négy secret: `ANDROID_KEYSTORE_BASE64` (`base64 -w0
+   kalorianaplo.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` (ugyanaz a jelszó).
+
+Minden kiadásnál: *Actions → Fork CI → Run workflow*, ág: `main`, verzió: például `1.0.0`. Ha minden ellenőrzés zöld,
+az aláírt `kalorianaplo.apk` megjelenik a *Releases* alatt, `hu-v1.0.0` taggel. A `hu-v…` tag feltöltése ugyanezt indítja.
 
 Az APK 64 bites ARM telefonokra készül (gyakorlatilag minden mai készülék), Android 8.0-tól.
 

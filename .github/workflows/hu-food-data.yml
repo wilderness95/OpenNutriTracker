@@ -1,0 +1,46 @@
+# Rebuilds the list of products sold in Hungary from Open Food Facts' monthly
+# state and publishes it for the app to download (lib/features/hu_food/).
+name: Hungarian products
+
+on:
+  schedule:
+    - cron: '23 3 2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hu-food-data
+
+jobs:
+  products:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EXPORT: https://openfoodfacts-ds.s3.eu-west-3.amazonaws.com/openfoodfacts-products.jsonl.gz
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m unittest build_products_test
+        working-directory: tool/hu_food
+      # Streamed: unpacked, the export would not fit on the runner. A download
+      # that breaks off fails the step, as gzip then ends in an error.
+      - name: Build the list
+        shell: bash
+        run: |
+          set -o pipefail
+          curl -sS --fail "$EXPORT" | gzip -dc |
+            LC_ALL=C grep -aF -e '"en:hungary"' -e '"code":"599' |
+            python3 tool/hu_food/build_products.py products.tsv.gz
+          ls -l products.tsv.gz
+      # A prerelease, so that it never counts as the latest version of the app.
+      - name: Publish
+        run: |
+          gh release view hu-food-data > /dev/null 2>&1 ||
+            gh release create hu-food-data --target "$GITHUB_SHA" \
+              --prerelease --latest=false --title 'Magyar terméktár' \
+              --notes 'Adatok: [Open Food Facts](https://world.openfoodfacts.org), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Az app innen frissíti a telefonon tárolt terméklistát.'
+          gh release upload hu-food-data products.tsv.gz --clobber
