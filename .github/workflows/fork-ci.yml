@@ -1,0 +1,190 @@
+# The fork's only workflow: Android checks, an APK, and signed releases.
+#
+# The original project's workflows (App Store, Google Play, Weblate, project
+# boards) are deleted here because their accounts and secrets are not ours.
+# When merging upstream reports a modify/delete conflict on one of them, keep
+# it deleted: git rm .github/workflows/<file>
+name: Fork CI
+
+on:
+  push:
+    branches: [main]
+    # `hu-v1.2.0`, not `v1.2.0`: upstream's own tags must never start a release.
+    tags: ['hu-v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-flutter-cache
+      - uses: ./.github/actions/write-env-file
+        with:
+          sentry_dns: https://stub@sentry.io/0
+          supabase_project_url: https://stub.supabase.co
+          supabase_project_anon_key: ci-stub
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - run: dart run build_runner build
+      - run: flutter analyze
+      - run: flutter test
+
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6.1.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: ./.github/actions/setup-flutter-cache
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('android/**/*.gradle*', 'android/**/gradle-wrapper.properties') }}
+          restore-keys: ${{ runner.os }}-gradle-
+
+      # Without the two repository variables the build has no food backend
+      # (lib/features/hu_food/data/). Crash reporting has no destination.
+      - name: Write .env
+        env:
+          URL: ${{ vars.SUPABASE_PROJECT_URL || 'https://stub.supabase.co' }}
+          ANON_KEY: ${{ vars.SUPABASE_PROJECT_ANON_KEY || 'ci-stub' }}
+        run: |
+          {
+            echo 'SENTRY_DNS=""'
+            echo "SUPABASE_PROJECT_URL=\"$URL\""
+            echo "SUPABASE_PROJECT_ANON_KEY=\"$ANON_KEY\""
+          } > .env
+
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - run: dart run build_runner build
+
+      # Pull requests never see the key. A tag without one fails: a release
+      # signed with another key could not be installed over the last one.
+      - name: Signing key
+        id: key
+        if: github.event_name != 'pull_request'
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then
+            if [ "$GITHUB_REF_TYPE" = tag ]; then
+              echo "::error::A release needs the ANDROID_KEYSTORE_BASE64 secret."
+              exit 1
+            fi
+            echo "::notice::No ANDROID_KEYSTORE_BASE64 secret; building a debug APK."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE" | base64 --decode > android/app/upload-keystore.jks
+          {
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyPassword=$KEY_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "storeFile=../app/upload-keystore.jks"
+          } > android/key.properties
+          echo "present=true" >> "$GITHUB_OUTPUT"
+
+      - name: Debug APK
+        if: steps.key.outputs.present != 'true'
+        run: |
+          flutter build apk --debug --flavor develop
+          cp build/app/outputs/flutter-apk/app-develop-debug.apk kalorianaplo.apk
+
+      - name: Release APK
+        if: steps.key.outputs.present == 'true'
+        run: |
+          # versionCode starts above upstream's build numbers and only grows.
+          args=(--build-number "$((1000 + GITHUB_RUN_NUMBER))")
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            args+=(--build-name "${GITHUB_REF_NAME#hu-v}")
+          fi
+          flutter build apk --release --flavor full \
+            --target-platform android-arm64 "${args[@]}"
+          cp build/app/outputs/flutter-apk/app-full-release.apk kalorianaplo.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kalorianaplo-apk
+          path: kalorianaplo.apk
+          if-no-files-found: error
+
+  # Starts the app from a clean install on an emulator and expects the first
+  # onboarding page without a single Flutter error.
+  boot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Free up disk space for the emulator
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /usr/local/share/boost /usr/share/swift /opt/hostedtoolcache/CodeQL
+      - uses: actions/setup-java@v6.1.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: ./.github/actions/setup-flutter-cache
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('android/**/*.gradle*', 'android/**/gradle-wrapper.properties') }}
+          restore-keys: ${{ runner.os }}-gradle-
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: ./.github/actions/write-env-file
+        with:
+          sentry_dns: https://stub@sentry.io/0
+          supabase_project_url: https://stub.supabase.co
+          supabase_project_anon_key: ci-stub
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - run: dart run build_runner build
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: flutter test integration_test/app_boot_test.dart --flavor full --reporter expanded
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [checks, apk, boot]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: kalorianaplo-apk
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" kalorianaplo.apk \
+            --title "Kalórianapló ${GITHUB_REF_NAME#hu-v}" --generate-notes
