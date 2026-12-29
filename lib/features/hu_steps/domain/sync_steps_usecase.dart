@@ -94,7 +94,11 @@ class SyncStepsUsecase {
         : _daysBefore(DateTime(last.year, last.month, last.day), overlapDays);
     if (from.isBefore(oldest) || from.isAfter(today)) from = oldest;
 
-    final days = await _source.readDailySteps(from, _daysBefore(today, -1));
+    final days = await _source.readDailySteps(
+      from,
+      _daysBefore(today, -1),
+      source: book.source,
+    );
     // Switched off while the read was out: record nothing more.
     if (!book.enabled) return false;
     await book.putDays(days);
@@ -122,7 +126,7 @@ class SyncStepsUsecase {
       final user = await _getUser.getUserData();
       final extra = StepCreditCalc.extraSteps(
         steps: steps,
-        workoutSteps: await _stepsDuring(activities),
+        workoutSteps: await _stepsDuring(activities, book.source),
         pal: user.pal,
       );
       changed |= await _creditWriter.setCredit(
@@ -143,7 +147,10 @@ class SyncStepsUsecase {
 
   /// Steps taken during imported workouts. A manually logged activity carries
   /// no reliable start time, so its steps cannot be told apart.
-  Future<int> _stepsDuring(List<UserActivityEntity> activities) async {
+  Future<int> _stepsDuring(
+    List<UserActivityEntity> activities,
+    String? source,
+  ) async {
     var steps = 0;
     for (final activity in activities) {
       if (activity.externalId == null ||
@@ -151,12 +158,43 @@ class SyncStepsUsecase {
           activity.duration <= 0) {
         continue;
       }
-      steps += await _source.readStepsBetween(
-        activity.date,
-        activity.date.add(Duration(seconds: (activity.duration * 60).round())),
+      steps += StepCreditCalc.workoutSteps(
+        recorded: await _source.readStepsBetween(
+          activity.date,
+          activity.date.add(
+            Duration(seconds: (activity.duration * 60).round()),
+          ),
+          source: source,
+        ),
+        minutes: activity.duration,
+        activityCode: activity.physicalActivityEntity.code,
       );
     }
     return steps;
+  }
+
+  /// Counts the steps of [packageName] only, or Health Connect's merged total
+  /// for null, and reads the last 30 days again. A day the new source knows
+  /// nothing about keeps its count, except today, which would otherwise show
+  /// the old source's steps until the new one delivers.
+  Future<bool> setSource(
+    String? packageName, {
+    required String creditLabel,
+  }) async {
+    final book = await _store.open();
+    if (book.source == packageName) return false;
+    try {
+      // It still reads the old source, and must not be the last to write.
+      await _inFlight;
+    } catch (_) {
+      // Reported to whoever started it.
+    }
+    await book.setSource(packageName);
+    final now = clock();
+    final today = DateTime(now.year, now.month, now.day);
+    if (book.days.containsKey(today)) await book.putDays({today: 0});
+    await book.setLastSyncAt(null);
+    return syncNow(creditLabel: creditLabel);
   }
 
   /// Switches the calorie credit. Off also takes today's entry back out.

@@ -168,6 +168,73 @@ void main() {
     });
   });
 
+  group('one source only', () {
+    const watch = 'com.heytap.health.international';
+
+    Future<bool> choose(String? source) =>
+        sync.setSource(source, creditLabel: 'Extra steps');
+
+    test('replaces the merged totals, reading all 30 days again', () async {
+      source.days = {yesterday: 13000, today: 12875};
+      source.daysBySource[watch] = {yesterday: 9500, today: 9000};
+      await syncNow();
+      await choose(watch);
+      expect(book.source, watch);
+      expect(book.days, {yesterday: 9500, today: 9000});
+      expect(source.reads.last.$1, DateTime(2026, 4, 24));
+
+      await syncNow();
+      expect(source.readSourceNames, [null, watch, watch]);
+
+      await choose(null);
+      expect(book.source, isNull);
+      expect(book.days[today], 12875);
+    });
+
+    test('keeps past days it knows nothing about, but not today', () async {
+      source.days = {yesterday: 7000, today: 3000};
+      await syncNow();
+      await choose(watch);
+      expect(book.days, {yesterday: 7000, today: 0});
+    });
+
+    test('a read of the old source does not overwrite the new one', () async {
+      source.days = {today: 12875};
+      source.daysBySource[watch] = {today: 9000};
+      source.gate = Completer<void>();
+      final old = syncNow();
+      final chosen = choose(watch);
+      source.gate!.complete();
+      await old;
+      await chosen;
+      expect(book.days, {today: 9000});
+    });
+
+    test('is still chosen after a failed read, which is made up for', () async {
+      source.daysBySource[watch] = {yesterday: 9500, today: 9000};
+      await syncNow();
+      source.error = StateError('gone');
+      await expectLater(choose(watch), throwsStateError);
+      source.error = null;
+      await syncNow();
+      expect(book.days, {yesterday: 9500, today: 9000});
+    });
+  });
+
+  test('a workout inside a whole-day record is taken out by cadence', () {
+    int steps(int recorded, String code) => StepCreditCalc.workoutSteps(
+      recorded: recorded,
+      minutes: 60,
+      activityCode: code,
+    );
+    expect(steps(500, '12150'), 9600);
+    expect(steps(500, '17160'), 6000);
+    // Plausible as recorded: left alone.
+    expect(steps(4000, '17160'), 4000);
+    // Cycling: nothing to compare with.
+    expect(steps(500, '01015'), 500);
+  });
+
   group('when it runs', () {
     test('not while sync is off', () async {
       await book.setEnabled(false);

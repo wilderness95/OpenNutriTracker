@@ -424,6 +424,30 @@ void main() {
       expect(await trackedDayRepository.getAllTrackedDaysDBO(), isEmpty);
     });
 
+    test(
+      'a session filling the whole day is skipped, a long one is not',
+      () async {
+        healthService.workouts = [
+          _workout(
+            id: 'all-day-walk',
+            activityTypeName: 'WALKING',
+            start: DateTime(2026, 5, 22),
+            duration: const Duration(hours: 23, minutes: 59),
+            energyBurnedKcal: 2400,
+          ),
+          _workout(
+            id: 'ultramarathon',
+            start: DateTime(2026, 5, 21, 6, 0),
+            duration: const Duration(hours: 23),
+          ),
+        ];
+
+        expect(await usecase.importNow(), equals(1));
+        final entries = await userActivityRepository.getAllUserActivityDBO();
+        expect(entries.single.externalId, 'ultramarathon');
+      },
+    );
+
     test('nothing is read at all while the user has not opted in', () async {
       await configDataSource.setConfigHealthImportEnabled(false);
       healthService.workouts = [_workout(start: DateTime(2026, 5, 23, 7, 0))];

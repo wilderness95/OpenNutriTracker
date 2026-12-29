@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,6 +7,7 @@ import 'package:opennutritracker/core/domain/entity/config_entity.dart';
 import 'package:opennutritracker/core/domain/usecase/get_config_usecase.dart';
 import 'package:opennutritracker/core/utils/calc/day_boundary_calc.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
+import 'package:opennutritracker/features/hu_steps/data/steps_health_source.dart';
 import 'package:opennutritracker/features/hu_steps/data/steps_store.dart';
 import 'package:opennutritracker/features/hu_steps/domain/sync_steps_usecase.dart';
 import 'package:opennutritracker/features/hu_steps/presentation/steps_cubit.dart';
@@ -41,6 +41,15 @@ class _Sync extends Fake implements SyncStepsUsecase {
     if (error != null) throw error!;
     await (await store.open()).putDays(days);
     return budgetChanged;
+  }
+
+  @override
+  Future<bool> setSource(
+    String? packageName, {
+    required String creditLabel,
+  }) async {
+    await (await store.open()).setSource(packageName);
+    return false;
   }
 
   @override
@@ -190,6 +199,48 @@ void main() {
       await settle(tester);
       expect(cubit.state.enabled, isFalse);
       expect(find.byType(SnackBar), findsOneWidget);
+    });
+
+    testWidgets('ask for the source when a watch app is around', (
+      tester,
+    ) async {
+      source.sources = const [
+        StepSource('com.android.healthconnect.phone.abc', stepsToday: 5004),
+        StepSource('com.example.watch', label: 'OHealth', stepsToday: 9012),
+      ];
+      await pump(tester, const StepsSettingsSection(isAvailable: true));
+      await settle(tester);
+      await tester.tap(_byIdentifier('health-sync-steps'));
+      await settle(tester);
+      await tester.tap(find.text('Tovább'));
+      await settle(tester);
+      expect(find.text('Ez a telefon\nMa: 5\u00a0004 lépés'), findsOneWidget);
+
+      await tester.tap(find.text('OHealth\nMa: 9\u00a0012 lépés'));
+      await settle(tester);
+      expect(book.source, 'com.example.watch');
+      expect(find.text('OHealth'), findsOneWidget);
+
+      // Silent for a week: still listed, and automatic is one tap away.
+      source.sources = const [];
+      await tester.tap(_byIdentifier('health-sync-steps-source'));
+      await settle(tester);
+      expect(_byIdentifier('steps-source-com-example-watch'), findsOneWidget);
+      await tester.tap(_byIdentifier('steps-source-automatic'));
+      await settle(tester);
+      expect(book.source, isNull);
+    });
+
+    testWidgets('do not ask when only the phone counts', (tester) async {
+      source.sources = const [StepSource('android', stepsToday: 5004)];
+      await pump(tester, const StepsSettingsSection(isAvailable: true));
+      await settle(tester);
+      await tester.tap(_byIdentifier('health-sync-steps'));
+      await settle(tester);
+      await tester.tap(find.text('Tovább'));
+      await settle(tester);
+      expect(cubit.state.enabled, isTrue);
+      expect(find.byType(SimpleDialog), findsNothing);
     });
 
     testWidgets('report a failed sync', (tester) async {

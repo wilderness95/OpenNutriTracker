@@ -287,7 +287,20 @@ class ImportWorkoutsUsecase {
   /// land as a zero-calorie entry that only adds noise.
   bool _isImportable(ExternalWorkout workout) {
     final energy = workout.energyBurnedKcal;
-    return energy != null && energy > 0 && workout.end.isAfter(workout.start);
+    return energy != null &&
+        energy > 0 &&
+        workout.end.isAfter(workout.start) &&
+        !_fillsWholeDay(workout);
+  }
+
+  /// OHealth is reported to file an automatically detected walk as a session
+  /// from 00:00 to 23:59. Such a session would be given the calories of the
+  /// whole day. 22 hours, because the day of a clock change can lack one.
+  bool _fillsWholeDay(ExternalWorkout workout) {
+    final start = workout.start.toLocal();
+    return start.hour == 0 &&
+        start.minute == 0 &&
+        workout.end.difference(workout.start) >= const Duration(hours: 22);
   }
 
   UserActivityEntity _toUserActivity(

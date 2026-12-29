@@ -153,6 +153,7 @@ class MainActivity : FlutterFragmentActivity() {
                     applicationContext,
                     LocalDate.parse(call.argument<String>("from")!!),
                     LocalDate.parse(call.argument<String>("toExclusive")!!),
+                    call.argument<String>("source"),
                 )
             }
             "readStepsBetween" -> answerFromHealthConnect(result) {
@@ -160,8 +161,21 @@ class MainActivity : FlutterFragmentActivity() {
                     applicationContext,
                     call.argument<Number>("fromMillis")!!.toLong(),
                     call.argument<Number>("toMillis")!!.toLong(),
+                    call.argument<String>("source"),
                 )
             }
+            "readSources" -> answerFromHealthConnect(result) {
+                HealthConnectStepsReader.readSources(
+                    applicationContext,
+                    LocalDate.parse(call.argument<String>("today")!!),
+                )
+            }
+            "appLabel" -> result.success(
+                HealthConnectStepsReader.appLabel(
+                    applicationContext,
+                    call.argument<String>("packageName")!!,
+                ),
+            )
             "openHealthConnect" -> try {
                 startActivity(Intent(HealthConnectClient.ACTION_HEALTH_CONNECT_SETTINGS))
                 result.success(true)

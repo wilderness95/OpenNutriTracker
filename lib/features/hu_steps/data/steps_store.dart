@@ -59,6 +59,7 @@ class StepsBook {
   static const _lastSyncKey = 'lastSync';
   static const _dayPrefix = 'day:';
   static const _creditPrefix = 'credit:';
+  static const _sourcePrefix = 'source:';
 
   final Box<int> _box;
 
@@ -83,8 +84,29 @@ class StepsBook {
 
   DateTime? get lastSyncAt => _time(_lastSyncKey);
 
-  Future<void> setLastSyncAt(DateTime at) =>
-      _box.put(_lastSyncKey, at.millisecondsSinceEpoch);
+  /// Null makes the next sync read the full 30 days again.
+  Future<void> setLastSyncAt(DateTime? at) => at == null
+      ? _box.delete(_lastSyncKey)
+      : _box.put(_lastSyncKey, at.millisecondsSinceEpoch);
+
+  /// The package name of the one app whose steps count, or null for Health
+  /// Connect's merged total. Kept in the key because the box holds numbers.
+  String? get source {
+    for (final key in _box.keys.cast<String>()) {
+      if (key.startsWith(_sourcePrefix)) {
+        return key.substring(_sourcePrefix.length);
+      }
+    }
+    return null;
+  }
+
+  Future<void> setSource(String? packageName) async {
+    await _box.deleteAll([
+      for (final key in _box.keys.cast<String>())
+        if (key.startsWith(_sourcePrefix)) key,
+    ]);
+    if (packageName != null) await _box.put('$_sourcePrefix$packageName', 1);
+  }
 
   DateTime? _time(String key) {
     final millis = _box.get(key);

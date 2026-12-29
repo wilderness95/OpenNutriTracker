@@ -24,7 +24,12 @@ Ugyanezért a fork saját kódja külön mappákba kerül: `lib/features/hu_*`, 
 Beállítások → Health Connect → *Lépésszám szinkronizálása*. Alapból ki van kapcsolva, és a `READ_STEPS` engedélyt csak
 bekapcsoláskor kéri. Az eredeti app a Google Play szabályai miatt vette ki ezt az engedélyt; ez a fork nem kerül fel oda.
 
-- Az app a Health Connect napi összesítését olvassa, így a telefon és az óra lépései nem adódnak össze kétszer.
+- Alapból a Health Connect napi összesítését olvassa az app, ez a telefon és az óra lépéseit időpont szerint egyesíti.
+- *Lépések forrása*: kiválasztható egyetlen app, például az OHealth. Az OHealth a beszámolók szerint a napi lépéseket egy
+  00:00–23:59 közötti bejegyzésként írja be, és ezt az egyesítés nem tudja kezelni: a telefon lépései részben
+  hozzáadódnának. Ha van órás app, a választó a szinkronizálás bekapcsolásakor magától megjelenik.
+- Az egész napot kitöltő edzéseket (az OHealth automatikusan felismert sétái) az edzésimport kihagyja, mert a teljes nap
+  kalóriáját kapnák meg.
 - Első alkalommal az utolsó 30 nap jön át, utána az app minden megnyitásakor az új lépések.
 - A lépések alapból **nem** növelik a kalóriakeretet, mert az aktivitási szint már számol velük. Külön kapcsolóval a szint
   feletti lépések beszámíthatók (5000 / 7500 / 10 000 / 12 500 lépés felett, a négy szint sorrendjében). Az importált

@@ -15,6 +15,10 @@ class StepsState extends Equatable {
   final bool creditEnabled;
   final DateTime? lastSyncAt;
 
+  /// The one app whose steps count; its package name alone when Android does
+  /// not tell its name. Null for Health Connect's merged total.
+  final StepSource? source;
+
   /// The day Home calls today, under the configured start of the day.
   final DateTime? today;
   final Map<DateTime, int> days;
@@ -24,6 +28,7 @@ class StepsState extends Equatable {
     this.goal = StepsBook.defaultGoal,
     this.creditEnabled = false,
     this.lastSyncAt,
+    this.source,
     this.today,
     this.days = const {},
   });
@@ -38,6 +43,8 @@ class StepsState extends Equatable {
     goal,
     creditEnabled,
     lastSyncAt,
+    source?.packageName,
+    source?.label,
     today,
     days,
   ];
@@ -84,6 +91,8 @@ class StepsCubit extends Cubit<StepsState> {
     try {
       final book = await _store.open();
       final config = await _getConfig.getConfig();
+      final source = book.source;
+      final label = source == null ? null : await _source.appLabel(source);
       if (isClosed) return;
       emit(
         StepsState(
@@ -91,6 +100,7 @@ class StepsCubit extends Cubit<StepsState> {
           goal: book.goal,
           creditEnabled: book.creditSince != null,
           lastSyncAt: book.lastSyncAt,
+          source: source == null ? null : StepSource(source, label: label),
           today: DayBoundaryCalc.currentLogicalDayMinutes(
             config.dayStartOffsetTotalMinutes,
           ),
@@ -138,6 +148,30 @@ class StepsCubit extends Cubit<StepsState> {
   Future<void> syncNow() async {
     try {
       _afterSync(await _sync.syncNow(creditLabel: _creditLabel));
+    } finally {
+      await load();
+    }
+  }
+
+  /// Who records steps on this phone, the chosen one included even if it has
+  /// been silent lately.
+  Future<List<StepSource>> readSources() async {
+    final now = DateTime.now();
+    final sources = await _source.readSources(
+      DateTime(now.year, now.month, now.day),
+    );
+    final chosen = state.source;
+    return [
+      ...sources,
+      if (chosen != null &&
+          !sources.any((s) => s.packageName == chosen.packageName))
+        chosen,
+    ];
+  }
+
+  Future<void> setSource(String? packageName) async {
+    try {
+      _afterSync(await _sync.setSource(packageName, creditLabel: _creditLabel));
     } finally {
       await load();
     }

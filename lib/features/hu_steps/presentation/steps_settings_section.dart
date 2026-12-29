@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:logging/logging.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
+import 'package:opennutritracker/features/hu_steps/data/steps_health_source.dart';
 import 'package:opennutritracker/features/hu_steps/data/steps_store.dart';
 import 'package:opennutritracker/features/hu_steps/presentation/steps_cubit.dart';
 import 'package:opennutritracker/features/hu_steps/presentation/steps_widgets.dart';
@@ -65,6 +66,16 @@ class _StepsSettingsSectionState extends State<StepsSettingsSection> {
                 ),
                 enabled: canEdit,
                 onTap: _syncNow,
+              ),
+            ),
+            Semantics(
+              identifier: 'health-sync-steps-source',
+              child: ListTile(
+                leading: const Icon(Icons.watch_rounded),
+                title: Text(s.stepsSourceLabel),
+                subtitle: Text(_sourceName(s, state.source)),
+                enabled: canEdit,
+                onTap: () => _run(() async => _pickSource(await _sources())),
               ),
             ),
             Semantics(
@@ -134,8 +145,48 @@ class _StepsSettingsSectionState extends State<StepsSettingsSection> {
     );
     if (accepted != true) return;
     await _run(() async {
-      if (!await _cubit.enable()) _showMessage(s.stepsPermissionDeniedLabel);
+      if (!await _cubit.enable()) {
+        _showMessage(s.stepsPermissionDeniedLabel);
+        return;
+      }
+      // With a watch app around, ask now: the phone starts counting too as
+      // soon as the permission is given.
+      final sources = await _sources();
+      if (sources.any((source) => !StepSource.isPhone(source.packageName))) {
+        await _pickSource(sources);
+      }
     });
+  }
+
+  Future<List<StepSource>> _sources() => _cubit.readSources();
+
+  String _sourceName(S s, StepSource? source) {
+    if (source == null) return s.stepsSourceAutomaticLabel;
+    if (StepSource.isPhone(source.packageName)) return s.stepsSourcePhoneLabel;
+    return source.label ?? source.packageName;
+  }
+
+  Future<void> _pickSource(List<StepSource> sources) async {
+    if (!mounted) return;
+    final chosen = _cubit.state.source?.packageName;
+    // A record, so that "automatic" differs from a dismissed dialog.
+    final picked = await showDialog<({String? packageName})>(
+      context: context,
+      builder: (_) => _StepSourceDialog(
+        options: [
+          (packageName: null, title: _sourceName(S.of(context), null)),
+          for (final source in sources)
+            (
+              packageName: source.packageName,
+              title:
+                  '${_sourceName(S.of(context), source)}\n'
+                  '${S.of(context).stepsTodayLabel(formatSteps(context, source.stepsToday))}',
+            ),
+        ],
+        chosen: chosen,
+      ),
+    );
+    if (picked != null) await _cubit.setSource(picked.packageName);
   }
 
   Future<void> _syncNow() => _run(_cubit.syncNow);
@@ -167,6 +218,48 @@ class _StepsSettingsSectionState extends State<StepsSettingsSection> {
       builder: (_) => _StepsGoalDialog(goal: current),
     );
     if (goal != null) await _run(() => _cubit.setGoal(goal));
+  }
+}
+
+class _StepSourceDialog extends StatelessWidget {
+  final List<({String? packageName, String title})> options;
+  final String? chosen;
+
+  const _StepSourceDialog({required this.options, required this.chosen});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    return SimpleDialog(
+      title: Text(s.stepsSourceLabel),
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+          child: Text(s.stepsSourceBody),
+        ),
+        for (final option in options)
+          Semantics(
+            identifier:
+                'steps-source-'
+                '${option.packageName?.replaceAll('.', '-') ?? 'automatic'}',
+            child: SimpleDialogOption(
+              onPressed: () =>
+                  Navigator.of(context).pop((packageName: option.packageName)),
+              child: Row(
+                children: [
+                  Icon(
+                    option.packageName == chosen
+                        ? Icons.radio_button_checked_rounded
+                        : Icons.radio_button_off_rounded,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(option.title)),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
   }
 }
 

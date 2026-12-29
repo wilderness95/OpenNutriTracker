@@ -34,6 +34,10 @@ class StepsHiveProvider extends MemoryHiveDBProvider {
 /// Health Connect without a phone.
 class FakeStepsSource implements StepsHealthSource {
   Map<DateTime, int> days = {};
+
+  /// Totals by package name, for reads of one source only.
+  Map<String, Map<DateTime, int>> daysBySource = {};
+  List<StepSource> sources = [];
   int stepsBetween = 0;
   bool granted = true;
   bool available = true;
@@ -44,6 +48,7 @@ class FakeStepsSource implements StepsHealthSource {
 
   final reads = <(DateTime, DateTime)>[];
   final intervals = <(DateTime, DateTime)>[];
+  final readSourceNames = <String?>[];
   int permissionRequests = 0;
 
   @override
@@ -58,19 +63,34 @@ class FakeStepsSource implements StepsHealthSource {
   @override
   Future<Map<DateTime, int>> readDailySteps(
     DateTime from,
-    DateTime toExclusive,
-  ) async {
+    DateTime toExclusive, {
+    String? source,
+  }) async {
     reads.add((from, toExclusive));
+    readSourceNames.add(source);
     await gate?.future;
     if (error != null) throw error!;
-    return days;
+    return source == null ? days : daysBySource[source] ?? {};
   }
 
   @override
-  Future<int> readStepsBetween(DateTime from, DateTime to) async {
+  Future<int> readStepsBetween(
+    DateTime from,
+    DateTime to, {
+    String? source,
+  }) async {
     intervals.add((from, to));
     return stepsBetween;
   }
+
+  @override
+  Future<List<StepSource>> readSources(DateTime today) async => sources;
+
+  @override
+  Future<String?> appLabel(String packageName) async => sources
+      .where((source) => source.packageName == packageName)
+      .firstOrNull
+      ?.label;
 
   @override
   Future<bool> openHealthConnect() async => true;
