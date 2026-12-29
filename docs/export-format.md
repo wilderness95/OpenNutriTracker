@@ -31,6 +31,7 @@ next to its CSV counterpart will not find one.
 | `goal_settings.json`             | The profile's goal settings. See [below](#goal_settingsjson). |
 | `user_favourites.json`           | The starred foods and meals, each with a meal snapshot. See [below](#user_favouritesjson). |
 | `tracked_day_boundary.json`      | The day boundary the tracked days are keyed by. See [below](#tracked_day_boundaryjson--tracked_day_boundarycsv). |
+| `hu_*.json`                      | This fork only. See [Fork files](#fork-files).            |
 
 **CSV bundle**
 
@@ -53,7 +54,7 @@ A CSV export carries none, and the CSV importer does not restore them — anothe
 JSON for anything you intend to restore from.
 
 The **profile box** — height, birthday, PAL, goal — is intentionally not
-included; see `lib/core/data/data_source/user_data_source.dart`. Note this is the
+included by the original app (this fork adds it, see [Fork files](#fork-files)); see `lib/core/data/data_source/user_data_source.dart`. Note this is the
 profile only: your logged **weight history** *is* exported, as `weight_log.json`,
 and so are the **goal settings** you set under Settings → Calculations, as
 `goal_settings.json` ([#1363](https://github.com/simonoppowa/OpenNutriTracker/issues/1363)).
@@ -464,6 +465,29 @@ it in a spreadsheet.
 `user_activity.csv` and `user_tracked_day.csv`, and Settings → Import uses the
 same format toggle as the export. External tooling can therefore write either
 shape — subject to the tracked-day loss above.
+
+## Fork files
+
+This fork's JSON bundle is a full backup. It adds the files below; the original
+app ignores them, and a zip without them imports here as before. Every one is
+optional, and checked before anything on the device changes. What the zip holds
+wins over the same entry on the device, and entries it does not hold are kept.
+The code is in `lib/features/hu_export/`.
+
+| File                | Notes                                                            |
+| ------------------- | ---------------------------------------------------------------- |
+| `hu_steps.json`     | Daily steps and their goal.                                      |
+| `hu_water.json`     | Logged water.                                                    |
+| `hu_fasting.json`   | Fasts. One still running does not replace one running here.      |
+| `hu_own_foods.json` | Saved foods of your own.                                         |
+| `hu_body.json`      | Body measurements in cm by part and day, and their goals.        |
+| `hu_profile.json`   | Birthday, height, weight, target weight, gender, activity level, goal. The newest entry of the weight log decides the current weight. |
+
+App settings (theme, language, units, reminders) are not in any bundle.
+
+**Excel.** The third choice, next to the backup and CSV, writes one `.xlsx`
+workbook with a sheet per kind of data, in the language of the app. It is for
+reading and cannot be imported.
 
 ## Syncthing-friendly notes
 

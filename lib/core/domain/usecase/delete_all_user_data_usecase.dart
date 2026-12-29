@@ -40,6 +40,9 @@ class DeleteAllUserDataUsecase {
   /// and so has no getter on [HiveDBProvider].
   final Future<void> Function()? _clearStepRecords;
 
+  /// The same for the body measurements.
+  final Future<void> Function()? _clearBodyRecords;
+
   DeleteAllUserDataUsecase(
     this._hiveDBProvider,
     this._reminders,
@@ -47,10 +50,12 @@ class DeleteAllUserDataUsecase {
     CalorieWidgetStore? calorieWidgetStore,
     void Function()? forgetTipRecord,
     Future<void> Function()? clearStepRecords,
+    Future<void> Function()? clearBodyRecords,
   }) : _calorieWidgetStore =
            calorieWidgetStore ?? HomeWidgetCalorieStore(),
        _forgetTipRecord = forgetTipRecord,
-       _clearStepRecords = clearStepRecords;
+       _clearStepRecords = clearStepRecords,
+       _clearBodyRecords = clearBodyRecords;
 
   Future<void> deleteAll() async {
     _log.info('Clearing the active profile\'s Hive boxes on user request');
@@ -86,6 +91,7 @@ class DeleteAllUserDataUsecase {
         _hiveDBProvider.fastingBox.clear(),
         _hiveDBProvider.favouriteMealBox.clear(),
         ?_clearStepRecords?.call(),
+        ?_clearBodyRecords?.call(),
       ]);
       await recordTrackedDayBoundary(ConfigDataSource(_hiveDBProvider));
     });

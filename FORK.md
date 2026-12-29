@@ -13,6 +13,8 @@ Ez a [simonoppowa/OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTrac
 | Alapétel-adatbázis | a projekt saját Supabase szervere | alapból kikapcsolva, mert a kulcsa nem nyilvános |
 | Lépésszám | nincs | napi lépések a Health Connectből (kezdőképernyő, napló, trendek) |
 | Termékkeresés | az eszköz országát részesíti előnyben | magyar terméktár a telefonon, választható ország, „Csak magyar termékek” szűrő |
+| Testméretek | nincs | 12 testrész centiben, céllal és grafikonnal |
+| Export | JSON és CSV, a profil, a víz és a böjt nélkül | teljes mentés, Excel és CSV |
 | Kezelés | menü nyílik a + gombra, törlés hosszú nyomásra, újratöltéskor töltőkarika | lásd [Gyorsabb kezelés](#gyorsabb-kezelés) |
 | Hibajelentés, forráskód link | eredeti projekt | ez a repó |
 | CI | áruházi kiadás, Weblate | `Fork CI`: elemzés, tesztek, APK, kiadás |
@@ -62,6 +64,21 @@ Kódja: `lib/features/hu_flow/`. A meglévő fájlokban csak bekötések vannak.
 - A kezdőképernyő, a napló, a profil és a trendek újratöltés közben a képernyőn maradnak, a gyűrű és a sávok a régi értéktől
   mozdulnak az újig.
 - Finom rezgés naplózáskor, beolvasáskor és a napi cél (kalória, víz, lépés) elérésekor.
+
+## Testméretek
+
+*Profil → Testméretek*, kódja: `lib/features/hu_body/`. Derék, has, csípő, mellkas, váll, nyak, felkar, comb és vádli, centiben,
+testrészenként saját céllal. A trendeknél külön kártyán is látszik. A Health Connecttel nem szinkronizál, csak az appban
+és az exportban van meg.
+
+## Export
+
+*Beállítások → Alkalmazásadatok exportálása/importálása*, kódja: `lib/features/hu_export/`.
+
+- **Mentés**: minden adat egy zipben, képekkel, visszatölthető. A beállítások (téma, nyelv, mértékegység, emlékeztetők) nincsenek
+  benne. A fájlok leírása: [docs/export-format.md](docs/export-format.md#fork-files).
+- **Excel**: egy munkafüzet, adatfajtánként egy lappal. Nem tölthető vissza.
+- **CSV**: az eredeti app formátuma, változatlanul.
 
 ## Mit küld el az app
 

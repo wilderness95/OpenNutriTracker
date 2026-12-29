@@ -62,6 +62,20 @@ Future<void> deleteWithUndo(
   final s = S.of(context);
   final undo = locator<UndoDeleteUsecase>().remember(intake);
   await delete();
+  showUndoSnackBar(messenger, s, () async {
+    await undo();
+    locator<HomeBloc>().add(const LoadItemsEvent());
+    locator<DiaryBloc>().add(const LoadDiaryYearEvent());
+    locator<CalendarDayBloc>().add(const RefreshCalendarDayEvent());
+  });
+}
+
+/// Says that something was deleted, and offers [undo] for five seconds.
+void showUndoSnackBar(
+  ScaffoldMessengerState messenger,
+  S s,
+  Future<void> Function() undo,
+) {
   // At once, not behind the one before: that one's undo is over.
   messenger
     ..hideCurrentSnackBar()
@@ -73,15 +87,7 @@ Future<void> deleteWithUndo(
         persist: false,
         // "Visszavonás" is long enough to get a line of its own otherwise.
         actionOverflowThreshold: 0.6,
-        action: SnackBarAction(
-          label: s.undoLabel,
-          onPressed: () async {
-            await undo();
-            locator<HomeBloc>().add(const LoadItemsEvent());
-            locator<DiaryBloc>().add(const LoadDiaryYearEvent());
-            locator<CalendarDayBloc>().add(const RefreshCalendarDayEvent());
-          },
-        ),
+        action: SnackBarAction(label: s.undoLabel, onPressed: undo),
       ),
     );
 }

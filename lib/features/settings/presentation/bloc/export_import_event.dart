@@ -16,6 +16,16 @@ class ExportDataEvent extends ExportImportEvent {
   List<Object?> get props => [format];
 }
 
+/// Fork: the same data as an Excel workbook, which is not imported again.
+class ExportSpreadsheetEvent extends ExportImportEvent {
+  final SpreadsheetNames names;
+
+  const ExportSpreadsheetEvent(this.names);
+
+  @override
+  List<Object?> get props => [names];
+}
+
 class ImportDataEvent extends ExportImportEvent {
   /// Which format the user picked from the export/import dialog's
   /// segmented control. Determines whether the import reads a JSON zip

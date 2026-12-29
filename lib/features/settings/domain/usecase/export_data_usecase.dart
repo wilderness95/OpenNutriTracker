@@ -22,6 +22,7 @@ import 'package:opennutritracker/core/utils/csv_data_exporter.dart';
 import 'package:opennutritracker/core/utils/export_write_verifier.dart';
 import 'package:opennutritracker/core/utils/tracked_day_lock.dart';
 import 'package:opennutritracker/core/utils/user_image_storage.dart';
+import 'package:opennutritracker/features/hu_export/domain/full_backup.dart';
 import 'package:opennutritracker/features/hu_steps/data/steps_store.dart';
 import 'package:opennutritracker/features/hu_steps/domain/steps_backup.dart';
 import 'package:opennutritracker/features/settings/domain/export_import_failure.dart';
@@ -47,6 +48,10 @@ class ExportDataUsecase {
   /// Null only in tests that do not look at steps.
   final StepsStore? _stepsStore;
 
+  /// What upstream's bundle leaves out. Null only in tests that do not look
+  /// at it.
+  final FullBackup? _fullBackup;
+
   ExportDataUsecase(
     this._userActivityRepository,
     this._intakeRepository,
@@ -58,7 +63,9 @@ class ExportDataUsecase {
     this._configRepository,
     this._favouriteMealRepository, {
     StepsStore? stepsStore,
-  }) : _stepsStore = stepsStore;
+    FullBackup? fullBackup,
+  }) : _stepsStore = stepsStore,
+       _fullBackup = fullBackup;
 
   /// Exports user activity, intake, tracked day, recipe, weight-log, Custom
   /// activity template and favourites data, plus the profile's goal
@@ -335,6 +342,12 @@ class ExportDataUsecase {
           archive.addFile(
             ArchiveFile(StepsBackup.jsonFileName, bytes.length, bytes),
           );
+        }
+
+        final rest = await _fullBackup?.read() ?? const <String, Object?>{};
+        for (final MapEntry(:key, :value) in rest.entries) {
+          final bytes = utf8.encode(jsonEncode(value));
+          archive.addFile(ArchiveFile(key, bytes.length, bytes));
         }
       }
     });

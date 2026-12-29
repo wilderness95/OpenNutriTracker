@@ -4,8 +4,8 @@ import 'package:opennutritracker/core/utils/locator.dart';
 import 'package:opennutritracker/features/diary/presentation/bloc/calendar_day_bloc.dart';
 import 'package:opennutritracker/features/diary/presentation/bloc/diary_bloc.dart';
 import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart';
+import 'package:opennutritracker/features/hu_export/presentation/export_kind.dart';
 import 'package:opennutritracker/features/profile/presentation/bloc/profile_bloc.dart';
-import 'package:opennutritracker/features/settings/domain/usecase/export_data_usecase.dart';
 import 'package:opennutritracker/features/settings/presentation/bloc/export_import_bloc.dart';
 import 'package:opennutritracker/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:opennutritracker/features/settings/presentation/widgets/export_import_error_text.dart';
@@ -15,9 +15,10 @@ import 'package:opennutritracker/generated/l10n.dart';
 /// Export / Import App Data dialog. A SegmentedButton at the top picks
 /// which format the user is working with — JSON (the canonical
 /// backup-and-restore format the app round-trips through) or CSV (a
-/// spreadsheet-friendly view).
+/// spreadsheet-friendly view). This fork adds an Excel workbook between them,
+/// which can only be exported.
 ///
-/// Both segments support Export and Import. The asymmetry is that CSV
+/// Both of those support Export and Import. The asymmetry is that CSV
 /// export omits recipes (the nested-ingredient shape doesn't flatten
 /// cleanly) and CSV import therefore doesn't restore recipes either —
 /// a user who wants their recipes in a backup should pick JSON.
@@ -34,7 +35,7 @@ class _ExportImportDialogState extends State<ExportImportDialog> {
   final _diaryBloc = locator<DiaryBloc>();
   final _calendarDayBloc = locator<CalendarDayBloc>();
 
-  ExportFormat _exportFormat = ExportFormat.json;
+  ExportKind _exportFormat = ExportKind.backup;
 
   @override
   Widget build(BuildContext context) {
@@ -49,16 +50,14 @@ class _ExportImportDialogState extends State<ExportImportDialog> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SegmentedButton<ExportFormat>(
-                segments: const [
-                  ButtonSegment(
-                    value: ExportFormat.json,
-                    label: Text('JSON'),
-                  ),
-                  ButtonSegment(
-                    value: ExportFormat.csv,
-                    label: Text('CSV'),
-                  ),
+              SegmentedButton<ExportKind>(
+                showSelectedIcon: false,
+                segments: [
+                  for (final kind in ExportKind.values)
+                    ButtonSegment(
+                      value: kind,
+                      label: Text(kind.label(S.of(context)), maxLines: 1),
+                    ),
                 ],
                 selected: {_exportFormat},
                 onSelectionChanged: (next) {
@@ -69,7 +68,7 @@ class _ExportImportDialogState extends State<ExportImportDialog> {
                   _exportImportBloc.add(ResetExportImportStateEvent());
                 },
               ),
-              if (_exportFormat == ExportFormat.csv) ...[
+              if (_exportFormat == ExportKind.csv) ...[
                 const SizedBox(height: 12),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -97,7 +96,7 @@ class _ExportImportDialogState extends State<ExportImportDialog> {
                 builder: (context, state) {
                   if (state is ExportImportInitial) {
                     return Text(
-                      S.of(context).exportImportDescription,
+                      _exportFormat.description(S.of(context)),
                       overflow: TextOverflow.ellipsis,
                       maxLines: 15,
                     );
@@ -146,16 +145,19 @@ class _ExportImportDialogState extends State<ExportImportDialog> {
       actions: <Widget>[
         TextButton(
           onPressed: () => _exportImportBloc.add(
-            ExportDataEvent(format: _exportFormat),
+            switch (_exportFormat.format) {
+              null => ExportSpreadsheetEvent(spreadsheetNamesOf(context)),
+              final format => ExportDataEvent(format: format),
+            },
           ),
           child: Text(S.of(context).exportAction),
         ),
-        TextButton(
-          onPressed: () => _exportImportBloc.add(
-            ImportDataEvent(format: _exportFormat),
+        if (_exportFormat.format case final format?)
+          TextButton(
+            onPressed: () =>
+                _exportImportBloc.add(ImportDataEvent(format: format)),
+            child: Text(S.of(context).importAction),
           ),
-          child: Text(S.of(context).importAction),
-        ),
       ],
     );
   }

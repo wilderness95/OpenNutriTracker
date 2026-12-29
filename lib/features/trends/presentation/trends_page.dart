@@ -13,6 +13,7 @@ import 'package:opennutritracker/core/styles/dimens.dart';
 import 'package:opennutritracker/core/utils/calc/unit_calc.dart';
 import 'package:opennutritracker/core/utils/energy_display.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
+import 'package:opennutritracker/features/hu_body/presentation/body_trend_card.dart';
 import 'package:opennutritracker/features/hu_steps/presentation/steps_widgets.dart';
 import 'package:opennutritracker/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:opennutritracker/features/profile/presentation/widgets/set_weight_dialog.dart';
@@ -97,6 +98,7 @@ class _TrendsView extends StatelessWidget {
               rangeDays: state.windowDays,
               palette: palette,
             ),
+            const BodyTrendCard(),
           ],
         );
       },

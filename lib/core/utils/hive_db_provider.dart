@@ -73,6 +73,8 @@ class HiveDBProvider extends ChangeNotifier {
   // Fork: daily step totals and step settings (lib/features/hu_steps/).
   // Opened on demand by StepsStore; listed below so it goes with its profile.
   static const stepsBoxName = 'HuStepsBox';
+  // Fork: body measurements in cm (lib/features/hu_body/), likewise.
+  static const bodyBoxName = 'HuBodyBox';
   // #471: app-wide settings shared across every profile (theme, language,
   // units, notifications, anonymous-data consent, view preferences, ...).
   // Only the genuinely personal nutrition goals live in the per-profile
@@ -94,6 +96,7 @@ class HiveDBProvider extends ChangeNotifier {
     fastingBoxName,
     favouriteMealBoxName,
     stepsBoxName,
+    bodyBoxName,
   ];
 
   // Global boxes — opened once, never closed on a profile switch.

@@ -122,6 +122,10 @@ import 'package:opennutritracker/features/fasting/domain/usecase/complete_fastin
 import 'package:opennutritracker/features/fasting/domain/usecase/get_active_fasting_session_usecase.dart';
 import 'package:opennutritracker/features/fasting/domain/usecase/start_fasting_usecase.dart';
 import 'package:opennutritracker/features/fasting/presentation/bloc/fasting_bloc.dart';
+import 'package:opennutritracker/features/hu_body/data/body_store.dart';
+import 'package:opennutritracker/features/hu_body/presentation/body_cubit.dart';
+import 'package:opennutritracker/features/hu_export/domain/export_spreadsheet_usecase.dart';
+import 'package:opennutritracker/features/hu_export/domain/full_backup.dart';
 import 'package:opennutritracker/features/hu_food/data/disabled_sp_food_data_source.dart';
 import 'package:opennutritracker/features/hu_food/data/food_backend_config.dart';
 import 'package:opennutritracker/features/hu_food/data/food_country_store.dart';
@@ -220,6 +224,7 @@ Future<void> initLocator() async {
       calorieWidgetStore: locator<CalorieWidgetStore>(),
       forgetTipRecord: () => locator<TipJarCubit>().forgetTip(),
       clearStepRecords: () => locator<StepsStore>().clear(),
+      clearBodyRecords: () => locator<BodyStore>().clear(),
     ),
   );
 
@@ -343,6 +348,7 @@ Future<void> initLocator() async {
       locator(),
       locator(),
       locator(), // SettingsBloc: today's goals after an import (#1363)
+      exportSpreadsheetUsecase: locator(),
     ),
   );
   // Lazy singleton: shared between RecipesPage's Custom Meals tab and the
@@ -597,6 +603,7 @@ Future<void> initLocator() async {
       locator(),
       locator(),
       stepsStore: locator(),
+      fullBackup: locator(),
     ),
   );
   locator.registerLazySingleton(
@@ -610,6 +617,7 @@ Future<void> initLocator() async {
       locator(),
       locator(),
       stepsStore: locator(),
+      fullBackup: locator(),
       restoreTrackedDays:
           (
             write, {
@@ -764,7 +772,31 @@ Future<void> initLocator() async {
   final healthService = await createHealthService();
   locator.registerLazySingleton<HealthService>(() => healthService);
 
-  // Fork: step counter and food search country.
+  // Fork: full export, body measurements, step counter and food search country.
+  locator.registerLazySingleton<FullBackup>(
+    () => FullBackup(hiveDBProvider, locator(), locator(), locator()),
+  );
+  locator.registerLazySingleton<ExportSpreadsheetUsecase>(
+    () => ExportSpreadsheetUsecase(
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+    ),
+  );
+  locator.registerLazySingleton<BodyStore>(() => BodyStore(hiveDBProvider));
+  locator.registerLazySingleton<BodyCubit>(
+    () => BodyCubit(locator(), hiveDBProvider)..load(),
+  );
   locator.registerLazySingleton<StepsStore>(() => StepsStore(hiveDBProvider));
   locator.registerLazySingleton<StepsHealthSource>(
     () => HealthConnectStepsSource(),

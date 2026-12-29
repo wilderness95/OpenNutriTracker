@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:logging/logging.dart';
+import 'package:opennutritracker/features/hu_export/domain/export_spreadsheet_usecase.dart';
+import 'package:opennutritracker/features/hu_export/domain/spreadsheet_builder.dart';
 import 'package:opennutritracker/features/settings/domain/export_import_failure.dart';
 import 'package:opennutritracker/features/settings/domain/usecase/download_sample_csv_usecase.dart';
 import 'package:opennutritracker/features/settings/domain/usecase/download_sample_json_usecase.dart';
@@ -44,6 +46,9 @@ class ExportImportBloc extends Bloc<ExportImportEvent, ExportImportState> {
   final ImportRecipesJsonUsecase _importRecipesJsonUsecase;
   final SettingsBloc _settingsBloc;
 
+  /// Null only in tests that do not export a spreadsheet.
+  final ExportSpreadsheetUsecase? _exportSpreadsheetUsecase;
+
   ExportImportBloc(
     this._exportDataUsecase,
     this._importDataUsecase,
@@ -53,8 +58,20 @@ class ExportImportBloc extends Bloc<ExportImportEvent, ExportImportState> {
     this._downloadSampleJsonUsecase,
     this._importMealsJsonUsecase,
     this._importRecipesJsonUsecase,
-    this._settingsBloc,
-  ) : super(ExportImportInitial()) {
+    this._settingsBloc, {
+    ExportSpreadsheetUsecase? exportSpreadsheetUsecase,
+  }) : _exportSpreadsheetUsecase = exportSpreadsheetUsecase,
+       super(ExportImportInitial()) {
+    on<ExportSpreadsheetEvent>((event, emit) async {
+      try {
+        emit(ExportImportLoadingState());
+        final saved = await _exportSpreadsheetUsecase!.export(event.names);
+        emit(saved ? ExportImportSuccess() : ExportImportInitial());
+      } catch (e, stackTrace) {
+        emit(_failed('Export (spreadsheet)', e, stackTrace));
+      }
+    });
+
     on<ExportDataEvent>((event, emit) async {
       try {
         emit(ExportImportLoadingState());

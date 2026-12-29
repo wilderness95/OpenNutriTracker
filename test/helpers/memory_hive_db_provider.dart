@@ -18,6 +18,8 @@ class MemoryHiveDBProvider extends FakeHiveDBProvider {
     super.weightLogBox,
     super.customActivityTemplateBox,
     super.favouriteMealBox,
+    super.waterIntakeBox,
+    super.fastingBox,
   });
 
   @override

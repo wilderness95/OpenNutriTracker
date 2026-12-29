@@ -19,6 +19,8 @@ class StepsHiveProvider extends MemoryHiveDBProvider {
     super.weightLogBox,
     super.customActivityTemplateBox,
     super.favouriteMealBox,
+    super.waterIntakeBox,
+    super.fastingBox,
   });
 
   @override

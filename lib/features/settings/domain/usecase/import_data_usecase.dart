@@ -23,6 +23,7 @@ import 'package:opennutritracker/core/utils/extensions.dart';
 import 'package:opennutritracker/core/utils/off_micronutrient_repair.dart';
 import 'package:opennutritracker/core/utils/tracked_day_lock.dart';
 import 'package:opennutritracker/core/utils/user_image_storage.dart';
+import 'package:opennutritracker/features/hu_export/domain/full_backup.dart';
 import 'package:opennutritracker/features/hu_steps/data/steps_store.dart';
 import 'package:opennutritracker/features/hu_steps/domain/steps_backup.dart';
 import 'package:opennutritracker/features/settings/domain/export_import_failure.dart';
@@ -68,6 +69,9 @@ class ImportDataUsecase {
   /// Null only in tests that do not look at steps.
   final StepsStore? _stepsStore;
 
+  /// Null only in tests that do not look at what it holds.
+  final FullBackup? _fullBackup;
+
   ImportDataUsecase(
     this._userActivityRepository,
     this._intakeRepository,
@@ -80,9 +84,11 @@ class ImportDataUsecase {
     PickImportFile pickFile = _pickAnyFile,
     RestoreTrackedDays? restoreTrackedDays,
     StepsStore? stepsStore,
+    FullBackup? fullBackup,
   }) : _pickFile = pickFile,
        _restoreTrackedDays = restoreTrackedDays,
-       _stepsStore = stepsStore;
+       _stepsStore = stepsStore,
+       _fullBackup = fullBackup;
 
   /// Imports user activity, intake, tracked day, and (optionally) recipe,
   /// weight log, Custom activity template, goal settings and favourites
@@ -187,6 +193,16 @@ class ImportDataUsecase {
             ),
           );
 
+    final restoreRest = _fullBackup?.prepareRestore(<T>(name, parse) {
+      final file = archive.findFile(name);
+      if (file == null) return null;
+      return ExportImportFailure.guardSync(
+        ExportImportFailureReason.unreadableOrWrongFormat,
+        'Could not parse $name',
+        () => parse(_decodeFinite(utf8.decode(file.content as List<int>))),
+      );
+    });
+
     final keyedBy = _decodeBoundary(
       archive.findFile(TrackedDayBoundaryRecord.jsonFileName),
       TrackedDayBoundaryRecord.fromJson,
@@ -227,6 +243,7 @@ class ImportDataUsecase {
 
       final stepsStore = _stepsStore;
       if (steps != null && stepsStore != null) await steps.restore(stepsStore);
+      await restoreRest?.call();
 
       final recipeDir = await UserImageStorage.ensureDirectory(
         UserImageKind.recipe,
