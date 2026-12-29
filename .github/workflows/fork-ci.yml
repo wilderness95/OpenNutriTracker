@@ -13,6 +13,11 @@ on:
     tags: ['hu-v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Kiadás verziószáma, pl. 1.0.0 (üresen: csak próba-APK)'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -21,8 +26,42 @@ concurrency:
   group: fork-ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# A release is started either from the Actions page with a version or by
+# pushing a tag. Empty for everything else.
+env:
+  RELEASE_VERSION: ${{ inputs.version || (github.ref_type == 'tag' && github.ref_name) || '' }}
+
 jobs:
+  # Says no before the long jobs run, not after them.
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        run: |
+          [ -n "$RELEASE_VERSION" ] || exit 0
+          version="${RELEASE_VERSION#hu-v}"
+          fail() { echo "::error::$1"; exit 1; }
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
+            fail "A verziószám három szám legyen, például 1.0.0. Ez nem az: $version"
+          [ "$HAS_KEY" = true ] ||
+            fail "Kiadáshoz kell az ANDROID_KEYSTORE_BASE64 secret (FORK.md, Kiadás)."
+          if [ "$GITHUB_REF_TYPE" != tag ]; then
+            [ "$GITHUB_REF_NAME" = main ] || fail "Kiadás csak a main ágról indítható."
+            if gh api "repos/$GH_REPO/git/ref/tags/hu-v$version" --silent 2>/dev/null; then
+              fail "A hu-v$version kiadás már létezik, adj meg nagyobb számot."
+            fi
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
   checks:
+    needs: version
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -40,6 +79,7 @@ jobs:
       - run: flutter test
 
   apk:
+    needs: version
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -74,8 +114,8 @@ jobs:
       - run: flutter gen-l10n
       - run: dart run build_runner build
 
-      # Pull requests never see the key. A tag without one fails: a release
-      # signed with another key could not be installed over the last one.
+      # Pull requests never see the key. A release without one was refused
+      # above: signed with another key it would not install over the last one.
       - name: Signing key
         id: key
         if: github.event_name != 'pull_request'
@@ -86,10 +126,6 @@ jobs:
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE" ]; then
-            if [ "$GITHUB_REF_TYPE" = tag ]; then
-              echo "::error::A release needs the ANDROID_KEYSTORE_BASE64 secret."
-              exit 1
-            fi
             echo "::notice::No ANDROID_KEYSTORE_BASE64 secret; building a debug APK."
             exit 0
           fi
@@ -110,11 +146,13 @@ jobs:
 
       - name: Release APK
         if: steps.key.outputs.present == 'true'
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
         run: |
           # versionCode starts above upstream's build numbers and only grows.
           args=(--build-number "$((1000 + GITHUB_RUN_NUMBER))")
-          if [ "$GITHUB_REF_TYPE" = tag ]; then
-            args+=(--build-name "${GITHUB_REF_NAME#hu-v}")
+          if [ -n "$VERSION" ]; then
+            args+=(--build-name "$VERSION")
           fi
           flutter build apk --release --flavor full \
             --target-platform android-arm64 "${args[@]}"
@@ -129,6 +167,7 @@ jobs:
   # Starts the app from a clean install on an emulator and expects the first
   # onboarding page without a single Flutter error.
   boot:
+    needs: version
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -172,8 +211,8 @@ jobs:
           script: flutter test integration_test/app_boot_test.dart --flavor full --reporter expanded
 
   release:
-    if: github.ref_type == 'tag'
-    needs: [checks, apk, boot]
+    if: needs.version.outputs.version != ''
+    needs: [version, checks, apk, boot]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -185,6 +224,13 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.version.outputs.version }}
         run: |
-          gh release create "$GITHUB_REF_NAME" kalorianaplo.apk \
-            --title "Kalórianapló ${GITHUB_REF_NAME#hu-v}" --generate-notes
+          # A release drawn up by hand on the web page made the tag itself.
+          if gh release view "hu-v$VERSION" > /dev/null 2>&1; then
+            gh release upload "hu-v$VERSION" kalorianaplo.apk --clobber
+          else
+            gh release create "hu-v$VERSION" kalorianaplo.apk \
+              --target "$GITHUB_SHA" --latest \
+              --title "Kalórianapló $VERSION" --generate-notes
+          fi
