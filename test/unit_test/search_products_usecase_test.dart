@@ -901,6 +901,28 @@ void main() {
       expect(result.meals.first.code, 'r-1');
     });
 
+    // Fork: accents do not matter.
+    test('own recipes and meals are found without their accents', () async {
+      recipeDataSource.recipes.add(_recipeDbo(id: 'r-1', name: 'Túrós tészta'));
+      getIntakeUsecase.recentIntake = [
+        _intake(
+          'i1',
+          _meal(
+            code: 'm-1',
+            name: 'Házi TÚRÓ',
+            source: MealSourceEntity.custom,
+          ),
+        ),
+      ];
+
+      final result = await useCase.searchOFFProductsByString('turo');
+
+      expect(
+        result.meals.map((meal) => meal.name),
+        unorderedEquals(['Túrós tészta', 'Házi TÚRÓ']),
+      );
+    });
+
     test('recipe and custom meal with the same name do not dedup-collide',
         () async {
       recipeDataSource.recipes
