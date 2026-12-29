@@ -3,6 +3,7 @@
   "activityLabel": "Tevékenység",
   "addItemLabel": "Új elem hozzáadása:",
   "addLabel": "Hozzáadás",
+  "addToSectionLabel": "Hozzáadás: {section}",
   "additionalInfoLabelCompendium2011": "A\n„2024-es fizikai tevékenységek\nösszefoglalója”\náltal nyújtott információk",
   "additionalInfoLabelCustom": "Egyedi étel",
   "additionalInfoLabelFDC": "További információk a\nFoodData Central oldalon",
@@ -17,7 +18,7 @@
   "foodSourcesAlwaysEnabledLabel": "Mindig engedélyezve",
   "foodSourcesHelpText": "A keresési eredmények ezekből az élelmiszer-adatbázisokból származnak. Az Open Food Facts biztosítja a termék- és vonalkód-keresés működését, és mindig engedélyezve van.",
   "machineTranslatedNameHint": "A név automatikusan lefordítva",
-  "measureUnitBar": "{count, plural, one{bar} other{bars}}",
+  "measureUnitBar": "{count, plural, one{szelet} other{szelet}}",
   "@measureUnitBar": {
     "placeholders": {
       "count": {
@@ -25,7 +26,7 @@
       }
     }
   },
-  "measureUnitBottle": "{count, plural, one{bottle} other{bottles}}",
+  "measureUnitBottle": "{count, plural, one{palack} other{palack}}",
   "@measureUnitBottle": {
     "placeholders": {
       "count": {
@@ -33,7 +34,7 @@
       }
     }
   },
-  "measureUnitCan": "{count, plural, one{can} other{cans}}",
+  "measureUnitCan": "{count, plural, one{doboz} other{doboz}}",
   "@measureUnitCan": {
     "placeholders": {
       "count": {
@@ -41,7 +42,7 @@
       }
     }
   },
-  "measureUnitCup": "{count, plural, one{cup} other{cups}}",
+  "measureUnitCup": "{count, plural, one{csésze} other{csésze}}",
   "@measureUnitCup": {
     "placeholders": {
       "count": {
@@ -49,7 +50,7 @@
       }
     }
   },
-  "measureUnitEgg": "{count, plural, one{egg} other{eggs}}",
+  "measureUnitEgg": "{count, plural, one{tojás} other{tojás}}",
   "@measureUnitEgg": {
     "placeholders": {
       "count": {
@@ -57,7 +58,7 @@
       }
     }
   },
-  "measureUnitPackage": "{count, plural, one{package} other{packages}}",
+  "measureUnitPackage": "{count, plural, one{csomag} other{csomag}}",
   "@measureUnitPackage": {
     "placeholders": {
       "count": {
@@ -65,7 +66,7 @@
       }
     }
   },
-  "measureUnitPiece": "{count, plural, one{piece} other{pieces}}",
+  "measureUnitPiece": "{count, plural, one{darab} other{darab}}",
   "@measureUnitPiece": {
     "placeholders": {
       "count": {
@@ -73,7 +74,7 @@
       }
     }
   },
-  "measureUnitPortion": "{count, plural, one{portion} other{portions}}",
+  "measureUnitPortion": "{count, plural, one{adag} other{adag}}",
   "@measureUnitPortion": {
     "placeholders": {
       "count": {
@@ -81,7 +82,7 @@
       }
     }
   },
-  "measureUnitServing": "{count, plural, one{serving} other{servings}}",
+  "measureUnitServing": "{count, plural, one{adag} other{adag}}",
   "@measureUnitServing": {
     "placeholders": {
       "count": {
@@ -89,7 +90,7 @@
       }
     }
   },
-  "measureUnitSlice": "{count, plural, one{slice} other{slices}}",
+  "measureUnitSlice": "{count, plural, one{szelet} other{szelet}}",
   "@measureUnitSlice": {
     "placeholders": {
       "count": {
@@ -97,7 +98,7 @@
       }
     }
   },
-  "measureUnitTablespoon": "{count, plural, one{tablespoon} other{tablespoons}}",
+  "measureUnitTablespoon": "{count, plural, one{evőkanál} other{evőkanál}}",
   "@measureUnitTablespoon": {
     "placeholders": {
       "count": {
@@ -105,7 +106,7 @@
       }
     }
   },
-  "measureUnitTeaspoon": "{count, plural, one{teaspoon} other{teaspoons}}",
+  "measureUnitTeaspoon": "{count, plural, one{teáskanál} other{teáskanál}}",
   "@measureUnitTeaspoon": {
     "placeholders": {
       "count": {
@@ -154,7 +155,7 @@
     }
   },
   "barcodeInvalidEan13CheckDigit": "Ez a 13 jegyű vonalkód hibásnak tűnik: az utolsó számjegye nem egyezik a többivel",
-  "baseQuantityLabel": "A tápérték adatonként",
+  "baseQuantityLabel": "Tápérték ennyire",
   "bmiInfo": "A testtömeg-index (BMI) a felnőttek túlsúlyának és elhízásának osztályozására szolgáló mutató. Kifejezésére a testsúly kilogrammban kifejezett értékét osztjuk a testmagasság méterben kifejezett négyzetével (kg/m²).\n\nA BMI nem tesz különbséget a zsír- és az izomtömeg között, ezért egyesek esetében félrevezető eredményt adhat.",
   "bmiInfoClassificationSection": "WHO osztályozás",
   "bmiInfoFormulaSection": "Képlet",
@@ -184,11 +185,11 @@
   "caloriesProfileAveragedLabel": "Átlagos referencia (alapértelmezett)",
   "caloriesProfileEstrogenTypicalLabel": "Az ösztrogénre jellemző referenciaérték",
   "caloriesProfileInfoBody": "Nincs publikált, nem bináris kalóriaalapú alapérték – a referenciaegyenletek férfi és női minták köré épülnek. Alapértelmezés szerint a kettő átlagát használjuk, ami egy semleges kiindulópont, és nem kéri, hogy többet áruljon el a testéről. A Beállításokban található kcal csúszka mindig elérhető a finomhangoláshoz; ez egy kiindulópont, nem egy pontos becslés.",
-  "caloriesProfileInfoTitle": "Kalóriaértékek",
+  "caloriesProfileInfoTitle": "Kalóriareferencia",
   "caloriesProfileTestosteroneTypicalLabel": "A tesztoszteronra jellemző referenciaértékek",
   "carbohydrateLabel": "szénhidrát",
   "carbsLabel": "szénhidrátok",
-  "carbsLabelShort": "c",
+  "carbsLabelShort": "ch",
   "cholesterolLabel": "koleszterin",
   "chooseWeeklyWeightGoalLabel": "Heti súlyváltozás",
   "chooseWeightGoalLabel": "Súlycél kiválasztása",
@@ -298,7 +299,7 @@
   "deleteTimeDialogPluralTitle": "Törli az elemeket?",
   "deleteTimeDialogTitle": "Törli az elemet?",
   "dialogCancelLabel": "MÉGSE",
-  "dialogCopyLabel": "Másolás a mai naphoz",
+  "dialogCopyLabel": "Másolás a mai napra",
   "dialogDeleteLabel": "TÖRLÉS",
   "dialogOKLabel": "OK",
   "diaryFutureDateWarning": "Egy jövőbeli dátumot szerkeszt",
@@ -343,8 +344,8 @@
   "downloadSampleJsonAction": "Mintaételek (json)",
   "downloadSampleRecipesCsvAction": "Receptminta (csv)",
   "downloadSampleRecipesJsonAction": "Receptminta (json)",
-  "duplicateMealDialogContent": "Ez az étel már szerepel a mai menüben. Újra hozzáadja?",
-  "duplicateRecipeLabel": "Másolat",
+  "duplicateMealDialogContent": "Ez az étel ma már szerepel ennél az étkezésnél. Újra hozzáadja?",
+  "duplicateRecipeLabel": "Másolat készítése",
   "duplicateRecipeNameSuffix": "(másolat)",
   "editItemDialogTitle": "Elem szerkesztése",
   "editMealLabel": "Étkezés szerkesztése",
@@ -371,7 +372,7 @@
   "fiberLabel": "rost",
   "flOzUnit": "fl.oz",
   "ftLabel": "ft",
-  "inLabel": "ebben",
+  "inLabel": "in",
   "genderFemaleLabel": "nő",
   "genderLabel": "Nem",
   "genderMaleLabel": "férfi",
@@ -432,7 +433,7 @@
   },
   "importMealErrorLabel": "Érvénytelen QR-kód",
   "importMealLabel": "Megosztott étkezés importálása",
-  "importMealSuccessLabel": "Importált étel",
+  "importMealSuccessLabel": "Étkezés importálva",
   "importMealsCsvAction": "Ételek importálása (csv)",
   "importMealsJsonAction": "Ételek importálása (json)",
   "importOffFetchFailedLabel": "{count} elem nem tölthető be az OpenFoodFacts-ból.",
@@ -466,7 +467,7 @@
   "itemDeletedSnackbar": "Elem törölve",
   "itemUpdatedSnackbar": "Az elem frissítve",
   "kcalGoalInfoActivityExplanation": "A naplózott tevékenységekkel elégetett kalóriákat hozzáadjuk a célhoz, így a tervezett hiány vagy többlet változatlan marad az edzésnapokon.",
-  "kcalGoalInfoActivitySection": "4. lépés · A mai feladat",
+  "kcalGoalInfoActivitySection": "4. lépés · A mai testmozgás",
   "kcalGoalInfoAdjustmentExplanationFlat": "A súlycéljához egy rögzített napi kiigazítás tartozik: −500 kcal fogyáshoz, +500 kcal hízáshoz, 0 a súly megtartásához.",
   "kcalGoalInfoAdjustmentExplanationWeekly": "A heti fogyás mértéke határozza meg a napi kiigazítást. 1 kg testzsír körülbelül 7 700 kcal-t tartalmaz, így minden heti 1 kg-os fogyás a célértéket napi szinten körülbelül 1 100 kcal-val módosítja.",
   "kcalGoalInfoAdjustmentSection": "2. lépés · A súlycél módosítása",
@@ -486,7 +487,7 @@
   "kcalGoalInfoPaRowLabel": "Aktivitási együttható (PA)",
   "kcalGoalInfoPalRowLabel": "Fizikai aktivitási szint (PAL)",
   "kcalGoalInfoResultSection": "A mai kalóriacél",
-  "kcalGoalInfoTaperNote": "Mivel a célsúly csökkentése be van kapcsolva, a beállítás lecsökken, ahogy közeledik a célsúlyhoz (teljes hatás 5 kg felett, kiigazítás 1 kg-on belül).",
+  "kcalGoalInfoTaperNote": "Mivel a célsúly közelében a fokozatos módosítás be van kapcsolva, a kiigazítás egyre kisebb, ahogy közeledik a célsúlyhoz (5 kg felett teljes mértékű, 1 kg-on belül súlytartás).",
   "kcalGoalInfoTdeeExplanation": "A napi teljes energiafelhasználását (TDEE) – azaz azt az energiamennyiséget, amelyet egy átlagos napon felhasznál – az IOM 2005-ös képlete alapján becsüljük meg a kora, a súlya, a magassága és a fizikai aktivitási szintje alapján.",
   "kcalGoalInfoTdeeResultLabel": "Az Ön TDEE-je",
   "kcalGoalInfoTdeeSection": "1. lépés · Fenntartó energia (TDEE)",
@@ -495,6 +496,7 @@
   "kcalTooMuchLabel": "túl sok kcal",
   "kgLabel": "kg",
   "kjLabel": "kJ",
+  "hourShortLabel": "ó",
   "lbsLabel": "font",
   "stLabel": "st",
   "lunchExample": "pl. pizza, saláta, rizs …",
@@ -532,7 +534,7 @@
   "mealKcalLabel": "kcal",
   "mealNameLabel": "Étel neve",
   "mealNameValidationError": "Az étel nevében legalább egy betűnek szerepelnie kell",
-  "mealNutrientsPerQtyLabel": "{qty} {unit} darabonként",
+  "mealNutrientsPerQtyLabel": "Érték ennyire: {qty} {unit}",
   "@mealNutrientsPerQtyLabel": {
     "placeholders": {
       "qty": {
@@ -548,12 +550,12 @@
   "mealPatternMediterranean": "Mediterrán",
   "mealPatternOmad": "OMAD",
   "mealPatternPresetsLabel": "Gyors előbeállítások",
-  "mealPatternStandard": "Átlagos",
+  "mealPatternStandard": "Normál",
   "mealPatternTwoMeal": "Két étkezés",
   "mealProteinLabel": "Fehérje",
   "mealSizeLabel": "Csomagméret",
   "mealSizeLabelImperial": "Kiszerelés (oz/fl oz)",
-  "mealUnitLabel": "Étkezési egység",
+  "mealUnitLabel": "Az étel mértékegysége",
   "micronutrientsLabel": "Mikrotápanyagok",
   "milliliterUnit": "ml",
   "missingProductInfo": "A terméknél hiányoznak a szükséges kalória- vagy makrotápanyag-adatok",
@@ -563,13 +565,13 @@
   "noActivityRecentlyAddedLabel": "Az utóbbi időben nem került rögzítésre tevékenység",
   "noMealsRecentlyAddedLabel": "Mostanában nem lett rögzítve étel",
   "noResultsFound": "Nincs találat",
-  "notAvailableLabel": "N/A",
+  "notAvailableLabel": "nincs adat",
   "nothingAddedLabel": "Semmi sincs hozzáadva",
   "notificationsDailyReminderBody": "Ne felejtse el rögzíteni a mai étkezéseit!",
   "notificationsDailyReminderChannelName": "Napi emlékeztetők",
   "notificationsDailyReminderChannelDescription": "Napi étkezés-naplózási emlékeztető",
   "notificationsDailyReminderTitle": "Kalórianapló",
-  "notificationsPermissionDeniedSnack": "Az értesítési engedély elutasítva.",
+  "notificationsPermissionDeniedSnack": "Az értesítések nincsenek engedélyezve.",
   "nutrientPanelAllHiddenLabel": "Minden tápanyag el van rejtve — a Beállítások → Tápanyagok menüpontban néhányat bekapcsolhat.",
   "nutrientPanelLimitLabel": "korlát",
   "nutrientPanelDayLabel": "Nap",
@@ -594,7 +596,7 @@
   "nutritionalStatusRiskModerate": "Közepes",
   "nutritionalStatusRiskSevere": "Súlyos",
   "nutritionalStatusRiskVerySevere": "Rendkívül súlyos",
-  "nutritionalStatusUnderweight": "Alultáplált",
+  "nutritionalStatusUnderweight": "Sovány",
   "offDisclaimer": "Az alkalmazás által Önnek rendelkezésre bocsátott adatok az Open Food Facts adatbázisból származnak. A rendelkezésre bocsátott információk pontosságára, teljességére vagy megbízhatóságára vonatkozóan semmiféle garancia nem vállalható. Az adatok „adott állapotban” kerülnek rendelkezésre bocsátásra, és az adatok eredeti forrása (Open Food Facts) nem vállal felelősséget az adatok használatából eredő károkért.",
   "onboardingActivityQuestionSubtitle": "Mennyire aktív Ön? (edzések nélkül)",
   "onboardingBirthdayHint": "Dátum megadása",
@@ -622,20 +624,22 @@
   "onboardingWeightExampleHintLbs": "pl. 132",
   "onboardingWeightQuestionSubtitle": "Mennyi a jelenlegi testsúlya?",
   "onboardingFoodUnitsSubtitle": "Hogyan rögzítse az ételeket és italokat",
-  "onboardingWelcomeLabel": "Üdvözöljük itt",
+  "onboardingWelcomeLabel": "Üdvözli Önt a",
   "onboardingWrongHeightLabel": "Adja meg a helyes magasságát",
   "onboardingWrongWeightLabel": "Adja meg a pontos súlyát",
   "onboardingYourGoalLabel": "A kalóriacélja:",
   "onboardingYourMacrosGoalLabel": "Makrotápanyag-céljai:",
+  "onboardingPageProgressSemantic": "{current}. oldal, összesen {total}",
+  "onboardingMacrosChangeLaterHint": "Ezeket később a Beállítások → {category} → {item} menüpontban módosíthatja.",
   "ozUnit": "uncia",
   "paActiveVideoGames": "aktív videojátékok",
   "paActiveVideoGamesDesc": "Wii Sports, Dance Dance Revolution, általános",
   "paAmericanFootballGeneral": "Amerikai futball",
-  "paAmericanFootballGeneralDesc": "gyors rögzítés, megjelölés, általános",
+  "paAmericanFootballGeneralDesc": "érintős, zászlós, általános",
   "paArcheryGeneral": "íjászat",
   "paArcheryGeneralDesc": "nem vadászat",
   "paAutoRacing": "autóversenyzés",
-  "paAutoRacingDesc": "kördiagram",
+  "paAutoRacingDesc": "formaautó",
   "paBackpackingGeneral": "hátizsákos túrázás",
   "paBackpackingGeneralDesc": "általános",
   "paBadmintonGeneral": "tollaslabda",
@@ -659,10 +663,10 @@
   "paBroomball": "seprűlabda",
   "paBroomballDesc": "általános",
   "paCalisthenicsGeneral": "torna",
-  "paCalisthenicsGeneralDesc": "könnyű vagy közepes erőfeszítés, általános (pl. hátgyakorlatok",
+  "paCalisthenicsGeneralDesc": "könnyű vagy közepes erőfeszítés, általános (pl. hátgyakorlatok)",
   "paCanoeingGeneral": "kenuzás",
   "paCanoeingGeneralDesc": "evezés, szabadidős, általános",
-  "paCatch": "foci vagy baseball",
+  "paCatch": "amerikai futball vagy baseball",
   "paCatchDesc": "labdázás",
   "paCheerleading": "pompon-tánc",
   "paCheerleadingDesc": "tornaelemek, versenyszerű",
@@ -675,7 +679,7 @@
   "paCroquet": "krokett",
   "paCroquetDesc": "általános",
   "paCrossCountrySkiing": "sífutás",
-  "paCrossCountrySkiingDesc": "terepfutás, általános",
+  "paCrossCountrySkiingDesc": "sífutás, általános",
   "paCurling": "curling",
   "paCurlingDesc": "általános",
   "paDancingAerobicGeneral": "aerobic",
@@ -685,7 +689,7 @@
   "paDartsWall": "darts",
   "paDartsWallDesc": "fal vagy gyep",
   "paDivingGeneral": "búvárkodás",
-  "paDivingGeneralDesc": "könnyűbúvárkodás, búvárkodás, általáno",
+  "paDivingGeneralDesc": "szabadtüdős és palackos merülés, általános",
   "paDivingSpringboardPlatform": "műugrás vagy toronyugrás",
   "paDivingSpringboardPlatformDesc": "ugródeszka vagy emelvény",
   "paFencing": "vívás",
@@ -714,10 +718,10 @@
   "paHighIntensityIntervalExercise": "nagy intenzitású intervallumos edzés",
   "paHighIntensityIntervalExerciseDesc": "közepes erőfeszítés",
   "paHighIntensityIntervalExerciseVigorous": "erőteljes, nagy intenzitású intervallum edzés",
-  "paHighIntensityIntervalExerciseVigorousDesc": "hegymászó gyakorlatok, guggolásugrások, tabata, erőteljes erőfeszítés",
+  "paHighIntensityIntervalExerciseVigorousDesc": "burpee, hegymászó gyakorlat, felugrás guggolásból, tabata, erőteljes erőfeszítés",
   "paHikingCrossCountry": "túrázás",
-  "paHikingCrossCountryDesc": "terepfutás",
-  "paHockeyField": "jégkorong, pálya",
+  "paHikingCrossCountryDesc": "terepen",
+  "paHockeyField": "gyeplabda",
   "paHockeyFieldDesc": "általános",
   "paHorseRidingGeneral": "lovaglás",
   "paHorseRidingGeneralDesc": "általános",
@@ -742,7 +746,7 @@
   "paMartialArtsModerate": "harcművészetek",
   "paMartialArtsModerateDesc": "különböző típusok, mérsékelt tempó (pl. dzsúdó, dzsúdzsucu, karate, kick-box, taekwondo, tai-bo, muay thai box)",
   "paMartialArtsSlower": "harcművészetek (lassabb tempóban)",
-  "paMartialArtsSlowerDesc": "különböző típusok, lassabb tempó, kezdő előadók, gyakorlás",
+  "paMartialArtsSlowerDesc": "különböző típusok, lassabb tempó, kezdők, gyakorlás",
   "paMotoCross": "motokrossz",
   "paMotoCrossDesc": "terepjáró motorsport, terepjáró, általános",
   "paMountainClimbing": "hegymászás",
@@ -760,11 +764,11 @@
   "paPilates": "pilates",
   "paPoloHorse": "póló",
   "paPoloHorseDesc": "lovon",
-  "paRacquetball": "fallabda",
+  "paRacquetball": "racquetball",
   "paRacquetballDesc": "általános",
-  "paResistanceTraining": "erőnléti edzés",
+  "paResistanceTraining": "súlyzós edzés",
   "paResistanceTrainingDesc": "súlyemelés, szabad súlyos, nautilus vagy univerzális",
-  "paResistanceTrainingVigorous": "erőnléti edzés (intenzív)",
+  "paResistanceTrainingVigorous": "súlyzós edzés (intenzív)",
   "paResistanceTrainingVigorousDesc": "intenzív edzés, erőemelés vagy testépítés",
   "paRodeoSportGeneralModerate": "rodeo-sportok",
   "paRodeoSportGeneralModerateDesc": "általános, közepes erőfeszítés",
@@ -775,7 +779,7 @@
   "paRopeSkippingGeneral": "ugrókötél",
   "paRopeSkippingGeneralDesc": "általános",
   "paRugbyCompetitive": "rögbi",
-  "paRugbyCompetitiveDesc": "szövetség, csapat, versenyszerű",
+  "paRugbyCompetitiveDesc": "union, csapat, versenyszerű",
   "paRugbyNonCompetitive": "érintéses rögbi",
   "paRugbyNonCompetitiveDesc": "alkalmi, nem versenyszerű",
   "paRunningGeneral": "futás",
@@ -785,15 +789,15 @@
   "paShuffleboard": "koronglökés",
   "paShuffleboardDesc": "általános",
   "paSkateboardingGeneral": "gördeszkázás",
-  "paSkateboardingGeneralDesc": "általában közepes erőfeszítést igényel",
+  "paSkateboardingGeneralDesc": "általános, közepes erőfeszítés",
   "paSkatingRoller": "görkorcsolyázás",
   "paSkatingRollerDesc": "általános",
   "paSkiingGeneral": "síelés",
   "paSkiingGeneralDesc": "általános",
   "paSkiingWaterWakeboarding": "vízisíelés",
-  "paSkiingWaterWakeboardingDesc": "vízi sportok vagy wakeboardozás",
+  "paSkiingWaterWakeboardingDesc": "vízisí vagy wakeboard",
   "paSkydiving": "ejtőernyőzés",
-  "paSkydivingDesc": "ejtőernyős ugrás, bázisugrás, bungee jumpin",
+  "paSkydivingDesc": "ejtőernyős ugrás, bázisugrás, bungee jumping",
   "paSnorkeling": "sznorkelezés",
   "paSnorkelingDesc": "általános",
   "paSnowShovingModerate": "hólapátolás",
@@ -808,9 +812,9 @@
   "paStretching": "nyújtás",
   "paStretchingDesc": "enyhe, általános",
   "paSurfing": "szörfözés",
-  "paSurfingDesc": "szervezet vagy testület, általános",
+  "paSurfingDesc": "testszörf vagy szörfdeszka, általános",
   "paSwimmingGeneral": "úszás",
-  "paSwimmingGeneralDesc": "ízben lebegés, közepes erőfeszítés, általános",
+  "paSwimmingGeneralDesc": "taposás vízben, közepes erőfeszítés, általános",
   "paTableTennisGeneral": "asztalitenisz",
   "paTableTennisGeneralDesc": "asztalitenisz, pingpong",
   "paTaiChiQiGongGeneral": "tai chi, qi gong",
@@ -832,7 +836,7 @@
   "paWalkingForPleasureDesc": "kikapcsolódásból",
   "paWalkingTheDog": "kutyasétáltatás",
   "paWalkingTheDogDesc": "általános",
-  "paWallyball": "fallabda",
+  "paWallyball": "wallyball",
   "paWallyballDesc": "általános",
   "paWaterAerobics": "vízi tornagyakorlat",
   "paWaterAerobicsDesc": "vízi aerobik, vízi torna",
@@ -920,7 +924,7 @@
   "recipeInvalidTotalWeightLabel": "A teljes súlynak nullánál nagyobbnak kell lennie",
   "recipeLogCtaLabel": "Recept naplózása",
   "recipeNameLabel": "Recept neve",
-  "recipeNameRequiredLabel": "A receptnek nevet kell adnia",
+  "recipeNameRequiredLabel": "Adjon nevet a receptnek",
   "recipeNeedsIngredientsLabel": "Legalább egy hozzávalót adjon meg",
   "recipeNoIngredientsLabel": "Még nincsenek hozzávalók",
   "recipeNutritionPer100Label": "100 grammonként",
@@ -948,17 +952,17 @@
   "scannerManualEntryDialogTitle": "Vonalkód megadása",
   "scannerManualEntryFieldHint": "8–14 számjegy",
   "scannerManualEntryInvalid": "Úgy tűnik, hogy ez a vonalkód érvénytelen. Kérjük, ellenőrizze a számokat, majd próbálja meg újra.",
-  "scannerManualEntrySubmit": "Megkeresés",
+  "scannerManualEntrySubmit": "Keresés",
   "searchDefaultLabel": "Kérjük, írja be a keresett szót!",
   "searchFoodPage": "Élelmiszer",
   "searchLabel": "Keresés",
   "searchProductsPage": "Termékek",
   "searchResultsLabel": "Keresési eredmények",
-  "selectGenderDialogLabel": "Nemem kiválasztása",
+  "selectGenderDialogLabel": "Nem kiválasztása",
   "selectHeightDialogLabel": "Magasság megadása",
   "selectPalCategoryLabel": "Aktivitási szint kiválasztása",
   "selectWeightDialogLabel": "Súly kiválasztása",
-  "selectionCountLabel": "kiválasztva {count}",
+  "selectionCountLabel": "{count} kiválasztva",
   "@selectionCountLabel": {
     "placeholders": {
       "count": {
@@ -974,7 +978,7 @@
   "settingsCalciumGoalDescription": "A napi kalciumbeviteli célérték milligrammban kifejezve. Az alapértelmezett referenciaérték 1000 mg.",
   "settingsCalciumGoalLabel": "Kalcium-beviteli célérték",
   "settingsCaloriesTaperDescription": "Fokozatosan csökkenti a napi kalóriadeficitet, így az utolsó néhány kg nem tűnik leküzdhetetlen akadálynak.",
-  "settingsCaloriesTaperLabel": "Módosítsa a kalóriacélt, ahogy közeledik a célhoz",
+  "settingsCaloriesTaperLabel": "Kalóriacél fokozatos módosítása a célsúly közelében",
   "settingsCustomMealsLabel": "Egyedi ételek",
   "settingsDayStartDescription": "Válassza ki azt az órát, amikor a napja megkezdődik. Az ennél az óránál korábban rögzített étkezések és tevékenységek az előző naphoz fognak számítani — ez akkor hasznos, ha éjszaka dolgozik vagy későn étkezik.",
   "settingsDayStartHourLabel": "{hour}:00",
@@ -1006,7 +1010,7 @@
   "settingsFibreGoalLabel": "Rostbeviteli célérték",
   "settingsImperialLabel": "Angol mértékegységek (font, láb, uncia)",
   "settingsKcalAdjustmentLabel": "Napi kalória beállítás",
-  "settingsKcalGoalInfoLabel": "Hogyan számítjuk ki a célértékedet?",
+  "settingsKcalGoalInfoLabel": "Hogyan számítjuk ki a célértékét?",
   "settingsIronGoalDescription": "A napi vasbeviteli célérték milligrammban kifejezve. Az alapértelmezett érték nemtől függően változik (férfiaknál 8 mg, nőknél 18 mg, egyéb esetekben 14 mg).",
   "settingsIronGoalLabel": "Vas-célérték",
   "settingsCategoryAbout": "Névjegy",
@@ -1018,9 +1022,9 @@
   "settingsLabel": "Beállítások",
   "settingsLanguageLabel": "Nyelv",
   "settingsMaterialYouTitle": "Rendszerszínek használata",
-  "settingsMaterialYouSubtitle": "Az Android 12 és újabb verziókban hangolja össze a háttérképe kiemelő elemét.",
+  "settingsMaterialYouSubtitle": "Android 12-től a háttérkép színéhez igazodik.",
   "settingsAccentColourTitle": "Kiemelő szín",
-  "settingsAccentSubtitleMaterialYou": "Az Ön megjelenése",
+  "settingsAccentSubtitleMaterialYou": "Material You",
   "settingsAccentSubtitleCustom": "Egyéni",
   "settingsAccentSubtitleDefault": "Alapérték",
   "settingsAccentPresetsHeader": "Válasszon egy színt",
@@ -1056,7 +1060,7 @@
   "settingsPerMealKcalShareDinner": "Vacsora",
   "settingsPerMealKcalShareLabel": "Az egyes étkezésekhez tartozó kcal-részarány",
   "settingsPerMealKcalShareLunch": "Ebéd",
-  "settingsPerMealKcalShareSnack": "Nassolnivaló",
+  "settingsPerMealKcalShareSnack": "Nassolás",
   "settingsPotassiumGoalDescription": "A napi káliumbevitel célértéke milligrammban. Az alapértelmezett referenciaérték 3500 mg.",
   "settingsPotassiumGoalLabel": "Kálium-célérték",
   "settingsPrivacySettings": "Adatvédelmi beállítások",
@@ -1067,6 +1071,8 @@
   "settingsShowActivityTracking": "Tevékenységkövetés megjelenítése",
   "settingsShowMealMacros": "Étel makróinak megjelenítése",
   "settingsShowMicronutrientsLabel": "Mikrotápanyagok megjelenítése",
+  "settingsShowAiFeaturesLabel": "MI-funkciók megjelenítése",
+  "settingsShowAiFeaturesSubtitle": "Étel fotózása és MI-alapú étkezési segítség. Kikapcsolva semmit nem küld MI-modellnek.",
   "settingsSodiumGoalDescription": "A napi nátriumbevitel felső határa milligrammban kifejezve. Az alapértelmezett érték 2300 mg.",
   "settingsSodiumGoalLabel": "Nátriumcélérték",
   "settingsSourceCodeLabel": "Forráskód",
@@ -1090,17 +1096,21 @@
   "settingsVitaminB12GoalLabel": "B12-vitamin cél",
   "settingsVitaminDGoalDescription": "A napi D-vitamin-beviteli célérték mikrogrammban kifejezve. Az alapértelmezett referenciaérték 15 µg.",
   "settingsVitaminDGoalLabel": "D-vitamin cél",
-  "settingsVolumeLabel": "Mennyiség",
+  "settingsVolumeLabel": "Térfogat",
   "shareActivityLabel": "Edzés megosztása",
+  "shareCodeErrorLabel": "Nem sikerült megosztani a kódot. Próbálja újra, vagy másolja ki.",
   "shareCodeLabel": "Kód megosztása",
+  "shareFoodLabel": "Étel megosztása",
   "shareMealLabel": "Étel megosztása",
+  "shareQrTooLargeLabel": "Ez a kód túl nagy QR-képhez. Másolja ki, vagy ossza meg szövegként.",
+  "shareQrUnavailableLabel": "Nem sikerült QR-képet készíteni. Másolja ki a kódot, vagy ossza meg szövegként.",
   "shareRecipeLabel": "Recept megosztása",
   "snackExample": "pl. alma, fagylalt, csokoládé …",
-  "snackLabel": "Nassolnivaló",
+  "snackLabel": "Nassolás",
   "sodiumLabel": "nátrium",
   "sourcesActivityDescription": "A tevékenység során elégetett kalóriákat a „Felnőttek fizikai tevékenységeinek összefoglalója” (Adult Compendium of Physical Activities) értékei alapján a következő képlet szerint számítják ki: MET × testsúly (kg) × időtartam (óra).",
   "sourcesActivityTitle": "Tevékenységi kalóriák (MET-értékek)",
-  "sourcesBmiDescription": "A BMI-t a testsúly (kg) és a testmagasság négyzetének (m²) hányadosaként számítják ki. Az egészségi állapotok besorolása (alultáplált, normál testsúly, elhízás előtti állapot, I–III. fokú elhízás) az Egészségügyi Világszervezet felnőttekre vonatkozó BMI-besorolását követi.",
+  "sourcesBmiDescription": "A BMI-t a testsúly (kg) és a testmagasság négyzetének (m²) hányadosaként számítják ki. Az egészségi állapotok besorolása (sovány, normál testsúly, elhízás előtti állapot, I–III. fokú elhízás) az Egészségügyi Világszervezet felnőttekre vonatkozó BMI-besorolását követi.",
   "sourcesBmiTitle": "Testtömeg-index (BMI)",
   "sourcesEnergyDescription": "A napi kalóriabevitel-célértékek, az alapanyagcsere-érték és a fizikai aktivitási együtthatók kiszámításához az Orvostudományi Intézet (Institute of Medicine) képleteit használjuk. Forrás: Institute of Medicine (2005). Az energia, szénhidrát, rost, zsír, zsírsavak, koleszterin, fehérje és aminosavak táplálkozási referencia-beviteli értékei, 5. fejezet és 5-5. táblázat.",
   "sourcesEnergyTitle": "Energiaszükséglet (TDEE, BMR és aktivitási szint)",
@@ -1131,7 +1141,7 @@
       }
     }
   },
-  "weeklyWeightGoalLabel": "Heti arány",
+  "weeklyWeightGoalLabel": "Heti ütem",
   "weeklyWeightGoalLbsPerWeek": "{rate} lbs/hét",
   "@weeklyWeightGoalLbsPerWeek": {
     "placeholders": {
@@ -1157,6 +1167,7 @@
     }
   },
   "logWaterAmountLabel": "{amount} ml hozzáadása",
+  "logWaterAmountLabelFlOz": "{amount} fl.oz hozzáadása",
   "@logWaterAmountLabel": {
     "placeholders": {
       "amount": {
@@ -1164,13 +1175,14 @@
       }
     }
   },
-  "logWaterDialogTitle": "Vízfogyasztási napló",
+  "logWaterDialogTitle": "Vízfogyasztás rögzítése",
   "logWaterNothingToUndoLabel": "Nincs mit visszavonni",
   "logWaterUndoLabel": "Utolsó visszavonása",
   "mlLabel": "ml",
-  "settingsWaterGoalDescription": "A kezdőképernyőn található víz-ikon használata.",
+  "settingsWaterGoalDescription": "A kezdőképernyő víz gombja ezt a célt mutatja.",
   "settingsWaterGoalLabel": "Napi vízfogyasztási cél",
   "waterChipLabel": "{current} / {goal} ml",
+  "waterChipLabelFlOz": "{current} / {goal} fl.oz",
   "@waterChipLabel": {
     "placeholders": {
       "current": {
@@ -1182,8 +1194,8 @@
     }
   },
   "zincLabel": "cink",
-  "profileFastingEntry": "Böjt időzítő",
-  "fastingTitle": "Böjt időzítő",
+  "profileFastingEntry": "Böjtidőzítő",
+  "fastingTitle": "Böjtidőzítő",
   "fastingSubtitle": "Egy egyszerű időzítő az étkezések közötti idő nyomon követéséhez. Nincsenek sorozatok, nincsenek célok, csak az óra.",
   "fastingWarningTitle": "Mielőtt elkezdené",
   "fastingWarningBody": "Az éhgyomri idő nyomon követése egyesek számára hasznos lehet, mások számára viszont megterhelő, különösen azok számára, akiknek étkezési rendellenességek szerepelnek a kórtörténetében. Ha ez Önre is vonatkozik, kérjük, először is gondoskodjon magáról. Segítséget kaphat a BEAT (Egyesült Királyság) és a NEDA (Egyesült Államok) szervezetektől.",
@@ -1193,8 +1205,8 @@
   "fastingStart": "Időzítő indítása",
   "fastingCancel": "A böjt vége",
   "fastingCancelConfirmTitle": "Befejezzük most a böjtöt?",
-  "fastingCancelConfirmBody": "Ezzel az aktuális munkamenet lezárul.",
-  "fastingComplete": "A munkamenet befejeződött",
+  "fastingCancelConfirmBody": "Ezzel lezárja a mostani böjtöt.",
+  "fastingComplete": "A böjt befejeződött",
   "fastingLinkBeat": "BEAT (UK)",
   "fastingLinkNeda": "NEDA (US)",
   "fastingElapsedLabel": "Eltelt",
@@ -1218,11 +1230,11 @@
   "dialogCloseLabel": "Bezárás",
   "customMealsRowMoreTooltip": "További műveletek",
   "customMealsMergeAction": "Összevonás egy másik egyéni étellel",
-  "customMealsMergePickerTitle": "Válasza ki azt az egyéni ételt, amivel szeretné összevonni",
+  "customMealsMergePickerTitle": "Válassza ki azt az egyéni ételt, amellyel össze szeretné vonni",
   "customMealsMergeChooseSurvivorTitle": "Melyik maradjon?",
   "customMealsMergeContinueAction": "Tovább",
   "customMealsMergeConfirmTitle": "Összevonjuk az egyéni ételeket?",
-  "customMealsMergeConfirmContent": "Ezzel az összes {loser} kifejezéssel rögzített bejegyzés helyébe {winner} kerül, és a {loser} kifejezés eltávolításra kerül az egyéni ételei közül. Ez a művelet visszafordíthatatlan.",
+  "customMealsMergeConfirmContent": "Minden bejegyzésben, amelyben eddig ez szerepelt: {loser}, ez jelenik meg: {winner}. A(z) {loser} törlődik az egyéni ételei közül. Ez nem vonható vissza.",
   "@customMealsMergeConfirmContent": {
     "placeholders": {
       "loser": {
@@ -1261,8 +1273,8 @@
       }
     }
   },
-  "fastingNotificationChannelName": "Böjtölési időzítő",
-  "fastingNotificationChannelDescription": "Egyszeri értesítések, amikor egy éhezési szakasz eléri a kitűzött célt.",
+  "fastingNotificationChannelName": "Böjtidőzítő",
+  "fastingNotificationChannelDescription": "Egyszeri értesítés, amikor a böjt eléri a kitűzött időt.",
   "fastingNotificationCompleteTitle": "A böjt befejeződött",
   "fastingNotificationCompleteBody": "Elérte a kitűzött időt.",
   "profileImageLabel": "Fotó hozzáadása",
@@ -1281,7 +1293,7 @@
   "copyToProfileLabel": "Másolás a profilba",
   "copiedToProfileSnackbar": "Étkezés átmásolva a profilba",
   "copyActionLabel": "Másolás",
-  "quickAddActivityTitleLabel": "Gyors hozzáadási művelet",
+  "quickAddActivityTitleLabel": "Tevékenység gyors hozzáadása",
   "quickAddActivityDurationLabel": "Időtartam (perc, opcionális)",
   "quickAddActivityEnergyLabelKcal": "Elégetett energia (kcal)",
   "quickAddActivityEnergyLabelKj": "Elégetett energia (kJ)",
@@ -1289,8 +1301,8 @@
   "quickAddActivityNameLabel": "Név (opcionális)",
   "scannerLockOrientationTooltip": "Álló formátumra rögzítés",
   "scannerUnlockOrientationTooltip": "Elforgatás engedélyezése",
-  "dataCollectionLabel": "Küldj összeomlási jelentéseket, hogy segítsd a hibákat. Nincs élelmiszer-napló vagy súlyadat.",
-  "settingsDeleteAllDataConfirmContent": "Ez kizárólag az aktuális profilhoz tartozó adatokat – a profilt, az étkezéseket, a tevékenységeket, a súlyelőzményeket és a böjtölési alkalmakat – törli. Eltávolítja továbbá az AI-szolgáltató kulcsát és a szervercímet is, amelyek az eszközön található összes profil esetében közösek. A megosztott tartalmakat (egyedi étkezések, receptek, tevékenységsablonok), valamint az Open Food Facts és az USDA Food Data Central katalógusait ez nem érinti. A művelet nem vonható vissza.",
+  "dataCollectionLabel": "Küldjön összeomlási jelentéseket, hogy segítsen a hibák javításában. Étkezési napló és testsúlyadat nem kerül bele.",
+  "settingsDeleteAllDataConfirmContent": "Ez kizárólag az aktuális profilhoz tartozó adatokat – a profilt, az étkezéseket, a tevékenységeket, a súlyelőzményeket, a lépésszámokat és a böjtölési alkalmakat – törli. Eltávolítja továbbá az AI-szolgáltató kulcsát és a szervercímet is, amelyek az eszközön található összes profil esetében közösek. A megosztott tartalmakat (egyedi étkezések, receptek, tevékenységsablonok), valamint az Open Food Facts és az USDA Food Data Central katalógusait ez nem érinti. A művelet nem vonható vissza.",
   "policyChangeNoticeTitle": "Frissítettük az adatvédelmi irányelveket",
   "policyChangeNoticeBody": "Az alkalmazás működése nem változott; csupán az változott, hogy ebből mennyit osztunk meg Önnel.\n\nMostantól megnevezzük azokat a szolgáltatásokat, amelyek eddig is megkapták a keresési adatait. Új rész foglalkozik az egészségügyi adatokkal – ide tartozik például az edzésadatok importálásának lehetősége is. Emellett tájékoztatjuk arról, hogy az ételkereső háttérrendszerünk a kérésekkel együtt rögzíti, majd 24 órán át megőrzi a hozzávetőleges tartózkodási helyét.\n\nA naplója továbbra is kizárólag az eszközén marad, ahogyan eddig is.",
   "policyChangeNoticeReadAction": "Szabályzat elolvasása",
@@ -1361,6 +1373,11 @@
   "bulkAddTitle": "Több elem hozzáadása",
   "bulkAddInputHint": "2 tojás, 100 g pirítós, feketekávé",
   "bulkAddParseLabel": "Élelmiszerek keresése",
+  "voiceInputStartTooltip": "Étkezés bediktálása",
+  "voiceInputStopTooltip": "Diktálás leállítása",
+  "voiceInputLanguageTooltip": "Diktálás nyelve: {language}. Koppintson a váltáshoz.",
+  "voiceInputPermissionDenied": "A diktáláshoz engedélyezze a mikrofon és a beszédfelismerés használatát.",
+  "voiceInputUnavailable": "Ezen az eszközön nem érhető el beszédfelismerés.",
   "bulkAddSubmitLabel": "{count, plural, =1 {1 elem naplózása} other {{count} elem naplózása}}",
   "@bulkAddSubmitLabel": {
     "placeholders": {
@@ -1375,7 +1392,7 @@
   "bulkAddIncludeLabel": "Hozzáadás",
   "bulkAddChooseFoodLabel": "Válasszon egy másik ételt",
   "bulkAddNothingToLogLabel": "Még nincs mit rögzíteni",
-  "bulkAddSearchFailedLabel": "Ezeket az ételeket nem sikerült megtalálnom",
+  "bulkAddSearchFailedLabel": "Nem sikerült rákeresni ezekre az ételekre",
   "bulkAddCheckAmountLabel": "Ellenőrizze az egységet erre a mennyiségre vonatkozóan.",
   "bulkAddDefaultAmountLabel": "A mennyiség nincs megadva",
   "bulkAddErrorInvalidName": "{number}. tétel: érvénytelen ételnév",
@@ -1386,7 +1403,7 @@
       }
     }
   },
-  "bulkAddErrorQuantityTooSmall": "{number} tétel: a mennyiségnek nagyobbnak kell lennie, mint 0",
+  "bulkAddErrorQuantityTooSmall": "{number}. tétel: a mennyiségnek nagyobbnak kell lennie, mint 0",
   "@bulkAddErrorQuantityTooSmall": {
     "placeholders": {
       "number": {
@@ -1443,6 +1460,7 @@
     }
   },
   "aiAssistDisclosureOwnServerPlaintext": "Ha egy címet elmentett, a többelemű hozzáadási képernyőn beírt szöveg, valamint az ott megtekintésre kiválasztott fotók a(z) {host} címre kerülnek elküldésre — ez egy általad üzemeltetett szerver. Harmadik fél nem kapja meg ezeket, és a projektnek nincs kapcsolata azzal a géppel, így nem tud semmiféle garanciát vállalni arra vonatkozóan, hogy mit tárol az adott szerver. Ez a cím egyszerű HTTP-cím, így a kapcsolat nem titkosított: a telefon és a szerver közötti hálózaton bárki elolvashatja az elküldött adatokat.",
+  "aiAssistDisclosureOwnServerGemini": "Ha van mentett cím, a több tétel hozzáadása képernyőn beírt szöveg és az ott beolvasásra kiválasztott fényképek a Google Gemini API-jához kerülnek ({host}). Ez nem az Ön által üzemeltetett szerver: az adatokat a Google kapja meg, és a projektnek nincs kapcsolata a Google-lel. A Gemini API ingyenes használatakor a Google a beküldött adatokat termékei és gépi tanulási megoldásai fejlesztésére használhatja, és azokat emberi ellenőrök is elolvashatják. Fizetős használatkor, valamint az EGT-ben, Svájcban és az Egyesült Királyságban minden esetben, a Google nem használja az adatokat termékei fejlesztésére, de a visszaélések felderítése érdekében korlátozott ideig naplózza őket.",
   "@aiAssistDisclosureOwnServerPlaintext": {
     "placeholders": {
       "host": {
@@ -1501,8 +1519,9 @@
   },
   "aiAssistModelRecommendedLabel": "Ajánlott",
   "aiAssistModelCheaperLabel": "Olcsóbb, de gyengébb teljesítményt nyújt rossz minőségű fotók esetén",
-  "aiAssistModelMoreItemsLabel": "További elemek felsorolása egy fotó alapján",
+  "aiAssistModelMoreItemsLabel": "Több tételt ismer fel egy fotón",
   "aiAssistModelCheapestLabel": "A legolcsóbb ezen a listán",
+  "aiAssistModelCheaperThanRecommendedLabel": "Olcsóbb az ajánlott modellnél",
   "aiAssistNoKeyForProviderLabel": "Ehhez a szolgáltatóhoz nincs elmentett kulcs.",
   "aiAssistKeyFieldLabel": "{provider} API-kulcs",
   "@aiAssistKeyFieldLabel": {
@@ -1518,7 +1537,7 @@
   "bulkAddModelKeyRejectedLabel": "Az MI nem futott le: az API-kulcsát elutasították.",
   "bulkAddModelUnsupportedLabel": "Az MI nem futott le: a kiválasztott modell nem volt használható.",
   "bulkAddModelNoCreditLabel": "Az MI nem futott le: elfogyott a keret a szolgáltatói fiókjában.",
-  "bulkAddModelInsecureServerLabel": "Az AI nem futott le: az a cím nyilvános és titkosítatlan.",
+  "bulkAddModelInsecureServerLabel": "Az MI nem futott le: az a cím nyilvános és titkosítatlan.",
   "bulkAddModelTimedOutLabel": "Az MI nem futott le: a szervere nem válaszolt időben.",
   "bulkAddWaitElapsedLabel": "Várakozás a szerverre · {seconds} másodperc",
   "@bulkAddWaitElapsedLabel": {
@@ -1559,7 +1578,7 @@
   "bulkAddPhotoUnsupportedLabel": "Ez a modell nem tudja beolvasni a fényképeket. Válasszon egy másikat a Beállítások menüben, vagy írja be az elemeket helyette.",
   "bulkAddPhotoNoCreditLabel": "A kérés nem teljesíthető: a szolgáltatói fiókjának egyenlege elfogyott. Töltse fel az egyenlegét a szolgáltatónál, vagy írja be manuálisan az elemeket.",
   "bulkAddPhotoNoFoodLabel": "Ezen a fotón nem található étel. Próbálkozzon egy másik fotóval, vagy írja be inkább az ételek nevét.",
-  "settingsHealthSyncSubtitle": "Edzések importálása",
+  "settingsHealthSyncSubtitle": "Edzések és lépésszám",
   "healthSyncAutoImportLabel": "Edzések automatikus importálása innen: {platform}",
   "@healthSyncAutoImportLabel": {
     "placeholders": {
@@ -1612,7 +1631,7 @@
       }
     }
   },
-  "healthSyncDisclosureBody": "A Kalórianapló beolvassa a(z) {platform} alkalmazásból a befejezett edzéseidet — azok típusát, időpontját, időtartamát és az általuk jelzett energiaértéket.\n\nAz edzések tevékenységként kerülnek rögzítésre a naplóba, ahol szerkesztheti vagy törölheti őket, és az általuk jelzett energiaérték az Ön által választott arányban növeli az adott nap kalóriacélját.",
+  "healthSyncDisclosureBody": "A Kalórianapló beolvassa a(z) {platform} alkalmazásból a befejezett edzéseit — azok típusát, időpontját, időtartamát és az általuk jelzett energiaértéket.\n\nAz edzések tevékenységként kerülnek rögzítésre a naplóba, ahol szerkesztheti vagy törölheti őket, és az általuk jelzett energiaérték az Ön által választott arányban növeli az adott nap kalóriacélját.",
   "@healthSyncDisclosureBody": {
     "placeholders": {
       "platform": {
@@ -1639,7 +1658,40 @@
   "healthSyncDisclosureContinueAction": "Tovább",
   "healthSyncUnavailableLabel": "Ezen az eszközön nem érhetők el egészségügyi adatok. Az edzésadatok importálásához az Android rendszeren a Health Connect, az iOS rendszeren pedig az Apple Health szükséges.",
   "sourcesEnergyCompensationTitle": "Edzéssel elégetett kalória jóváírása",
-  "sourcesEnergyCompensationDescription": "Az importált edzések esetében az alkalmazás kevesebb energiát számol el, mint amennyit a készülék jelez. Az emberek az edzés hatását úgy kompenzálják, hogy a nap többi részében kevesebb kalóriát égetnek el – átlagosan körülbelül 28%-kal kevesebbet, és ez az arány magasabb testzsírszázalék esetén még nagyobb. A javasolt érték ezen kutatáson alapul, és a Beállítások → Egészségszinkronizálás menüpontban felülírhatja. Magát az energiaértéket az edzést rögzítő alkalmazás vagy készülék jelenti, nem pedig az alkalmazás MET-képlete alapján számítja ki.",
+  "sourcesEnergyCompensationDescription": "Az importált edzések esetében az alkalmazás kevesebb energiát számol el, mint amennyit a készülék jelez. Az emberek az edzés hatását úgy kompenzálják, hogy a nap többi részében kevesebb kalóriát égetnek el – átlagosan körülbelül 28%-kal kevesebbet, és ez az arány magasabb testzsírszázalék esetén még nagyobb. A javasolt érték ezen kutatáson alapul, és a Beállítások → Health Connect menüpontban felülírhatja. Magát az energiaértéket az edzést rögzítő alkalmazás vagy készülék jelenti, nem pedig az alkalmazás MET-képlete alapján számítja ki.",
+  "settingsSupportLabel": "Az OpenNutriTracker támogatása",
+  "settingsSupportSubtitle": "Borravaló, fordítás, kódolás, értékelés",
+  "supportHeader": "Az OpenNutriTracker ingyenes, reklámmentes és nyílt forráskódú, önkéntesek készítik. Ha hasznosnak találja, így segíthet viszonzásképpen.",
+  "supportGroupSpreadWord": "Adja tovább",
+  "supportGroupSkills": "Segítsen a tudásával",
+  "supportGroupMoney": "Támogassa pénzzel",
+  "supportRateTitle": "Az app értékelése",
+  "supportRateSubtitle": "Az értékelés segít másoknak rátalálni az OpenNutriTrackerre.",
+  "supportShareTitle": "Megosztás egy baráttal",
+  "supportShareSubtitle": "Link küldése bármelyik appból.",
+  "supportStarTitle": "Csillagozás a GitHubon",
+  "supportStarSubtitle": "Jelezze a tetszését ott, ahol a fejlesztők is látják.",
+  "supportTranslateTitle": "Segítség a fordításban",
+  "supportTranslateSubtitle": "Fordítson böngészőben, a Weblate oldalán. Programozni nem kell hozzá.",
+  "supportReportTitle": "Hiba vagy ötlet bejelentése",
+  "supportReportSubtitle": "Nyisson hibajegyet a GitHubon. Mások is láthatják és szavazhatnak rá.",
+  "supportCodeTitle": "Részvétel a fejlesztésben",
+  "supportCodeSubtitle": "Flutter és Dart. Kezdje a közreműködési útmutatóval.",
+  "supportTipTitle": "Borravaló küldése",
+  "supportTipSubtitle": "Egyszeri borravaló az áruházon keresztül. Semmit nem old fel, csak segít.",
+  "supportTipSmall": "Kis borravaló",
+  "supportTipMedium": "Közepes borravaló",
+  "supportTipLarge": "Nagy borravaló",
+  "supportTipThanksTitle": "Köszönjük!",
+  "supportTipThanksBody": "Az Ön támogatása ({tipName}, {price}) segít abban, hogy az OpenNutriTracker ingyenes maradjon.",
+  "supportTipLeft": "Ön már küldött borravalót. Köszönjük!",
+  "supportTipLoadFailed": "Nem sikerült betölteni a borravalókat. Ezek csak az app App Store-os és Google Play-es változatában működnek.",
+  "supportTipPending": "A borravaló a fizetés jóváhagyására vár.",
+  "supportTipFailed": "A borravaló küldése nem sikerült.",
+  "supportShareLinks": "App Store: {appStoreUrl}\nGoogle Play: {playStoreUrl}",
+  "calendarPreviousMonthLabel": "Előző hónap",
+  "calendarNextMonthLabel": "Következő hónap",
+  "removeIngredientLabel": "Hozzávaló eltávolítása",
   "onboardingHealthyRangeApply": "A(z) {weight} értéket használja",
   "@onboardingHealthyRangeApply": {
     "placeholders": {
@@ -1657,7 +1709,7 @@
       }
     }
   },
-  "healthSyncImportedCountLabel": "{count, plural, =0{No new workouts} one{1 workout imported} other{{count} workouts imported}}",
+  "healthSyncImportedCountLabel": "{count, plural, =0{Nincs új edzés} one{1 edzés importálva} other{{count} edzés importálva}}",
   "@healthSyncImportedCountLabel": {
     "placeholders": {
       "count": {
@@ -1675,9 +1727,9 @@
       }
     }
   },
-  "noResultsSearchAll": "Összes keresése",
+  "noResultsSearchAll": "Keresés mindenhol",
   "paCalisthenicsVigorous": "testgyakorlatok (intenzív)",
-  "paCalisthenicsVigorousDesc": "intenzív testmozgás (pl. fekvőtámasz, hasizomgyakorlat, húzódzkodás, ugráló felülés, négyütemű fekvőtámasz)",
+  "paCalisthenicsVigorousDesc": "erőteljes erőfeszítés (pl. fekvőtámasz, felülés, húzódzkodás, terpeszugrás, burpee)",
   "paCircuitTraining": "köredzés",
   "paCircuitTrainingDesc": "beleértve a kettlebelleket, néhány aerob gyakorlatot minimális pihenőidővel, magas intenzitással",
   "paEllipticalTrainer": "elliptikus edzőgép",
@@ -1690,7 +1742,7 @@
   "paYogaDesc": "általános vagy hatha jóga",
   "recipeTotalWeightCalculatedHelper": "Az összetevők alapján számított érték. A folyadékok esetében a következő közelítést alkalmaztuk: 1 ml ≈ 1 g.",
   "recipeTotalWeightManualHelper": "Kézzel lett megadva, így az összetevők módosítása nem változtat rajta.",
-  "recipeTotalWeightUseIngredientTotalButton": "Az összes hozzávaló felhasználása",
+  "recipeTotalWeightUseIngredientTotalButton": "A hozzávalók összegének használata",
   "settingsKjAdjustmentLabel": "Napi kJ-kiigazítás",
   "calorieWidgetAccessibilityLabel": "{consumed} / {goal} kilokalória",
   "@calorieWidgetAccessibilityLabel": {
@@ -1727,11 +1779,11 @@
   "favouritesEmptySubtitle": "Érintse meg a csillagot bármely étel vagy étkezés mellett, hogy itt maradjon, és készen álljon a rögzítésre.",
   "favouritesEmptyTitle": "Még nincsenek kedvencek",
   "favouritesLabel": "Kedvencek",
-  "sharedMealParseLabel": "Elemzés",
+  "sharedMealParseLabel": "Beolvasás",
   "sharedMealInvalidCodeLabel": "Írjon be egy érvényes közös étkezési kódot.",
   "sharedMealUnnamedLabel": "Megnevezetlen étel",
   "sharedMealUnavailableLabel": "Nem érhető el — ez az elem kihagyásra kerül.",
-  "sharedMealTotalLabel": "Összes",
+  "sharedMealTotalLabel": "Összesen",
   "sharedMealPartialTotalLabel": "Összesen (hiányos)",
   "minuteShortLabel": "perc",
   "@minuteShortLabel": {
@@ -1749,12 +1801,12 @@
   },
   "partialResultsNotice": "Egy élelmiszer-forrás nem adott választ. Lehet, hogy néhány eredmény hiányzik.",
   "partialResultsAllSourcesDownNotice": "Egyetlen online élelmiszer-forrás sem válaszolt. Csak a mentett élelmiszerek jelennek meg.",
-  "addMealSnapMealLabel": "Gyorsétkezés",
+  "addMealSnapMealLabel": "Étel fotózása",
   "addMealDescribeLabel": "Leírás",
   "bulkAddReviewTitle": "Elemek áttekintése",
   "bulkAddUpdateMatchesLabel": "Találatok frissítése",
   "bulkAddYourPhotoLabel": "A fényképe",
-  "bulkAddRetakeLabel": "Újrafelvétel",
+  "bulkAddRetakeLabel": "Új fotó",
   "addToListLabel": "Hozzáadás a listához",
   "bulkAddToListLabel": "{count, plural, =1 {1 tétel hozzáadása} other {{count} tétel hozzáadása}}",
   "@bulkAddToListLabel": {

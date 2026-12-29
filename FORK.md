@@ -55,6 +55,8 @@ git merge FETCH_HEAD
 
 - Ha egy törölt workflow ütközik: `git rm .github/workflows/<fájl>`.
 - Ha egy `.arb` fájl ütközik az `appTitle` vagy a `notificationsDailyReminderTitle` sornál: a „Kalórianapló” marad.
+- A magyar szövegek közvetlenül a `lib/l10n/intl_hu.arb` fájlban készülnek, itt nincs Weblate. Ütközésnél a magyar szövegből
+  általában ez a változat a jó. Új kulcsok jöhetnek az eredetiből: ezek angolul jelennek meg, amíg nincs fordításuk.
 
 ## Fejlesztői indítás
 
