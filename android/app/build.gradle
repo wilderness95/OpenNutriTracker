@@ -59,7 +59,9 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.opennutritracker.ont.opennutritracker"
+        // The fork's own id, so it installs beside the original app. The
+        // namespace above stays upstream's: it only names Kotlin packages.
+        applicationId "io.github.wilderness95.kalorianaplo"
         // The health package's Health Connect client requires API 26; Flutter's
         // default is 24, so the floor is pinned here.
         //

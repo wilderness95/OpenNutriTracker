@@ -1,3 +1,7 @@
+> **Ez egy magyar fork, Kalórianapló néven.** Mi más benne, hogyan készül kiadás: [FORK.md](FORK.md). Az alábbi leírás az eredeti projekté.
+>
+> *Unofficial Hungarian fork of OpenNutriTracker, modified since 2026-12-29. The text below is the original project's.*
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/icon/ont_banner_top_light.png">

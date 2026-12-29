@@ -2,10 +2,17 @@ import 'dart:io' show Platform;
 import 'package:package_info_plus/package_info_plus.dart';
 
 class AppConst {
-  static const userAgentAppName = "OpenNutriTracker";
+  static const userAgentAppName = "Kalorianaplo";
   static const platformNameAndroid = "Android";
   static const platformNameIOS = "iOS";
   static const reportErrorEmail = "opennutritracker-dev@pm.me";
+
+  /// This fork's own repository. [sourceCodeUrl] stays the original project,
+  /// which the Support page is about; anything concerning *this* build — its
+  /// source (GPLv3), its bugs, its requests to food databases — points here.
+  static const forkSourceCodeUrl =
+      "https://github.com/wilderness95/OpenNutriTracker";
+  static const forkNewIssueUrl = "$forkSourceCodeUrl/issues/new";
   static const sourceCodeUrl =
       "https://github.com/simonoppowa/OpenNutriTracker";
 
@@ -40,6 +47,6 @@ class AppConst {
   static Future<String> getUserAgentString() async {
     final versionNumber = await getVersionNumber();
     final platformVersion = getPlatformName();
-    return '$userAgentAppName - $platformVersion - Version $versionNumber - $sourceCodeUrl';
+    return '$userAgentAppName - $platformVersion - Version $versionNumber - $forkSourceCodeUrl';
   }
 }

@@ -1,0 +1,12 @@
+# The fork's launcher icon. The original project's settings stay untouched in
+# pubspec.yaml. Regenerate with:
+#   dart run flutter_launcher_icons -f tools/icons/fork_launcher_icons.yaml
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/fork_icon/fork_launcher.png"
+  adaptive_icon_foreground: "assets/fork_icon/fork_foreground.png"
+  adaptive_icon_background: "#17352A"
+  adaptive_icon_monochrome: "assets/fork_icon/fork_monochrome.png"
+  adaptive_icon_foreground_inset: 23
+  min_sdk_android: 21

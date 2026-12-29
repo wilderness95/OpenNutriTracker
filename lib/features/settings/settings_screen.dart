@@ -1422,11 +1422,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _reportError(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
-    final errorText = S.of(context).errorOpeningEmail;
+    final errorText = S.of(context).errorOpeningBrowser;
 
-    // Cannot open email app: show error snackbar.
+    // Cannot open the browser: show error snackbar.
     if (await tryLaunchExternalUrl(
-      "mailto:${AppConst.reportErrorEmail}?subject=Report_Error",
+      AppConst.forkNewIssueUrl,
       mode: LaunchMode.platformDefault,
     )) {
       return;
@@ -1520,7 +1520,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         ),
         applicationVersion: packageInfo.version,
-        applicationLegalese: S.of(context).appLicenseLabel,
+        applicationLegalese:
+            '${S.of(context).appLicenseLabel}\n'
+            '${S.of(context).forkBasedOnLabel}',
         children: [
           TextButton(
             onPressed: () {
@@ -1552,7 +1554,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   void _launchSourceCodeUrl(BuildContext context) async {
-    openUrlOrShowError(context, AppConst.sourceCodeUrl);
+    openUrlOrShowError(context, AppConst.forkSourceCodeUrl);
   }
 
   void _launchPrivacyPolicyUrl(BuildContext context) async {
