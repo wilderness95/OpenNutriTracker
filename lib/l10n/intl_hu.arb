@@ -126,6 +126,9 @@
   "appDescription": "A Kalórianapló egy ingyenes, nyílt forráskódú kalória- és tápanyag-nyomkövető alkalmazás, amely tiszteletben tartja a felhasználók magánéletét.",
   "appLicenseLabel": "GPL-3.0 licenc",
   "forkBasedOnLabel": "Az OpenNutriTracker alapján, amelyet Simon Oppowa és közreműködői készítettek",
+  "foodOnlyLocalLabel": "{country, select, HU{Csak magyar termékek} other{Csak: {name}}}",
+  "foodCountryLabel": "Ország a termékkereséshez",
+  "foodCountryAutomatic": "Automatikus ({name})",
   "appTitle": "Kalórianapló",
   "appVersionName": "{versionNumber} verzió",
   "@appVersionName": {

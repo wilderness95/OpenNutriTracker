@@ -8,6 +8,7 @@ import 'package:opennutritracker/core/domain/usecase/get_config_usecase.dart';
 import 'package:opennutritracker/core/domain/usecase/get_intake_usecase.dart';
 import 'package:opennutritracker/features/add_meal/data/repository/products_repository.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
+import 'package:opennutritracker/features/hu_food/domain/food_country.dart';
 import 'package:opennutritracker/features/meal_detail/util/hydrate_off_meal.dart';
 
 /// Output of a product/food search. [meals] is the deduplicated list shown
@@ -270,6 +271,15 @@ class SearchProductsUseCase {
     };
     bool logged(MealEntity meal) => loggedKeys.contains(_dedupKey(meal));
 
+    // A cached product does not record where it is sold, so with the search
+    // restricted to one country the cache's other matches would bring the
+    // rest back. They stay when the page could not be fetched: offline, an
+    // unfiltered match beats none.
+    final onlyLocalPage = cacheSource == MealSourceEntity.off &&
+        FoodCountry.searchFilterTag != null &&
+        !remoteSkipped &&
+        !remoteFailed;
+
     return SearchProductsResult(
       meals: _deduplicateMeals([
         ...fromCustomMealBox,
@@ -278,7 +288,7 @@ class SearchProductsUseCase {
         ...fromCache.where(logged),
         ...fromRemote.where(logged),
         ...fromRemote,
-        ...fromCache,
+        if (!onlyLocalPage) ...fromCache,
       ]),
       remoteSourceEmpty: remoteSourceEmpty,
       remoteSourceFailed: remoteFailed,

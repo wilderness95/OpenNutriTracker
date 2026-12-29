@@ -137,9 +137,17 @@ class OFFConst {
 
   static String _joinFields(List<String> fields) => fields.join(",");
 
-  static Uri getOffWordSearchUrl(String searchString, {String langs = 'en'}) {
+  /// [countryTag] (`en:hungary`) restricts the results to products sold
+  /// there. Null, the default, sends nothing about the user's country.
+  static Uri getOffWordSearchUrl(
+    String searchString, {
+    String langs = 'en',
+    String? countryTag,
+  }) {
     final queryParameters = {
-      _salQueryTag: searchString,
+      _salQueryTag: countryTag == null
+          ? searchString
+          : '($searchString) AND $_offCountriesTag:"$countryTag"',
       _salFieldsTag: _joinFields(_searchReturnFields),
       _salLangsTag: langs,
       _salPageSizeTag: '$searchCandidatePoolSize',
@@ -153,11 +161,19 @@ class OFFConst {
   /// is down. Same fields and pool size as [getOffWordSearchUrl] so the
   /// repository's re-ranking works unchanged; relevance ordering is weaker
   /// than Search-a-licious, which is acceptable for a degraded mode.
-  static Uri getOffLegacyWordSearchUrl(String searchString) {
+  static Uri getOffLegacyWordSearchUrl(
+    String searchString, {
+    String? countryTag,
+  }) {
     final queryParameters = {
       'search_terms': searchString,
       'search_simple': '1',
       'action': 'process',
+      if (countryTag != null) ...{
+        'tagtype_0': 'countries',
+        'tag_contains_0': 'contains',
+        'tag_0': countryTag,
+      },
       _offJsonTag: _offJsonValue,
       _offFieldsTag: _joinFields(_searchReturnFields),
       _salPageSizeTag: '$searchCandidatePoolSize',

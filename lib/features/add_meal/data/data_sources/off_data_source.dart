@@ -10,6 +10,7 @@ import 'package:opennutritracker/core/utils/retry_util.dart';
 import 'package:opennutritracker/core/utils/supported_language.dart';
 import 'package:opennutritracker/features/add_meal/data/dto/off/off_product_response_dto.dart';
 import 'package:opennutritracker/features/add_meal/data/dto/off/off_word_response_dto.dart';
+import 'package:opennutritracker/features/hu_food/domain/food_country.dart';
 import 'package:opennutritracker/features/scanner/data/product_not_found_exception.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -51,6 +52,7 @@ class OFFDataSource {
   }
 
   Future<OFFWordResponseDTO> fetchSearchWordResults(String searchString) async {
+    final countryTag = FoodCountry.searchFilterTag;
     try {
       return await withRetry(() async {
         // Search-a-licious runs on its own infrastructure and goes down
@@ -63,7 +65,11 @@ class OFFDataSource {
         if (!salInCooldown) {
           try {
             final result = await _fetchWordResults(
-              OFFConst.getOffWordSearchUrl(searchString, langs: _searchLangs()),
+              OFFConst.getOffWordSearchUrl(
+                searchString,
+                langs: _searchLangs(),
+                countryTag: countryTag,
+              ),
             );
             _skipSalUntil = null;
             return result;
@@ -76,7 +82,10 @@ class OFFDataSource {
           }
         }
         return await _fetchWordResults(
-          OFFConst.getOffLegacyWordSearchUrl(searchString),
+          OFFConst.getOffLegacyWordSearchUrl(
+            searchString,
+            countryTag: countryTag,
+          ),
         );
       });
     } catch (exception, stacktrace) {

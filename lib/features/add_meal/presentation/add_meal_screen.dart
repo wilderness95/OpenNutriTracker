@@ -39,6 +39,7 @@ import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_det
 import 'package:opennutritracker/features/meal_detail/util/hydrate_off_meal.dart';
 import 'package:opennutritracker/features/scanner/scanner_screen.dart';
 import 'package:opennutritracker/features/scanner/util/barcode_check_digit.dart';
+import 'package:opennutritracker/features/hu_food/presentation/local_products_chip.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
 class AddMealScreen extends StatefulWidget {
@@ -478,12 +479,23 @@ class _AddMealScreenState extends State<AddMealScreen> {
   Widget _resultsHeader(BuildContext context, AppPalette palette) => Container(
     padding: const EdgeInsets.symmetric(vertical: Dimens.spacing4),
     alignment: Alignment.centerLeft,
-    child: Text(
-      S.of(context).searchResultsLabel,
-      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-        fontWeight: FontWeight.w700,
-        color: palette.textMuted,
-      ),
+    // The chip moves below the title where the two do not fit side by side.
+    child: Wrap(
+      spacing: Dimens.spacing12,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text(
+          S.of(context).searchResultsLabel,
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: palette.textMuted,
+          ),
+        ),
+        if (_source == _SearchSource.all || _source == _SearchSource.products)
+          LocalProductsChip(
+            onChanged: () => _productsBloc.add(const RefreshProductsEvent()),
+          ),
+      ],
     ),
   );
 

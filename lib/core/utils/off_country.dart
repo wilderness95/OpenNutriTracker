@@ -43,7 +43,15 @@ class OffCountry {
     'BR': 'en:brazil',
     'MX': 'en:mexico',
     'ZA': 'en:south-africa',
+    'RO': 'en:romania',
+    'HR': 'en:croatia',
+    'SI': 'en:slovenia',
+    'RS': 'en:serbia',
   };
+
+  static Iterable<String> get countryCodes => _isoToOffTag.keys;
+
+  static String? tagForCountry(String isoCode) => _isoToOffTag[isoCode];
 
   /// Maps a platform locale (`Platform.localeName`) to an OFF country tag.
   /// Handles forms like `en_GB`, `en-GB`, `en_GB.UTF-8`, `en` and `C`.

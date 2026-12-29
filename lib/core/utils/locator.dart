@@ -123,6 +123,7 @@ import 'package:opennutritracker/features/fasting/domain/usecase/start_fasting_u
 import 'package:opennutritracker/features/fasting/presentation/bloc/fasting_bloc.dart';
 import 'package:opennutritracker/features/hu_food/data/disabled_sp_food_data_source.dart';
 import 'package:opennutritracker/features/hu_food/data/food_backend_config.dart';
+import 'package:opennutritracker/features/hu_food/data/food_country_store.dart';
 import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart';
 import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_detail_bloc.dart';
 import 'package:opennutritracker/features/onboarding/presentation/bloc/onboarding_bloc.dart';
@@ -743,6 +744,11 @@ Future<void> initLocator() async {
   // service that reports itself unavailable instead of failing startup.
   final healthService = await createHealthService();
   locator.registerLazySingleton<HealthService>(() => healthService);
+
+  // Fork: food search country.
+  final foodCountryStore = FoodCountryStore(hiveDBProvider);
+  locator.registerSingleton<FoodCountryStore>(foodCountryStore);
+  await foodCountryStore.load();
 
   await ensureConfigInitialized(locator());
   // Before any screen reads the intake log: brings Open Food Facts rows a
