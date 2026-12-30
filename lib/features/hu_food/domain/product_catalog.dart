@@ -5,6 +5,7 @@ import 'dart:math' show log;
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_nutriments_entity.dart';
 import 'package:opennutritracker/features/hu_food/domain/phone_search.dart';
+import 'package:opennutritracker/features/hu_food/domain/weighed_barcode.dart';
 
 /// Products sold in Hungary, searchable without a network.
 ///
@@ -107,8 +108,28 @@ class ProductCatalog {
     return null;
   }
 
+  /// Another package of the product a shop's scale printed [barcode] for, the
+  /// most scanned one.
+  MealEntity? byWeighedBarcode(WeighedBarcode barcode) {
+    String? best;
+    for (var i = _from(barcode.product); i < _rows.length; i++) {
+      final row = _rows[i];
+      if (!row.startsWith(barcode.product)) break;
+      if (!barcode.isOn(row.substring(0, row.indexOf('\t')))) continue;
+      if (best == null || _popularity(row) > _popularity(best)) best = row;
+    }
+    return best == null ? null : _meal(best);
+  }
+
   String? _find(String code) {
-    final prefix = '$code\t';
+    final at = _from('$code\t');
+    return at < _rows.length && _rows[at].startsWith('$code\t')
+        ? _rows[at]
+        : null;
+  }
+
+  /// Where the rows beginning with [prefix] would start.
+  int _from(String prefix) {
     var low = 0;
     var high = _rows.length;
     while (low < high) {
@@ -119,9 +140,7 @@ class ProductCatalog {
         high = middle;
       }
     }
-    return low < _rows.length && _rows[low].startsWith(prefix)
-        ? _rows[low]
-        : null;
+    return low;
   }
 
   /// Marked as not detailed: the app then fetches the current record with its

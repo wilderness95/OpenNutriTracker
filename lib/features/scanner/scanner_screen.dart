@@ -18,6 +18,7 @@ import 'package:opennutritracker/features/add_meal/presentation/add_meal_type.da
 import 'package:opennutritracker/features/home/presentation/screens/import_activity_scanner_screen.dart';
 import 'package:opennutritracker/features/home/presentation/screens/import_meal_scanner_screen.dart';
 import 'package:opennutritracker/features/hu_flow/presentation/haptics.dart';
+import 'package:opennutritracker/features/hu_food/domain/weighed_barcode.dart';
 import 'package:opennutritracker/features/meal_detail/meal_detail_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/import_recipe_scanner_screen.dart';
 import 'package:opennutritracker/features/scanner/presentation/scanner_bloc.dart';
@@ -141,6 +142,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                   _day!,
                   state.usesImperialUnits,
                   logTray: _logTray,
+                  packageGrams: WeighedBarcode.parse(_scannedBarcode)?.grams,
                 ),
               );
             });

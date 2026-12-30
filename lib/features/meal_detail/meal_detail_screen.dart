@@ -9,6 +9,7 @@ import 'package:opennutritracker/core/presentation/widgets/image_full_screen.dar
 import 'package:opennutritracker/core/styles/app_palette.dart';
 import 'package:opennutritracker/core/styles/dimens.dart';
 import 'package:opennutritracker/core/domain/usecase/get_config_usecase.dart';
+import 'package:opennutritracker/core/utils/calc/unit_calc.dart';
 import 'package:opennutritracker/core/utils/energy_display.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
 import 'package:opennutritracker/core/utils/demo/unsplash_attribution.dart';
@@ -53,6 +54,9 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
   final quantityTextController = TextEditingController();
   late bool _usesImperialUnits;
   LogTray? _logTray;
+
+  /// Fork: see [MealDetailScreenArguments.packageGrams].
+  double? _packageGrams;
   bool _showMicronutrients = false;
   // #1126: preloaded from `ConfigEntity.defaultToRawFoodUnits`. False keeps
   // the pre-existing "serving wins whenever one exists" default; true
@@ -148,6 +152,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
       intakeTypeEntity = args.intakeTypeEntity;
       _usesImperialUnits = args.usesImperialUnits;
       _logTray = args.logTray;
+      _packageGrams = args.packageGrams;
       _argumentsRead = true;
 
       // Thin OFF search results get hydrated to the full product record
@@ -173,8 +178,11 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
     // becomes the very first render's default. `hasScalableServing`
     // stays the classifier — a record with no parseable serving still
     // falls through to weight/volume the same way it always did.
+    final packageGrams = _packageGrams;
     final preferServing =
-        meal.scalableServingQuantity != null && !_defaultToRawFoodUnits;
+        packageGrams == null &&
+        meal.scalableServingQuantity != null &&
+        !_defaultToRawFoodUnits;
 
     _applyingInitialSelection = true;
     try {
@@ -206,6 +214,11 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
         if (preferServing) {
           _initialQuantity = "1";
           quantityTextController.text = "1";
+        } else if (packageGrams != null) {
+          _initialQuantity = _usesImperialUnits
+              ? UnitCalc.gToOz(packageGrams).toStringAsFixed(1)
+              : packageGrams.toStringAsFixed(0);
+          quantityTextController.text = _initialQuantity;
         } else if (_usesImperialUnits) {
           _initialQuantity = _initialQuantityImperial;
           quantityTextController.text = _initialQuantityImperial;
@@ -558,12 +571,17 @@ class MealDetailScreenArguments {
   /// to it and returns there instead of logging.
   final LogTray? logTray;
 
+  /// Fork: the weight a shop's scale put in the barcode, for the amount to
+  /// start with.
+  final double? packageGrams;
+
   MealDetailScreenArguments(
     this.mealEntity,
     this.intakeTypeEntity,
     this.day,
     this.usesImperialUnits, {
     this.logTray,
+    this.packageGrams,
   });
 }
 

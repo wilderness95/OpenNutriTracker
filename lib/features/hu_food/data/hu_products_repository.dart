@@ -6,6 +6,7 @@ import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dar
 import 'package:opennutritracker/features/hu_food/data/basic_foods_data_source.dart';
 import 'package:opennutritracker/features/hu_food/data/product_catalog_store.dart';
 import 'package:opennutritracker/features/hu_food/domain/food_country.dart';
+import 'package:opennutritracker/features/hu_food/domain/weighed_barcode.dart';
 
 /// Puts the products sold in Hungary, kept on the phone, in front of what
 /// Open Food Facts answers, and gets by on them when it does not answer.
@@ -53,6 +54,14 @@ class HuProductsRepository extends ProductsRepository {
 
   /// The product a scan can show at once; its page then fetches the current
   /// record like that of any search result.
-  Future<MealEntity?> getLocalProduct(String barcode) async =>
-      _applies ? (await _catalogs.load()).byBarcode(barcode) : null;
+  ///
+  /// Of goods sold by weight it is another package, when this very one is not
+  /// on the list.
+  Future<MealEntity?> getLocalProduct(String barcode) async {
+    if (!_applies) return null;
+    final catalog = await _catalogs.load();
+    final weighed = WeighedBarcode.parse(barcode.trim());
+    return catalog.byBarcode(barcode) ??
+        (weighed == null ? null : catalog.byWeighedBarcode(weighed));
+  }
 }

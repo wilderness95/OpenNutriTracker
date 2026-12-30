@@ -6,6 +6,7 @@ import 'package:opennutritracker/core/domain/usecase/toggle_favourite_meal_useca
 import 'package:opennutritracker/features/add_meal/data/repository/products_repository.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
 import 'package:opennutritracker/features/hu_food/data/hu_products_repository.dart';
+import 'package:opennutritracker/features/hu_food/domain/weighed_barcode.dart';
 
 /// Looks up the meal corresponding to a scanned barcode. Resolution order:
 ///
@@ -51,6 +52,16 @@ class SearchProductByBarcodeUseCase {
         .firstOrNull;
     if (customMatch != null) {
       return MealEntity.fromMealDBO(customMatch);
+    }
+
+    // Fork: another package of a product the user saved, sold by weight.
+    final weighed = WeighedBarcode.parse(barcode);
+    if (weighed != null) {
+      final sameProduct = _customMealDataSource
+          .getAllCustomMeals()
+          .where((dbo) => weighed.isOn(dbo.code))
+          .firstOrNull;
+      if (sameProduct != null) return MealEntity.fromMealDBO(sameProduct);
     }
 
     final cachedMatch = _cachedOffMealDataSource.getDetailedByBarcode(barcode);

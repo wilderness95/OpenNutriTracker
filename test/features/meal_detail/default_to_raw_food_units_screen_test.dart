@@ -149,7 +149,11 @@ void main() {
     await getIt.reset();
   });
 
-  Future<void> pumpMealDetail(WidgetTester tester, MealEntity meal) async {
+  Future<void> pumpMealDetail(
+    WidgetTester tester,
+    MealEntity meal, {
+    double? packageGrams,
+  }) async {
     // 600x800 leaves the CustomScrollView with a real maxScrollExtent, so
     // the scroll-offset assertion below can actually fail if the race guard
     // regresses. A taller viewport clamps `animateTo` to 0 and the test
@@ -183,6 +187,7 @@ void main() {
                   IntakeTypeEntity.breakfast,
                   DateTime(2026, 9, 14),
                   false,
+                  packageGrams: packageGrams,
                 ),
               ),
             ),
@@ -259,6 +264,16 @@ void main() {
       expect(_maxScrollOffset(tester), 0.0);
     },
   );
+
+  testWidgets("fork: the weight in a scale's barcode wins over the serving", (
+    tester,
+  ) async {
+    await pumpMealDetail(tester, _solidWithServing(), packageGrams: 720);
+    expect(bloc!.state.selectedUnit, 'g');
+    expect(bloc!.state.totalQuantityConverted, '720.0');
+    expect(find.text('720'), findsOneWidget);
+    expect(_maxScrollOffset(tester), 0.0);
+  });
 }
 
 class _FakeGetConfigUsecase implements GetConfigUsecase {

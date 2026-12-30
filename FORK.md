@@ -71,6 +71,16 @@ kerültek: ugyanott jelennek meg, és a szöveges bevitel is ezekből dolgozik.
   Open Food Facts alapján.
 - A fogások értéke a recepttől függ, a saját konyhában készülté ettől eltérhet.
 
+## Pultos áruk vonalkódja
+
+A mérleg címkéjén minden csomag kódja más. Az app a 23, 25, 27, 28 és 29 kezdetű kódokból kiolvassa a termék számát, így a
+listában vagy a saját ételek között egy másik csomag alapján is megtalálja. Ha a kódban a tömeg van, azt írja be mennyiségnek.
+Kódja: `lib/features/hu_food/domain/weighed_barcode.dart`.
+
+A felépítés nem hivatalos leírásból származik, hanem a listában lévő kb. 90 ilyen termékből: két számjegy a fajta, öt a
+termék, öt a tömeg grammban, egy az ellenőrző számjegy. A 25 kezdetűeknél (a SPAR pékáruja) a szám nem tömeg, feltehetően ár,
+ezért ott a mennyiség a szokásos. A 20, 21 és 22 kezdetű kódokat boltonként másra használják, ezeket nem bontja szét.
+
 ## Gyorsabb kezelés
 
 Kódja: `lib/features/hu_flow/`. A meglévő fájlokban csak bekötések vannak.
