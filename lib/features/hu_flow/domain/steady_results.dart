@@ -11,8 +11,13 @@ class SteadyResults {
   List<String> _top = const [];
 
   /// [ranked], with what an earlier call for the same [query] put first
-  /// still first.
-  List<MealEntity> arrange(String query, List<MealEntity> ranked) {
+  /// still first. Without [settled] the phone itself has more to say in a
+  /// moment, and the order is not kept yet.
+  List<MealEntity> arrange(
+    String query,
+    List<MealEntity> ranked, {
+    bool settled = true,
+  }) {
     if (query != _query) reset();
     _query = query;
     final byKey = {for (final meal in ranked) _key(meal): meal};
@@ -20,7 +25,9 @@ class SteadyResults {
       for (final key in _top) ?byKey.remove(key),
       ...byKey.values,
     ];
-    _top = [for (final meal in arranged.take(kept)) _key(meal)];
+    if (settled) {
+      _top = [for (final meal in arranged.take(kept)) _key(meal)];
+    }
     return arranged;
   }
 

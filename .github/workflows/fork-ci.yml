@@ -67,6 +67,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
+      - run: python3 -m unittest discover -p '*_test.py'
+        working-directory: tool/hu_food
       - uses: ./.github/actions/setup-flutter-cache
       - uses: ./.github/actions/write-env-file
         with:

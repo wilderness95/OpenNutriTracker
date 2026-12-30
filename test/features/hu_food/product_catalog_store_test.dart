@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:opennutritracker/features/add_meal/data/data_sources/off_data_source.dart';
-import 'package:opennutritracker/features/hu_food/data/disabled_sp_food_data_source.dart';
+import 'package:opennutritracker/features/hu_food/data/basic_foods_data_source.dart';
 import 'package:opennutritracker/features/hu_food/data/hu_products_repository.dart';
 import 'package:opennutritracker/features/hu_food/data/product_catalog_store.dart';
 import 'package:opennutritracker/features/hu_food/domain/food_country.dart';
@@ -126,7 +126,7 @@ void main() {
           return off();
         }),
       ),
-      DisabledSpFoodDataSource(),
+      BasicFoodsDataSource(),
       store(),
     );
 

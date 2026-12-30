@@ -1,4 +1,5 @@
 import 'package:opennutritracker/core/utils/supported_language.dart';
+import 'package:opennutritracker/features/hu_food/domain/basic_food_sources.dart';
 
 /// Constants for the Supabase multi-source food backend.
 ///
@@ -113,6 +114,7 @@ class SPConst {
     'frida': 'Danish Food Composition Database (DTU)',
     'mvt': 'Matvaretabellen (Mattilsynet)',
     'slv': 'Livsmedelsdatabasen (Livsmedelsverket)',
+    ...BasicFoodSources.names,
   };
 
   /// Compact source labels for chips on list items, where the full
@@ -130,6 +132,7 @@ class SPConst {
     'frida': 'DTU FCDB',
     'mvt': 'Matvaretabellen',
     'slv': 'Livsmedelsverket',
+    ...BasicFoodSources.shortNames,
   };
 
   /// Sources offered in Settings → Food databases. INDB and TBCA exist in
@@ -163,6 +166,7 @@ class SPConst {
     'frida': 'https://fcdb.fooddata.dk',
     'mvt': 'https://www.matvaretabellen.no',
     'slv': 'https://soknaringsinnehall.livsmedelsverket.se',
+    ...BasicFoodSources.websites,
   };
 
   /// BCP 47 locale used in food_translation for [language], or null when

@@ -146,6 +146,8 @@ flutter:
     - assets/demo/meals/
     # Fork: products sold in Hungary (tool/hu_food/build_products.py).
     - assets/hu_food/products.tsv.gz
+    # Fork: foods without a brand and Hungarian dishes (tool/hu_food/build_basics.py).
+    - assets/hu_food/basics.tsv.gz
 
   fonts:
     - family: CustomIcons

@@ -13,6 +13,7 @@ import 'package:opennutritracker/features/add_meal/data/dto/sp/sp_food_dto.dart'
 import 'package:opennutritracker/features/add_meal/data/dto/off/off_product_dto.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_nutriments_entity.dart';
 import 'package:opennutritracker/features/add_meal/util/backend_title.dart';
+import 'package:opennutritracker/features/hu_food/domain/basic_food_sources.dart';
 import 'package:opennutritracker/core/utils/extensions.dart';
 
 /// A number immediately followed by a metric mass or volume unit, as it
@@ -500,6 +501,10 @@ class MealEntity extends Equatable {
   /// the old 'g/ml' placeholder, which the meal detail rendered as "N/A".
   static String _spDefaultUnit(SpFoodDTO foodItem) {
     final sourceCode = foodItem.sourceCode;
+    // Fork: the food list on the phone states the unit.
+    if (BasicFoodSources.names.containsKey(foodItem.source)) {
+      return sourceCode ?? 'g';
+    }
     if (foodItem.source == SPConst.blsSourceCode &&
         sourceCode != null &&
         sourceCode.isNotEmpty &&

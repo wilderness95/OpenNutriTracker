@@ -1,6 +1,10 @@
+import 'dart:math';
+
 import 'package:collection/collection.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
+import 'package:opennutritracker/features/hu_food/domain/basic_food_sources.dart';
 import 'package:opennutritracker/features/hu_food/domain/fold_accents.dart';
+import 'package:opennutritracker/features/hu_food/domain/phone_search.dart';
 
 /// Scores [meal] against [query] on a 0.0-1.0 scale that is comparable
 /// across sources (OFF, Supabase backend, FDC, custom meals, ...). Existing
@@ -31,11 +35,15 @@ double scoreMealRelevance(MealEntity meal, String query) {
   final normalizedQuery = _normalize(query);
   if (normalizedQuery.isEmpty) return 0.0;
 
-  final nameScore = _textScore(
+  var nameScore = _textScore(
     meal.scoringName,
     normalizedQuery,
     qualifiers: meal.scoringQualifiers,
   );
+  // Fork: the foods kept on the phone have Hungarian names.
+  if (BasicFoodSources.names.containsKey(meal.backendSource)) {
+    nameScore = max(nameScore, hungarianTitleScore(meal.scoringName ?? '', query));
+  }
   final brandScore = _textScore(meal.brands, normalizedQuery);
   // Brand-only matches (e.g. searching "nestle") still surface the product,
   // but count for less than the same match on the name itself.

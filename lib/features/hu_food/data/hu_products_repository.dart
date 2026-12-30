@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:logging/logging.dart';
 import 'package:opennutritracker/features/add_meal/data/repository/products_repository.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
+import 'package:opennutritracker/features/hu_food/data/basic_foods_data_source.dart';
 import 'package:opennutritracker/features/hu_food/data/product_catalog_store.dart';
 import 'package:opennutritracker/features/hu_food/domain/food_country.dart';
 
@@ -15,7 +16,11 @@ class HuProductsRepository extends ProductsRepository {
   final _log = Logger('HuProductsRepository');
   final ProductCatalogStore _catalogs;
 
-  HuProductsRepository(super.offDataSource, super.spDataSource, this._catalogs);
+  /// Whether the unbranded foods come from the phone too.
+  final bool foodsOnPhone;
+
+  HuProductsRepository(super.offDataSource, super.spDataSource, this._catalogs)
+    : foodsOnPhone = spDataSource is BasicFoodsDataSource;
 
   /// The list only helps those who shop in Hungary.
   static bool get _applies => FoodCountry.code == 'HU';

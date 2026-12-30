@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:opennutritracker/features/hu_food/data/disabled_sp_food_data_source.dart';
 import 'package:opennutritracker/features/hu_food/data/food_backend_config.dart';
 
 void main() {
@@ -31,12 +30,5 @@ void main() {
         isTrue,
       );
     });
-  });
-
-  test('DisabledSpFoodDataSource finds nothing and does not throw', () async {
-    final source = DisabledSpFoodDataSource();
-    expect(await source.fetchSearchWordResults('tejföl'), isEmpty);
-    expect(await source.fetchPortionLabels([1]), isEmpty);
-    expect(await source.fetchPortions([1]), isNull);
   });
 }

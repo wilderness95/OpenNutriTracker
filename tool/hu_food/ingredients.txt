@@ -1,0 +1,137 @@
+# A dishes.txt hozzávalóinak tápértéke, nyersen. A tápérték írásmódja mint a basics.txt fájlban.
+#
+# hozzávaló|tápérték
+
+alma|F110100
+ananász|F501100
+bacon|W415000
+banán|F503100
+baracklekvár|S132000
+birkahús|U742100
+borjúhús|U351100
+burgonya|K110100
+búzadara|C218000
+citromlé|F601600
+csiperke|K701100
+csirkecomb|V413000
+csirkecomb bőrrel|V4A5100*0.6+V4B5100*0.4
+csirkehús bőrrel|V414100
+csirkemell|V416100
+csirkemáj|V634100
+cukkini|G582100
+cukor|S111000
+cékla|G613100
+darált marhahús|U010100
+darált sertéshús|U020100
+dió|H120100
+ecet|R122000
+fehérbor|P210000
+fejes káposzta|G342100
+feta|M012200
+fokhagyma|G490100
+füstölt csülök|U672700
+füstölt szalonna|W411300*0.4+W411000*0.6
+füstölt tarja|~176;10.4;5;1;0.3;0;15;2.5
+főzőtök|G582100
+gesztenyepüré|~226;1.8;0.4;45.1;25.5;3.7;2.3;0.05
+görög joghurt|M141500
+hagyma|G480100
+harcsa|T506100
+hasábburgonya|K130592
+hekk|T209100
+háztartási keksz|~401;6.2;2.7;75.6;18.3;3.2;9;0.8
+joghurt|M141300
+kacsacomb bőrrel|V465100
+kakaópor|S711000
+# Kevés kell belőle, ezért elég a kapor és a paprikapor általános táblázati értéke.
+kapor|~43;1.1;0.1;4.9;0;2.1;3.5;0.15
+karalábé|G331100
+karfiol|G311100
+kelkáposzta|G343100
+kenyér|B311000
+keményítő|C446000
+ketchup|R141100
+kifli|~271;3.3;0.9;49;4;2.5;9;1.3
+kolbász|~486;45;19;0.5;0.5;0;20;3.5
+kukorica|G570902
+kukoricadara|C346000
+kókuszreszelék|H150400
+lencse|H725100
+leveles tészta|D072000
+libacomb bőrrel|V475100
+liszt|C214200
+majonéz|~397;40;4.2;7.2;4.8;0;0.7;1.5
+margarin|Q481000
+marhalábszár|U271100
+mazsola|F840100
+meggy|F212100
+mogyorókrém|S145000
+mustár|R132000
+májas hurka|W380200
+mák|H450100
+méz|S120000
+olaj|Q320000
+olajbogyó|H520800
+olívaolaj|Q120000
+pacal|V551100
+padlizsán|G510100
+paprikapor|~318;12.9;2.1;19;10.3;34.9;14.1;0.17
+paradicsom|G561100
+paradicsomlé|G560600
+paradicsompüré|R160000
+parmezán|M306400
+petrezselyem|G250100
+petrezselyemgyökér|G670100
+pita|B782100
+ponty|T501100
+porcukor|S111100
+rizs|C352000
+réteslap|~296;0.9;0.2;60;5.2;3.8;9.5;1.3
+sajt félkemény|M400600
+saláta|G105100
+savanyú káposzta|G345100
+savanyú uborka|G520802
+sertéscsülök|U672100
+sertéskaraj|U624100
+sertéslapocka|U665100
+sertésoldalas|U564100*0.5+U642100*0.5
+sertéstarja|U632100
+sonka|W424000
+spenót|G211100
+spárga|G450100
+szarvashús|V212100
+szilva|F220100
+szilvalekvár|S161000
+szárazbab|H739400
+só|R114000
+sárgaborsó|G760400
+sárgarépa|G620100
+sóska|G263100
+sütőkolbász|W222100
+tarhonya|~358;3;0.8;69;1.2;3;12;0.05
+tej|M111300*0.65+M111200*0.35
+tejföl|M172700
+tejszín|M173800
+tepertő|~757;77;28;0;0;0;16;0.8
+tojás|E111100
+tojásfehérje|E113100
+tojássárgája|E112100
+trappista|M505600
+tészta|E432000
+túró|M713300*1.25
+uborka|G520100
+vaj|Q630000
+véres hurka|W381200*0.5+W384200*0.5
+víz|N110000
+vörösbor|P2A3000
+vöröskáposzta|G341100
+zeller|G660100
+zsemle|B511000
+zsemlemorzsa|B821000
+zsír|Q860000
+zöldbab|G710100
+zöldborsó|G760100
+zöldpaprika|G541100
+élesztő|R459000
+étcsokoládé|S570000
+őszibarack|F203100

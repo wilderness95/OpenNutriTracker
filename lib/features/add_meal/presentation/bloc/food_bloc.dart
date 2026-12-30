@@ -26,14 +26,23 @@ class FoodBloc extends Bloc<FoodEvent, FoodState> {
   /// See [ProductsBloc]: only the latest search run of any event may emit.
   int _generation = 0;
 
-  FoodBloc(this._searchProductUseCase, this._getConfigUsecase)
-      : super(FoodInitial()) {
+  /// Fork: whether the foods come from the phone, and so with every
+  /// keystroke.
+  final bool onPhone;
+
+  FoodBloc(
+    this._searchProductUseCase,
+    this._getConfigUsecase, {
+    this.onPhone = false,
+  }) : super(FoodInitial()) {
     on<LoadFoodEvent>(
       (event, emit) => _loadFood(event.searchString, emit, force: true),
     );
     on<SearchFoodInputChangedEvent>(
       (event, emit) => _loadFood(event.searchString, emit),
-      transformer: debounceRestartable(searchDebounceDuration),
+      transformer: debounceRestartable(
+        onPhone ? Duration.zero : searchDebounceDuration,
+      ),
     );
     // Retry re-runs the last query through the normal path, so the result
     // carries the unit preference and provider-failure flag like any other

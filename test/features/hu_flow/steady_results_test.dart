@@ -49,6 +49,12 @@ void main() {
     expect(arrange('tejf', 'aXc'), 'aXc');
   });
 
+  test('the order waits for the rest of what the phone knows', () {
+    steady.arrange('tej', _meals('abc'), settled: false);
+    expect(arrange('tej', 'Xabc'), 'Xabc');
+    expect(arrange('tej', 'YXabc'), 'XabcY');
+  });
+
   test('a row the full answer no longer has goes', () {
     arrange('tej', 'abc');
     expect(arrange('tej', 'Xca'), 'acX');

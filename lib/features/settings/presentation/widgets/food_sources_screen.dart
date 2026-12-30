@@ -4,7 +4,10 @@ import 'package:opennutritracker/core/domain/usecase/add_config_usecase.dart';
 import 'package:opennutritracker/core/domain/usecase/get_config_usecase.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
 import 'package:opennutritracker/core/utils/off_const.dart';
+import 'package:opennutritracker/features/add_meal/data/data_sources/sp_food_data_source.dart';
 import 'package:opennutritracker/features/add_meal/data/dto/sp/sp_const.dart';
+import 'package:opennutritracker/features/hu_food/data/basic_foods_data_source.dart';
+import 'package:opennutritracker/features/hu_food/presentation/basic_foods_tile.dart';
 import 'package:opennutritracker/features/hu_food/presentation/food_country_tile.dart';
 import 'package:opennutritracker/features/hu_food/presentation/product_catalog_tile.dart';
 import 'package:opennutritracker/generated/l10n.dart';
@@ -90,17 +93,21 @@ class _FoodSourcesScreenState extends State<FoodSourcesScreen> {
                 ),
                 const FoodCountryTile(),
                 const ProductCatalogTile(),
-                for (final sourceCode in SPConst.settingsSelectableFoodSources)
-                  SwitchListTile(
-                    secondary: _infoButton(
-                      SPConst.foodSourceWebsites[sourceCode]!,
+                // Fork: without a food backend there is nothing to switch.
+                if (locator<SpFoodDataSource>() is BasicFoodsDataSource)
+                  const BasicFoodsTile()
+                else
+                  for (final sourceCode in SPConst.settingsSelectableFoodSources)
+                    SwitchListTile(
+                      secondary: _infoButton(
+                        SPConst.foodSourceWebsites[sourceCode]!,
+                      ),
+                      title: Text(
+                        SPConst.foodSourceDisplayNames[sourceCode] ?? sourceCode,
+                      ),
+                      value: _toggles[sourceCode] ?? true,
+                      onChanged: (value) => _toggle(sourceCode, value),
                     ),
-                    title: Text(
-                      SPConst.foodSourceDisplayNames[sourceCode] ?? sourceCode,
-                    ),
-                    value: _toggles[sourceCode] ?? true,
-                    onChanged: (value) => _toggle(sourceCode, value),
-                  ),
               ],
             ),
     );

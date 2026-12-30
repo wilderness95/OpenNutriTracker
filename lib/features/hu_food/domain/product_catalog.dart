@@ -4,7 +4,7 @@ import 'dart:math' show log;
 
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_nutriments_entity.dart';
-import 'package:opennutritracker/features/hu_food/domain/fold_accents.dart';
+import 'package:opennutritracker/features/hu_food/domain/phone_search.dart';
 
 /// Products sold in Hungary, searchable without a network.
 ///
@@ -53,21 +53,14 @@ class ProductCatalog {
 
   static String _searchText(String row) {
     final fields = row.split('\t');
-    return '| ${_words(fields[1]).join(' ')} | ${_words(fields[2]).join(' ')} |';
+    return searchText(fields[1], fields[2]);
   }
-
-  static final _separators = RegExp('[^a-z0-9]+');
-
-  static List<String> _words(String text) => [
-    for (final word in foldAccents(text).split(_separators))
-      if (word.isNotEmpty) word,
-  ];
 
   /// Products containing every word of [query], best first: whole words
   /// before beginnings before fragments, the name before the brand, and
   /// among equals what people scan most.
   List<MealEntity> search(String query, {int limit = 30}) {
-    final words = _words(query);
+    final words = searchWords(query);
     if (words.isEmpty) return const [];
     final hits = <(double, int)>[];
     for (var i = 0; i < _texts.length; i++) {
@@ -83,28 +76,9 @@ class ProductCatalog {
   }
 
   static double? _score(String text, List<String> words) {
-    final nameEnd = text.indexOf('|', 1);
-    var score = 0.0;
-    for (final word in words) {
-      var at = text.indexOf(' $word ');
-      double worth = 6;
-      if (at < 0) {
-        at = text.indexOf(' $word');
-        worth = 4;
-      }
-      if (at < 0) {
-        // One or two letters inside a word say nothing.
-        if (word.length < 3) return null;
-        at = text.indexOf(word);
-        worth = 2;
-      }
-      if (at < 0) return null;
-      score += at < nameEnd ? worth : worth * 0.6;
-    }
-    score /= words.length;
-    if (text.startsWith('| ${words.first}')) score += 1;
+    final hit = searchScore(text, words, restWorth: 0.6);
     // "Tejföl 20%" before "Tejfölös-hagymás burgonyachips".
-    return score - nameEnd / 100;
+    return hit == null ? null : hit.score - text.indexOf('|', 1) / 100;
   }
 
   static double _popularity(String row) {

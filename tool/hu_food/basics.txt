@@ -1,0 +1,754 @@
+# Alapélelmiszerek magyar névvel. A build_basics.py ebből és a BLS-ből készíti az app listáját.
+#
+# azonosító|név|más nevek|tápérték|adag=gramm;…
+#
+# Az azonosító végleges: a naplóbejegyzések és a kedvencek erre hivatkoznak. Törölt azonosítót nem adunk ki újra.
+# Sorrend: egy ételnek a leggyakoribb alakja álljon elöl, mert azonos találatok közül az kerül előbbre.
+# Tápérték 100 g-ra:
+#   K110132               a Bundeslebensmittelschlüssel (BLS 4.0) ezen kódú élelmiszere
+#   A*0.5+B*0.5           több BLS-élelmiszer aránya (a hiányzó rész víz)
+#   ~kcal;zsír;telített;szénhidrát;cukor;rost;fehérje;só   a boltban kapható változatok jellemző címkeértéke
+# Italnál az adag milliliterben áll (200ml); az app ekkor milliliterben számol.
+
+## Tej, tejtermék, tojás
+1001|Tej, 2,8%-os|tehéntej, félzsíros tej, bolti tej|M111300*0.65+M111200*0.35|1 pohár=200ml;1 bögre=250ml;1 evőkanál=15ml
+1002|Tej, 1,5%-os|zsírszegény tej, sovány tej|M111200|1 pohár=200ml;1 bögre=250ml;1 evőkanál=15ml
+1003|Tej, 3,5%-os|teljes tej|M111300|1 pohár=200ml;1 bögre=250ml;1 evőkanál=15ml
+1004|Tej, 0,1%-os|fölözött tej, sovány tej|M111100|1 pohár=200ml;1 bögre=250ml
+1005|Tej, laktózmentes 1,5%-os|laktózmentes tej|M114200|1 pohár=200ml;1 bögre=250ml
+1006|Kecsketej||M021000|1 pohár=200ml
+1007|Juhtej||M011000|1 pohár=200ml
+1008|Kakaó tejjel, cukrozott|kakaós tej, kakaó ital, csokis tej|M206200|1 pohár=200ml;1 bögre=250ml
+1009|Kefir||M130300|1 pohár=175ml;1 nagy pohár=450ml
+1010|Kefir, zsírszegény|sovány kefir|M130200|1 pohár=175ml
+1011|Aludttej|savanyú tej|M121300|1 pohár=200ml
+1012|Író|buttermilk|M150000|1 pohár=200ml
+1013|Ayran|joghurtital sós|M2S8300|1 pohár=250ml
+1014|Joghurt, natúr 3,5%-os|natúr joghurt, élőflórás joghurt|M141300|1 pohár=150;1 evőkanál=20
+1015|Joghurt, natúr zsírszegény|natúr joghurt, sovány joghurt|M141200|1 pohár=150;1 evőkanál=20
+1016|Joghurt, görög 10%-os|görög joghurt|M141500|1 pohár=150;1 evőkanál=20
+1017|Joghurt, gyümölcsös|gyümölcsjoghurt, epres joghurt|M241300|1 pohár=150
+1018|Joghurt, csokoládés|csokis joghurt|M246000|1 pohár=150
+1019|Joghurtital, gyümölcsös|ivójoghurt|M2L2300|1 pohár=250ml
+1020|Juhjoghurt||M149500|1 pohár=150
+1021|Skyr|izlandi joghurt|M710100|1 pohár=150
+1022|Tejföl, 20%-os|zsíros tejföl|M172700|1 evőkanál=20;1 kis pohár=150;1 nagy pohár=330
+1023|Tejföl, 12%-os|zsírszegény tejföl, light tejföl|M172500*0.8+M172700*0.2|1 evőkanál=20;1 kis pohár=150;1 nagy pohár=330
+1024|Tejszín, 30%-os|habtejszín|M173800|1 evőkanál=15ml;1 doboz=200ml
+1025|Tejszín, 20%-os|főzőtejszín|M171500*0.5+M173800*0.5|1 evőkanál=15ml;1 doboz=200ml
+1026|Tejszín, 10%-os|kávétejszín|M171500|1 teáskanál=5ml;1 kapszula=10ml
+1027|Tejszínhab|cukrozott tejszínhab, flakonos tejszínhab|M175800|1 adag=20
+1028|Crème fraîche|creme fraiche|M176800|1 evőkanál=20
+1029|Túró, félzsíros|tehéntúró, rögös túró|M713300*1.25|1 csomag=250;1 evőkanál=25;1 adag=100
+1030|Túró, sovány|zsírszegény túró, fitness túró|M713100*1.25|1 csomag=250;1 evőkanál=25;1 adag=100
+1031|Túró, krémes|krémtúró, quark|M713300|1 adag=100;1 evőkanál=25
+1032|Túró Rudi|túrórudi, csokis túrórúd|~339;16;13.9;37;33.3;;9.4;0.12|1 darab=30;1 nagy darab=51
+1033|Cottage cheese|szemcsés friss sajt|M711300|1 doboz=180;1 evőkanál=25
+1034|Ricotta||M741600|1 evőkanál=25
+1035|Mascarpone||M7A6800|1 evőkanál=25
+1036|Krémsajt|kenhető sajt, philadelphia|M710800|1 adag=25
+1037|Krémsajt, zöldfűszeres|kenhető sajt|M827800|1 adag=25
+1038|Vajkrém|natúr vajkrém|~332;34;21;4;2.6;0;3.1;0.9|1 adag=20
+1039|Trappista sajt||M505600|1 szelet=20;1 vastag szelet=35
+1040|Edami sajt||M401600|1 szelet=20
+1041|Gouda sajt||M402600|1 szelet=20
+1042|Ementáli sajt|lyukacsos sajt|M304600|1 szelet=20
+1043|Cheddar sajt||M303700|1 szelet=20
+1044|Tilsiti sajt||M403600|1 szelet=20
+1045|Zsírszegény sajt|light sajt, sovány sajt|M400400|1 szelet=20
+1046|Parenyica sajt|füstölt sajt|~283;20.5;13.3;0.5;0.5;0;23;2|1 darab=100
+1047|Camembert sajt||M602700|1 darab=120;1 szelet=30
+1048|Brie sajt||M601700|1 szelet=30
+1049|Márványsajt|kéksajt, rokfort|M502700|1 szelet=30
+1050|Kecskesajt||M6A3700|1 szelet=25
+1051|Parmezán sajt|grana padano, reszelt parmezán|M306400|1 evőkanál reszelt=8;1 szelet=20
+1052|Mozzarella|mozzarella golyó|M032100|1 golyó=125;1 szelet=20
+1053|Mozzarella, light|zsírszegény mozzarella|M0A1000|1 golyó=125
+1054|Feta|feta sajt|M012200|1 adag=50
+1055|Balkán sajt|krémfehérsajt, salátasajt|M052000|1 adag=50
+1056|Halloumi|grillsajt, grillezhető sajt|M524500|1 szelet=35
+1057|Ömlesztett sajt|kockasajt, mackósajt, sajtkrém|M810600|1 cikk=17.5;1 adag=25
+1058|Ömlesztett sajt, szeletelt|lapkasajt, toast sajt|M771600|1 lap=20
+1059|Sűrített tej, cukrozott||M181400|1 evőkanál=20
+1060|Tejpor, zsíros||M882000|1 evőkanál=8
+1061|Tejpor, sovány||M884000|1 evőkanál=8
+1062|Vaj|teavaj|Q630000|1 kenyérre=10;1 evőkanál=14;1 teáskanál=5
+1063|Vaj, csökkentett zsírtartalmú|light vaj|Q640000|1 kenyérre=10
+1064|Tojás, nyers|tyúktojás|E111100|1 M-es=50;1 L-es=57;1 S-es=44
+1065|Tojás, főtt|keménytojás, lágytojás|E111132|1 M-es=50;1 L-es=57
+1066|Tojás, zsiradék nélkül sütve|sült tojás|E111182|1 darab=46
+1067|Tojásfehérje, nyers||E113100|1 darab=33
+1068|Tojásfehérje, főtt||E113132|1 darab=33
+1069|Tojássárgája, nyers||E112100|1 darab=17
+1070|Fürjtojás|fürjtojás főtt|E101132|1 darab=10
+1071|Kacsatojás||E131100|1 darab=65
+
+## Kenyér, pékáru
+2001|Kenyér, fehér|fehér kenyér, búzakenyér|B311000|1 szelet=50;1 vékony szelet=30
+2002|Kenyér, félbarna|félbarna kenyér, barna kenyér|~243;1.4;0.4;49;1.4;4;8.8;1.2|1 szelet=50;1 vékony szelet=30
+2003|Kenyér, rozsos|rozsos kenyér, rozskenyér|B271000|1 szelet=50;1 vékony szelet=30
+2004|Kenyér, teljes kiőrlésű|teljes kiőrlésű kenyér, graham kenyér|B101000|1 szelet=45
+2005|Kenyér, teljes kiőrlésű rozs|teljes kiőrlésű rozskenyér|B121000|1 szelet=45
+2006|Kenyér, magos|magos kenyér, többmagvas kenyér|B106000|1 szelet=50
+2007|Kenyér, tönköly|tönkölykenyér|B710500|1 szelet=50
+2008|Kenyér, többgabonás|többgabonás kenyér|B291000|1 szelet=50
+2009|Kenyér, fehérjés|proteinkenyér, szénhidrátcsökkentett kenyér|B881100|1 szelet=45
+2010|Pumpernickel||B780500|1 szelet=50
+2011|Toastkenyér|toast, tósztkenyér, pirítós kenyér|B314000|1 szelet=25
+2012|Toastkenyér, teljes kiőrlésű|teljes kiőrlésű toast|B111200|1 szelet=25
+2013|Zsemle|zsömle, császárzsemle, vizes zsemle|B511000|1 darab=54
+2014|Zsemle, teljes kiőrlésű|teljes kiőrlésű zsemle, graham zsemle, korpás zsemle|B401000|1 darab=60
+2015|Kifli|vizes kifli, tejes kifli|~271;3.3;0.9;49;4;2.5;9;1.3|1 darab=44
+2016|Kifli, teljes kiőrlésű|graham kifli, korpás kifli|B411000|1 darab=50
+2017|Pogácsa, bolti|sajtos pogácsa bolti|~314;19;7.4;26.2;0.9;;11.3;1.6|1 darab=30
+2018|Bagett|francia kenyér|B781200|1 darab=250;1/2 darab=125
+2019|Bagett, teljes kiőrlésű||B781500|1/2 darab=125
+2020|Pita|lepénykenyér, lapos kenyér|B782100|1 darab=80
+2021|Tortilla|tortilla lap, wrap|B783012|1 kis lap=40;1 nagy lap=65
+2022|Perec, sós|sóspálcika nagy, bajor perec|B723000|1 darab=85
+2023|Perec, apró|ropi, sóspálcika, sóspálca|D064000|1 marék=20
+2024|Kalács|fonott kalács, foszlós kalács|D7A5400|1 szelet=40
+2025|Kalács, mazsolás|mazsolás kalács|D4A6100|1 szelet=40
+2026|Briós||D461602|1 darab=50
+2027|Croissant|vajas croissant|D771600|1 darab=60
+2028|Croissant, mogyorókrémes|csokis croissant|D771700|1 darab=70
+2029|Zsemlemorzsa|prézli, panírmorzsa|B821000|1 evőkanál=10
+2030|Kétszersült||D032000|1 szelet=10
+2031|Ropogós kenyér, rozsos|knäckebrot, svéd kenyér|B6A2000|1 szelet=10
+2032|Extrudált kenyér|abonett, puffasztott kenyér|~369;3.5;0.5;69.5;2.1;10.5;10;0.9|1 szelet=5.5
+2033|Puffasztott rizsszelet|rizsszelet, puffasztott rizs|C532800|1 szelet=8
+2034|Puffasztott kukoricaszelet|kukoricaszelet|C533100|1 szelet=7
+2035|Leveles tészta, nyers|leveles tészta mirelit|D072000|1 csomag=500;1 adag=50
+2036|Réteslap|rétestészta|~296;0.9;0.2;60;5.2;3.8;9.5;1.3|1 lap=20
+2037|Pizzatészta, nyers||D079000|1 adag=150
+2038|Élesztő, friss||R459000|1 kocka=50
+2039|Élesztő, szárított|instant élesztő|R458000|1 tasak=7
+
+## Gabona, tészta, rizs
+3001|Zabpehely|zab, aprószemű zabpehely|C133000|1 adag=50;1 evőkanál=8
+3002|Zabkása, vízzel|zabpehely főtt|C133032|1 adag=250
+3003|Zabkorpa||C138000|1 evőkanál=7
+3004|Búzakorpa||C217000|1 evőkanál=4
+3005|Búzacsíra||C114000|1 evőkanál=8
+3006|Müzli, natúr|cukormentes müzli|C512000|1 adag=50
+3007|Müzli, csokoládés|csokis müzli|C513300|1 adag=50
+3008|Müzli, ropogós|granola, crunchy|C514200|1 adag=50
+3009|Kukoricapehely|cornflakes|C515400|1 adag=30
+3010|Kukoricapehely, cukrozott|cornflakes|C515600|1 adag=30
+3011|Gabonapehely, csokoládés|csokis gabonapehely|C522600|1 adag=30
+3012|Gabonapehely, fahéjas|fahéjas gabonapehely|C534100|1 adag=30
+3013|Müzliszelet||S830000|1 darab=25
+3014|Búzaliszt, finom|liszt, finomliszt, BL55|C214200|1 evőkanál=10;1 bögre=130
+3015|Búzaliszt, réteslisztnek|rétesliszt, BFF55|C214100|1 evőkanál=10;1 bögre=130
+3016|Búzaliszt, teljes kiőrlésű|teljes kiőrlésű liszt, graham liszt|C211000|1 evőkanál=10;1 bögre=120
+3017|Rozsliszt|liszt rozs|C223100|1 evőkanál=10
+3018|Rozsliszt, teljes kiőrlésű||C221000|1 evőkanál=10
+3019|Tönkölyliszt|tönkölybúzaliszt, liszt tönköly|C234000|1 evőkanál=10
+3020|Tönkölyliszt, teljes kiőrlésű|tönkölybúzaliszt|C235000|1 evőkanál=10
+3021|Zabliszt||C233000|1 evőkanál=8
+3022|Rizsliszt||C453000|1 evőkanál=10
+3023|Kukoricaliszt||C443000|1 evőkanál=10
+3024|Hajdinaliszt||C424000|1 evőkanál=10
+3025|Csicseriborsóliszt||H720400|1 evőkanál=10
+3026|Búzadara|gríz|C218000|1 evőkanál=12
+3027|Kukoricadara|puliszkaliszt|C346000|1 evőkanál=12
+3028|Kukoricakeményítő|keményítő|C446000|1 evőkanál=8
+3029|Étkezési keményítő, burgonya|burgonyakeményítő, keményítő|K230000|1 evőkanál=8
+3030|Rizs, nyers|fehér rizs, jázmin rizs, basmati rizs, rizottó rizs|C352000|1 adag=70;1 bögre=200
+3031|Rizs, főtt|fehér rizs főtt, jázmin rizs, basmati rizs|C352032|1 adag=180;1 bögre=160
+3032|Rizs, barna, nyers|barna rizs|C351000|1 adag=70
+3033|Rizs, barna, főtt|barna rizs|C351032|1 adag=180
+3034|Rizs, előgőzölt, nyers|előgőzölt rizs|C359000|1 adag=70
+3035|Rizs, előgőzölt, főtt|előgőzölt rizs|C359032|1 adag=180
+3036|Vadrizs, főtt||C353132|1 adag=150
+3037|Rizstészta, nyers||C559000|1 adag=70
+3038|Rizstészta, főtt||C559032|1 adag=180
+3039|Üvegtészta, főtt||H030432|1 adag=150
+3040|Bulgur, nyers||C119100|1 adag=70
+3041|Bulgur, főtt||C119132|1 adag=180
+3042|Kuszkusz, nyers||C119200|1 adag=70
+3043|Kuszkusz, főtt||C119232|1 adag=180
+3044|Köles, nyers||C332000|1 adag=70
+3045|Köles, főtt||C334032|1 adag=180
+3046|Hajdina, nyers||C322000|1 adag=70
+3047|Hajdina, főtt||C320032|1 adag=180
+3048|Quinoa, nyers||C118000|1 adag=70
+3049|Quinoa, főtt||C118032|1 adag=180
+3050|Amaránt, nyers||C335000|1 adag=60
+3051|Árpagyöngy, nyers|gersli|C148000|1 adag=70
+3052|Árpagyöngy, főtt|gersli|C148032|1 adag=180
+3053|Tészta, száraz|száraztészta, durumtészta, spagetti, penne, makaróni|E401000|1 adag=100
+3054|Tészta, főtt|főtt tészta, durumtészta, spagetti, penne, makaróni|E401032|1 adag=200
+3055|Tészta, tojásos, száraz|száraztészta, tojásos tészta, metélt, csiga tészta|E432000|1 adag=80
+3056|Tészta, tojásos, főtt|tojásos tészta, metélt, csiga tészta|E432032|1 adag=200
+3057|Tészta, teljes kiőrlésű, száraz|teljes kiőrlésű tészta|E510000|1 adag=100
+3058|Tészta, teljes kiőrlésű, főtt|teljes kiőrlésű tészta|E500032|1 adag=200
+3059|Tarhonya, száraz||~358;3;0.8;69;1.2;3;12;0.05|1 adag=80
+3060|Gnocchi, nyers||K270000|1 adag=200
+3061|Gnocchi, főtt||K270032|1 adag=200
+3062|Ravioli, húsos, főtt|tortellini, húsos tészta|E603032|1 adag=250
+3063|Tortelloni, ricottás-spenótos, főtt|ravioli, tortellini|E609132|1 adag=250
+3064|Pattogatott kukorica, sós|popcorn, kukorica pattogatott|C518000|1 adag=40
+3065|Pattogatott kukorica, natúr|popcorn, kukorica pattogatott|C533000|1 adag=30
+3066|Pattogatott kukorica, édes|popcorn, kukorica pattogatott|C519000|1 adag=40
+
+## Zöldség, gomba
+4001|Burgonya, főtt|krumpli, főtt krumpli, sós krumpli|K110132|1 közepes=120;1 adag=200
+4002|Burgonya, nyers|krumpli|K110100|1 közepes=120;1 nagy=180
+4003|Burgonya, héjában főtt|krumpli, héjas krumpli|K120134|1 közepes=130
+4004|Burgonya, héjában sült|krumpli, sült krumpli|K120164|1 közepes=130
+4005|Burgonya, zsiradék nélkül sült|krumpli, sült krumpli, air fryer krumpli|K110162|1 adag=180
+4006|Hasábburgonya, olajban sült|sült krumpli, sültkrumpli, sült burgonya|K130592|1 kis adag=100;1 közepes adag=150
+4007|Hasábburgonya, sütőben sült|sült krumpli, sültkrumpli, sült burgonya|K130362|1 adag=150
+4008|Hasábburgonya, mirelit|gyorsfagyasztott hasábburgonya, sült krumpli mirelit|K130200|1 adag=150
+4009|Burgonyapüré, porból|krumplipüré por|K213000|1 adag por=30
+4010|Burgonyachips|chips, krumpli chips|K280100|1 marék=25;1 kis zacskó=70
+4011|Édesburgonya, nyers|batáta|K420100|1 közepes=200
+4012|Édesburgonya, sült|batáta|K420162|1 adag=200
+4013|Édesburgonya, főtt|batáta|K420132|1 adag=200
+4014|Édesburgonya, olajban sült|batáta hasáb|K420192|1 adag=150
+4015|Paradicsom||G561100|1 közepes=100;1 szem koktél=15
+4016|Paradicsom, hámozott konzerv|hámozott paradicsom, konzervparadicsom|G568900|1 doboz=400
+4017|Paradicsom, aszalt, olajban|aszalt paradicsom, szárított paradicsom|G567702|1 darab=8
+4018|Paradicsompüré|sűrített paradicsom|R160000|1 evőkanál=20;1 kis doboz=70
+4019|Paradicsompasszáta|passata, passzírozott paradicsom, paradicsomszósz natúr|R161200|1 doboz=500
+4020|Paprika, zöld|tv paprika, zöldpaprika, étkezési paprika|G541100|1 darab=90
+4021|Paprika, sárga|tv paprika, sárga paprika, fehér paprika|G542100|1 darab=90
+4022|Paprika, piros|kaliforniai paprika, piros paprika, kápia paprika|G543100|1 darab=150
+4023|Paprika, csípős|csípős paprika, chili, hegyes erős|G554100|1 darab=15
+4024|Uborka|kígyóuborka, salátauborka|G520100|1 darab=300;1 szelet=8
+4025|Csemegeuborka|savanyú uborka, ecetes uborka|G520802|1 darab=30
+4026|Kovászos uborka|savanyú uborka|G890702|1 darab=80
+4027|Hagyma, nyers|vöröshagyma, lila hagyma|G480100|1 közepes=90;1 szelet=12
+4028|Hagyma, főtt|vöröshagyma|G480132|1 közepes=80
+4029|Hagyma, sült, ropogós|sült hagyma, pirított hagyma|G860192|1 evőkanál=7
+4030|Újhagyma|zöldhagyma|G482100|1 szál=15
+4031|Fokhagyma||G490100|1 gerezd=4
+4032|Póréhagyma||G470100|1 szál=150
+4033|Medvehagyma||G492100|1 marék=20
+4034|Metélőhagyma|snidling|G081100|1 evőkanál=3
+4035|Sárgarépa, nyers|répa|G620100|1 közepes=80
+4036|Sárgarépa, főtt|répa|G620132|1 adag=100
+4037|Petrezselyemgyökér|fehérrépa, gyökér|G670100|1 darab=70
+4038|Petrezselyem|petrezselyemzöld|G250100|1 evőkanál=4
+4039|Paszternák||G640100|1 darab=120
+4040|Zellergumó|zellergyökér|G660100|1 szelet=50
+4041|Zellerszár|szárzeller|G220100|1 szál=50
+4042|Cékla, nyers||G613100|1 darab=130
+4043|Cékla, főtt||G613132|1 darab=120
+4044|Cékla, savanyított|ecetes cékla|G613802|1 adag=100
+4045|Retek||G691100|1 darab=10;1 csomó=120
+4046|Retek, fekete|jégcsapretek|G680100|1 adag=80
+4047|Torma|ecetes torma, tormakrém|G898300|1 teáskanál=8
+4048|Karalábé, nyers||G331100|1 darab=200
+4049|Karalábé, főtt||G331132|1 adag=150
+4050|Karfiol, nyers||G311100|1 adag=150
+4051|Karfiol, főtt||G311132|1 adag=150
+4052|Brokkoli, nyers||G312100|1 adag=150
+4053|Brokkoli, főtt||G312132|1 adag=150
+4054|Káposzta, nyers|fejes káposzta, fehér káposzta|G342100|1 adag=100
+4055|Káposzta, főtt|fejes káposzta, párolt káposzta|G342132|1 adag=150
+4056|Savanyú káposzta||G345100|1 adag=150
+4057|Vöröskáposzta|lila káposzta|G341100|1 adag=100
+4058|Kínai kel|kínai káposzta|G321100|1 adag=100
+4059|Kelkáposzta, nyers||G343100|1 adag=150
+4060|Kelkáposzta, főtt||G343132|1 adag=150
+4061|Kelbimbó, főtt||G332132|1 adag=150
+4062|Fodros kel|kale, kelkáposzta fodros|G322100|1 adag=80
+4063|Pak choi|bok choy|G324100|1 adag=100
+4064|Spenót, nyers|paraj|G211100|1 marék=30
+4065|Spenót, főtt|paraj|G210132|1 adag=150
+4066|Mángold||G230100|1 adag=100
+4067|Sóska||G263100|1 adag=100
+4068|Fejes saláta|zöldsaláta|G105100|1 fej=200;1 levél=8
+4069|Jégsaláta||G103100|1 adag=60
+4070|Római saláta||G107100|1 adag=60
+4071|Madársaláta||G104100|1 marék=20
+4072|Rukkola||G130100|1 marék=20
+4073|Endívia||G102100|1 adag=60
+4074|Cikória||G101100|1 darab=120
+4075|Bazsalikom, friss||G061000|1 marék=5
+4076|Cukkini, nyers||G582100|1 közepes=250
+4077|Cukkini, főtt|cukkini párolt|G582132|1 adag=150
+4078|Sütőtök, nyers|sült tök, kanadai tök|G581100|1 adag=200
+4079|Sütőtök, főtt|sült tök, tök|G581132|1 adag=200
+4080|Tök, hokkaido|hokkaido tök|G581000|1 adag=200
+4081|Főzőtök|spárgatök, tök gyalult|G582100|1 adag=200
+4082|Padlizsán, nyers|törökparadicsom|G510100|1 darab=300
+4083|Padlizsán, főtt||G510132|1 adag=150
+4084|Spárga, nyers||G450100|1 szál=20;1 adag=200
+4085|Spárga, főtt||G450142|1 adag=200
+4086|Articsóka, konzerv||G410902|1 darab=30
+4087|Édeskömény||G430100|1 darab=200
+4088|Csemegekukorica, konzerv|kukorica|G570902|1 kis doboz=140;1 evőkanál=20
+4089|Csemegekukorica, főtt|főtt kukorica, kukorica csöves|G570132|1 cső=150
+4090|Zöldborsó, nyers|mirelit zöldborsó, borsó|G760100|1 adag=150
+4091|Zöldborsó, főtt|borsó|G760132|1 adag=150
+4092|Zöldborsó, konzerv|borsó|G760902|1 doboz=240
+4093|Cukorborsó||G761100|1 adag=100
+4094|Zöldbab, nyers|ceruzabab|G710100|1 adag=150
+4095|Zöldbab, főtt|ceruzabab|G710132|1 adag=150
+4096|Zöldbab, konzerv||G710902|1 adag=150
+4097|Vajbab, főtt|sárga zöldbab|G720132|1 adag=150
+4098|Okra||G530100|1 adag=100
+4099|Vegyes zöldség, mirelit|zöldségkeverék, borsó-répa keverék|G992100|1 adag=150
+4100|Vegyes zöldség, ázsiai|wok zöldség, zöldségkeverék|G994100|1 adag=200
+4101|Vegyes savanyúság|csalamádé bolti|G880602|1 adag=100
+4102|Ajvár|paprikakrém|G898400|1 evőkanál=20
+4103|Kapribogyó||G012902|1 teáskanál=4
+4104|Olajbogyó, zöld|olívabogyó, oliva|H510802|1 darab=4
+4105|Olajbogyó, fekete|olívabogyó, oliva|H520800|1 darab=4
+4106|Avokádó|avokado|F502100|1 darab=170;1/2 darab=85
+4107|Gyömbér||R211200|1 szelet=5
+4108|Csiperkegomba, nyers|csiperke, gomba, sampinyon|K701100|1 közepes=20;1 adag=150
+4109|Csiperkegomba, főtt|csiperke, gomba|K701132|1 adag=120
+4110|Csiperkegomba, zsiradék nélkül sült|csiperke, gomba|K701182|1 adag=120
+4111|Laskagomba|gomba|K740100|1 adag=150
+4112|Vargánya|gomba, ízletes vargánya|K718100|1 adag=100
+4113|Rókagomba|gomba|K713100|1 adag=100
+4114|Shiitake gomba||K724100|1 adag=100
+4115|Nori lap|sushi alga|G995000|1 lap=3
+4116|Bambuszrügy, konzerv||H610902|1 adag=50
+4117|Szójacsíra|mungóbabcsíra, babcsíra|H650100|1 adag=50
+
+## Hüvelyesek, olajos magvak
+5001|Bab, száraz|szárazbab, fehérbab, tarkabab|H739400|1 adag=70
+5002|Bab, főtt|szárazbab, fehérbab, tarkabab|H740132|1 adag=200
+5003|Bab, fehér, konzerv|fehérbab konzerv|H740902|1 doboz=240
+5004|Bab, vörös, konzerv|vörösbab, kidney bab|H742902|1 doboz=240
+5005|Bab, paradicsomos|paradicsomos bab, baked beans|H900900|1 doboz=400
+5006|Lencse, száraz||H725100|1 adag=70
+5007|Lencse, főtt||H730132|1 adag=200
+5008|Lencse, vörös, száraz|vöröslencse|H730000|1 adag=70
+5009|Lencse, vörös, főtt|vöröslencse|H730032|1 adag=200
+5010|Lencse, konzerv||H730902|1 doboz=240
+5011|Csicseriborsó, száraz||G770400|1 adag=70
+5012|Csicseriborsó, főtt||G770432|1 adag=200
+5013|Csicseriborsó, konzerv||H720902|1 doboz=240
+5014|Sárgaborsó, száraz|felesborsó|G760400|1 adag=70
+5015|Sárgaborsó, főtt|felesborsó|G760432|1 adag=200
+5016|Szójabab, száraz||G750400|1 adag=60
+5017|Edamame|zöld szójabab|G750100|1 adag=100
+5018|Tofu|szójasajt|H861000|1 adag=100
+5019|Selyemtofu||H861100|1 adag=100
+5020|Szójagranulátum, száraz|szójakocka, texturált szója|H765000|1 adag=40
+5021|Szejtán|búzahús|C558000|1 adag=100
+5022|Hummusz|csicseriborsókrém|H960000|1 evőkanál=30
+5023|Dió|dióbél|H120100|1 marék=30;1 evőkanál darált=8
+5024|Mandula||H210100|1 marék=30;1 darab=1.2
+5025|Mandula, pirított||H210600|1 marék=30
+5026|Mogyoró|törökmogyoró|H130100|1 marék=30
+5027|Földimogyoró, pirított|amerikai mogyoró, mogyoró|H110600|1 marék=30
+5028|Földimogyoró, sós|sós mogyoró, mogyoró|H110700|1 marék=30
+5029|Kesudió||H170100|1 marék=30
+5030|Kesudió, sózott||H170700|1 marék=30
+5031|Pisztácia||H250100|1 marék=30
+5032|Pisztácia, sózott||H250700|1 marék=30
+5033|Pekándió||H160100|1 marék=30
+5034|Makadámdió||H190100|1 marék=30
+5035|Paradió|brazil dió|H180100|1 darab=5
+5036|Fenyőmag||H320100|1 evőkanál=9
+5037|Gesztenye, sült|szelídgesztenye|H230162|1 darab=9;1 adag=100
+5038|Gesztenyepüré|gesztenyemassza|~226;1.8;0.4;45.1;25.5;3.7;2.3;0.05|1 adag=100
+5039|Diákcsemege|magkeverék mazsolás|H810000|1 marék=30
+5040|Napraforgómag|szotyi, szotyola, hántolt napraforgómag|H430100|1 marék=25;1 evőkanál=9
+5041|Tökmag||H310100|1 marék=25;1 evőkanál=9
+5042|Szezámmag||H420100|1 evőkanál=9
+5043|Lenmag||H410100|1 evőkanál=9
+5044|Chiamag|chia|H480100|1 evőkanál=12
+5045|Mák|darált mák|H450100|1 evőkanál=8
+5046|Kókuszreszelék||H150400|1 evőkanál=6
+5047|Kókusz, friss|kókuszdió|H150100|1 szelet=45
+5048|Kókusztej, konzerv||H154000|1 doboz=400ml;1 evőkanál=15ml
+5049|Kókuszvíz||H151000|1 pohár=200ml
+5050|Mogyoróvaj|földimogyoró krém, földimogyoróvaj|H880200|1 evőkanál=16;1 teáskanál=6
+5051|Mandulavaj|mandulakrém|H212800|1 evőkanál=16
+5052|Tahini|szezámkrém|Q901000|1 evőkanál=15
+
+## Gyümölcs
+6001|Alma||F110100|1 közepes=180;1 kicsi=130;1 nagy=220
+6002|Alma, hámozott||F120100|1 közepes=160
+6003|Alma, aszalt|almachips, szárított alma|F110400|1 marék=20
+6004|Almapüré, cukrozatlan|almaszósz|F923900|1 pohár=100
+6005|Körte||F130100|1 közepes=170
+6006|Banán||F503100|1 közepes=120;1 kicsi=90;1 nagy=150
+6007|Banánchips||F850100|1 marék=25
+6008|Narancs||F603100|1 közepes=160
+6009|Mandarin|klementin|F606100|1 darab=70
+6010|Citrom||F601100|1 darab=60
+6011|Lime|zöldcitrom|F602100|1 darab=45
+6012|Grapefruit|grépfrút|F604100|1/2 darab=130;1 darab=260
+6013|Pomelo||F605100|1 adag=200
+6014|Őszibarack|barack|F203100|1 közepes=130
+6015|Nektarin|barack|F202100|1 közepes=130
+6016|Kajszibarack|sárgabarack, barack|F201100|1 darab=45
+6017|Kajszibarack, aszalt|aszalt sárgabarack, aszalt barack|F201400|1 darab=7;1 marék=30
+6018|Szilva||F220100|1 darab=35
+6019|Szilva, aszalt|aszalt szilva|F220400|1 darab=8;1 marék=30
+6020|Cseresznye||F211100|1 marék=80;1 darab=7
+6021|Meggy||F212100|1 marék=80;1 darab=6
+6022|Meggy, konzerv|meggybefőtt|F213902|1 adag=100
+6023|Eper|szamóca, földieper|F301100|1 közepes=12;1 adag=150
+6024|Málna||F302100|1 marék=60
+6025|Szeder||F303100|1 marék=60
+6026|Áfonya|kék áfonya, fekete áfonya|F304100|1 marék=60
+6027|Ribizli, piros|ribiszke|F321100|1 marék=60
+6028|Ribizli, fekete|ribiszke|F323100|1 marék=60
+6029|Egres|pöszméte|F305100|1 marék=80
+6030|Vörösáfonya|tőzegáfonya|F407100|1 marék=60
+6031|Szőlő|csemegeszőlő|F310100|1 fürt=150;1 szem=5
+6032|Szőlő, vörös|kék szőlő|F311100|1 fürt=150
+6033|Mazsola||F840100|1 evőkanál=12;1 marék=30
+6034|Görögdinnye|dinnye|F535100|1 szelet=300
+6035|Sárgadinnye|dinnye, kantalup|F532100|1 szelet=150
+6036|Ananász||F501100|1 szelet=80
+6037|Ananász, konzerv|ananászkonzerv|F5A1902|1 karika=40
+6038|Mangó||F516100|1 darab=200
+6039|Kivi||F514100|1 darab=75
+6040|Papaya||F517100|1 adag=150
+6041|Datolya, aszalt||F504400|1 darab=8
+6042|Füge, friss||F505100|1 darab=50
+6043|Füge, aszalt||F505400|1 darab=20
+6044|Gránátalma||F506100|1/2 darab=90
+6045|Maracuja|passiógyümölcs|F508100|1 darab=20
+6046|Licsi||F515100|1 darab=10
+6047|Datolyaszilva|kaki, hurma, sharon|F507100|1 darab=160
+6048|Birsalma|birs|F140100|1 darab=200
+6049|Rebarbara||F081100|1 szál=60
+6050|Homoktövis||F405100|1 evőkanál=10
+6051|Őszibarack, konzerv|őszibarackbefőtt, barackkonzerv|F206902|1 fél=60
+6052|Körte, konzerv|körtebefőtt|F134902|1 fél=75
+6053|Gyümölcskoktél, konzerv|gyümölcskonzerv|F091902|1 adag=120
+6054|Bogyós gyümölcs, mirelit|erdei gyümölcs, bogyósgyümölcs-keverék|F092100|1 adag=100
+6055|Aszalt gyümölcs, vegyes|szárított gyümölcs|F090400|1 marék=30
+6056|Gyümölcsszelet|gyümölcsrúd|F820000|1 darab=30
+
+## Hús
+7001|Csirkemell, nyers|csirkemell filé, csirkemellfilé, csirkemell filé|V416100|1 fél mell=150;1 egész mell=300;1 adag=150
+7002|Csirkemell, sült, zsiradék nélkül|csirkemell filé, csirkemellfilé, sütőben sült csirkemell|V416162|1 adag=120
+7003|Csirkemell, grillezett|csirkemell filé, csirkemellfilé, grill csirkemell|V416172|1 adag=120
+7004|Csirkemell, főtt|csirkemell filé, csirkemellfilé|V416132|1 adag=120
+7005|Csirkecomb, felső, bőrrel, nyers|csirke felsőcomb|V4A5100|1 darab=120
+7006|Csirkecomb, felső, bőrrel, sült|csirke felsőcomb|V4A5162|1 darab=90
+7007|Csirkecomb, alsó, bőrrel, nyers|csirke alsócomb|V4B5100|1 darab=80
+7008|Csirkecomb, alsó, bőrrel, sült|csirke alsócomb|V4B5162|1 darab=60
+7009|Csirkecomb, bőr nélkül, nyers|csirkecombfilé, felsőcombfilé|V413000|1 darab=100
+7010|Csirkeszárny, nyers||V417100|1 darab=60
+7011|Csirkeszárny, sült||V417162|1 darab=45
+7012|Csirke, egész, bőrrel, nyers|grillcsirke nyers|V414100|1 adag=150
+7013|Csirke, grillezett, bőrrel|grillcsirke, grill csirke, sült csirke|V414172|1/4 csirke=200;1 adag=150
+7014|Csirkehús, bőr nélkül, főtt|főtt csirke, főtt csirkehús|V413132|1 adag=120
+7015|Csirkemáj, nyers|máj|V634100|1 adag=120
+7016|Csirkenugget|csirke nugget, nuggets, csirkefalatok panírozott|~229;12.2;2.2;17.7;1.2;1.9;11.2;1.5|1 darab=18;6 darab=108
+7017|Pulykamell, nyers|pulykamellfilé|V486100|1 szelet=130;1 adag=150
+7018|Pulykamell, sült, zsiradék nélkül|pulykamellfilé|V486182|1 adag=120
+7019|Pulykamell, grillezett|pulykamellfilé|V486172|1 adag=120
+7020|Pulykacomb, nyers|pulykacombfilé|V485100|1 adag=150
+7021|Pulykacomb, sült|pulykacombfilé|V485162|1 adag=120
+7022|Kacsamell, sült, bőrrel|sült kacsamell|V466162|1 darab=180
+7023|Kacsacomb, nyers, bőrrel||V465100|1 darab=250
+7024|Kacsahús, bőr nélkül, sült||V463162|1 adag=120
+7025|Libacomb, nyers, bőrrel||V475100|1 darab=350
+7026|Libahús, bőr nélkül, sült||V476162|1 adag=120
+7027|Sertéskaraj, nyers|disznókaraj, rövidkaraj, sertés karaj|U624100|1 szelet=120
+7028|Sertéskaraj, sült, zsiradék nélkül|rövidkaraj, sült karaj|U533182|1 szelet=95
+7029|Sertéskaraj, csontos, nyers|hosszú karaj, csontos karaj|U522100|1 szelet=150
+7030|Sertéscomb, nyers|disznócomb, sertés comb|U541100|1 szelet=120
+7031|Sertéscomb, sült, zsiradék nélkül|sertés comb|U541082|1 szelet=95
+7032|Sertéstarja, nyers|tarja|U632100|1 szelet=130
+7033|Sertéstarja, sült|tarja|U632162|1 szelet=105
+7034|Sertéstarja, grillezett|tarja, grill tarja|U632172|1 szelet=105
+7035|Sertéslapocka, nyers|lapocka|U665100|1 adag=150
+7036|Sertéslapocka, sült|lapocka|U665162|1 adag=120
+7037|Szűzpecsenye, nyers|sertésszűz, szűzérme|U611100|1 adag=150
+7038|Szűzpecsenye, sült|sertésszűz, szűzérme|U611162|1 adag=120
+7039|Sertésdagadó, nyers|dagadó|U564100*0.5+U642100*0.5|1 adag=150
+7040|Sertéshasaalja, nyers|hasaalja, hasa alja szalonna|U642100|1 adag=150
+7041|Sertésoldalas, nyers|oldalas|U564100*0.5+U642100*0.5|1 adag=250
+7042|Sertéscsülök, nyers|csülök|U672100|1 adag=250
+7043|Darált hús, sertés, nyers|darált sertéshús, darálthús|U020100|1 adag=125
+7044|Darált hús, sertés, sült|darált sertéshús, darálthús|U020182|1 adag=100
+7045|Darált hús, marha, nyers|darált marhahús, darálthús|U010100|1 adag=125
+7046|Darált hús, marha, sült|darált marhahús, darálthús|U010182|1 adag=100
+7047|Darált hús, sovány marha, nyers|darált marhahús sovány, tatárbeefsteak hús, darálthús|U070100|1 adag=125
+7048|Darált hús, vegyes, nyers|darálthús, sertés-marha darálthús|U040100|1 adag=125
+7049|Hamburgerhús, marha, nyers|hamburgerpogácsa, húspogácsa marha|U013100|1 darab=120
+7050|Hamburgerhús, marha, grillezett|hamburgerpogácsa, húspogácsa marha|U013172|1 darab=90
+7051|Marhahús, sovány, nyers|marha|U201000|1 adag=150
+7052|Marhacomb, nyers|marhafelsál, felsál, fehérpecsenye|U287100|1 adag=150
+7053|Marhalábszár, nyers|lábszár|U271100|1 adag=150
+7054|Marhalapocka, nyers|marha lapocka|U261100|1 adag=150
+7055|Marhanyak, nyers|marha tarja, marha nyak|U231100|1 adag=150
+7056|Marhaszegy, nyers|szegy, brisket|U255100|1 adag=150
+7057|Hátszín, nyers|steak, marhahátszín, rostélyos|U221100|1 szelet=200
+7058|Hátszín, sült|steak, marhahátszín, rostélyos|U221162|1 szelet=160
+7059|Bélszín, nyers|steak, marhabélszín|U211100|1 szelet=180
+7060|Bélszín, sült|steak, marhabélszín|U211162|1 szelet=145
+7061|Borjúhús, sovány, nyers|borjú|U401000|1 adag=150
+7062|Borjúcomb, nyers|borjú|U342100|1 szelet=130
+7063|Bárányhús, sovány, nyers|bárány|U807000|1 adag=150
+7064|Bárányborda, sült|báránykaraj|U727162|1 darab=60
+7065|Birkahús, nyers|birka, juhhús|U742100|1 adag=150
+7066|Nyúlhús, nyers|nyúl|V132100|1 adag=150
+7067|Nyúlhús, sült|nyúl|V132162|1 adag=120
+7068|Szarvashús, nyers|vadhús, őzhús, szarvas|V212100|1 adag=150
+7069|Sertésmáj, nyers|máj|V533100|1 adag=120
+7070|Sertésmáj, sült, zsiradék nélkül|máj, sült máj|V533182|1 adag=100
+7071|Marhamáj, nyers|máj|V531100|1 adag=120
+7072|Pacal, nyers||V551100|1 adag=250
+
+## Hal, tenger gyümölcse
+8001|Ponty, nyers||T501100|1 szelet=200
+8002|Ponty, sült, zsiradék nélkül||T501182|1 szelet=160
+8003|Harcsa, nyers|afrikai harcsa, harcsafilé|T506100|1 szelet=180
+8004|Harcsa, sült, zsiradék nélkül|afrikai harcsa, harcsafilé|T506182|1 szelet=145
+8005|Pangasius, nyers||T507100|1 filé=150
+8006|Süllő, nyers|fogas, fogasfilé|T603100|1 filé=180
+8007|Hekk, nyers||T209100|1 darab=250
+8008|Pisztráng, nyers||T422112|1 darab=250
+8009|Pisztráng, sült|sült pisztráng|T420162|1 darab=200
+8010|Pisztráng, füstölt|füstölt pisztráng|T422600|1 filé=65
+8011|Lazac, nyers|lazacfilé|T410100|1 filé=150
+8012|Lazac, sült, zsiradék nélkül|lazacfilé, sült lazac|T410062|1 filé=125
+8013|Lazac, füstölt|füstölt lazac|T410600|1 szelet=20;1 csomag=100
+8014|Tőkehal, nyers|tőkehalfilé|T204100|1 filé=150
+8015|Alaszkai tőkehal, nyers|alaszkai pollock, tőkehal|T213100|1 filé=130
+8016|Tonhal, nyers|tonhalsteak|T121100|1 szelet=150
+8017|Tonhal, konzerv, olajban|tonhalkonzerv|T121702|1 doboz lecsöpögtetve=112
+8018|Tonhal, konzerv, sós lében|tonhalkonzerv, tonhal vízben|T121902|1 doboz lecsöpögtetve=112
+8019|Szardínia, konzerv, olajban|szardíniakonzerv|T105702|1 doboz lecsöpögtetve=90
+8020|Szardínia, konzerv, paradicsomos|szardíniakonzerv|T817900|1 doboz=125
+8021|Makréla, füstölt|füstölt makréla|T107600|1 adag=100
+8022|Makréla, konzerv, paradicsomos|makrélakonzerv|T831900|1 doboz=125
+8023|Hering, pácolt|ruszli, ecetes hal, heringfilé|T113902|1 darab=50
+8024|Hering, nyers||T102100|1 darab=100
+8025|Sprotni, füstölt, olajban|füstölt sprotni|T106702|1 doboz lecsöpögtetve=110
+8026|Szardella, olajban|ajóka, anchovy|T104702|1 filé=4
+8027|Tőkehalmáj, konzerv||T045900|1 adag=30
+8028|Laposhal, nyers|halibut, óriás laposhal|T306100|1 filé=150
+8029|Halrudacska, zsiradék nélkül sült|halrudak, panírozott hal|T930182|1 darab=25
+8030|Halrudacska, mirelit|halrudak, panírozott hal|T930100|1 darab=28
+8031|Surimi|rákrúd, rákpálcika, rákhúsutánzat|T890100|1 darab=17
+8032|Garnélarák, nyers|garnéla, rák, koktélrák|T753100|1 adag=100
+8033|Garnélarák, főtt|garnéla, rák, koktélrák|T753132|1 adag=100
+8034|Kagyló, főtt|feketekagyló|T792132|1 adag=100
+8035|Tintahalkarika, panírozott, sült|kalamári|T900262|1 adag=150
+
+## Felvágott, kolbász, szalonna
+9001|Sonka, főtt, sertés|gépsonka, prágai sonka, főtt sonka, sonka szeletelt|W424000|1 szelet=15;1 adag=50
+9002|Füstölt sonka, főtt|húsvéti sonka, parasztsonka|~192;8.1;3;0.8;0.7;0;20.5;2.9|1 szelet=25;1 adag=80
+9003|Sonka, nyers, érlelt|pármai sonka, serrano, prosciutto|W441000|1 szelet=12
+9004|Csirkemell sonka|baromfisonka, csirkesonka|~109;3.5;1.4;2;0.5;0;17;2.1|1 szelet=12;1 adag=50
+9005|Pulykamell sonka|pulykasonka|W561000|1 szelet=12;1 adag=50
+9006|Füstölt tarja, főtt||~176;10.4;5;1;0.3;0;15;2.5|1 szelet=25;1 adag=80
+9007|Füstölt csülök||U672700|1 adag=150
+9008|Párizsi|parizer, sertés párizsi, baromfi párizsi|~207;17;7;1.4;0.5;0;11;2.1|1 szelet=15;1 vastag szelet=30
+9009|Zala felvágott|zöldséges párizsi, zöldséges felvágott|~214;17;6.9;1.8;0.5;0;13.3;1.7|1 szelet=12
+9010|Olasz felvágott||~248;21;8.4;2.4;1.2;0;12.6;1.8|1 szelet=12
+9011|Virsli|sertésvirsli, baromfivirsli, juhbeles virsli|~247;20.5;8.8;1.2;0.5;0;12;2|1 darab=50;1 pár=100
+9012|Szafaládé|krinolin|W215000|1 darab=100
+9013|Debreceni|debreceni páros, debreceni kolbász|~286;24.6;10.1;1.7;0.6;0;14.4;2|1 darab=70
+9014|Mortadella||W231200|1 szelet=15
+9015|Téliszalámi|szalámi, pick szalámi, herz szalámi|~508;46;19;0.5;0.5;0;23;3.9|1 szelet=5;1 adag=30
+9016|Turista szalámi|turista felvágott, szalámi, nyári turista|~394;36;14.7;1.1;0.1;0;17;2.3|1 szelet=8;1 adag=30
+9017|Baromfi szalámi|pulykaszalámi|W147000|1 szelet=6
+9018|Kolbász, száraz|csabai kolbász, gyulai kolbász, parasztkolbász, szárazkolbász|~486;45;19;0.5;0.5;0;20;3.5|1 karika=5;1 adag=50
+9019|Kolbász, sütnivaló, nyers|sütőkolbász, sütnivaló kolbász|W222100|1 szál=150
+9020|Lecsókolbász|főzőkolbász|~286;24.6;10.1;1.7;0.6;0;14.4;2|1 szál=100
+9021|Májas hurka, nyers|rizses hurka|W380200|1 darab=180
+9022|Véres hurka, nyers||W381200*0.5+W384200*0.5|1 darab=180
+9023|Disznósajt|préshurka|~272;22.1;9.5;0.9;0.4;0;16.6;2.8|1 szelet=25
+9024|Májkrém|májkrém konzerv, májpástétom|~230;20;6.2;3.2;0.9;0;10;1.6|1 adag=20;1 kis doboz=65
+9025|Kenőmájas|májas, májashurka kenhető|W327000|1 adag=25
+9026|Füstölt szalonna|kolozsvári szalonna, húsos szalonna|W411300*0.4+W411000*0.6|1 szelet=20;1 adag=50
+9027|Kenyérszalonna|fehérszalonna, sózott szalonna|W411000|1 szelet=20
+9028|Császárszalonna|húsos császárszalonna|U642700|1 szelet=20
+9029|Bacon|bacon szalonna, szeletelt bacon|W415000|1 szelet=12
+9030|Tepertő|töpörtyű, sertéstepertő|~757;77;28;0;0;0;16;0.8|1 marék=30
+9031|Sertészsír|zsír, disznózsír|Q860000|1 kenyérre=10;1 evőkanál=13
+9032|Libazsír|kacsazsír, zsír|Q820000|1 kenyérre=10;1 evőkanál=13
+
+## Olaj, zsiradék, szósz, fűszer
+10001|Napraforgóolaj|étolaj, olaj, sütőolaj|Q320000|1 evőkanál=10;1 teáskanál=4
+10002|Olívaolaj|extra szűz olívaolaj, olaj|Q120000|1 evőkanál=10;1 teáskanál=4
+10003|Repceolaj|olaj|Q180000|1 evőkanál=10;1 teáskanál=4
+10004|Kókuszolaj|kókuszzsír, olaj|Q550000|1 evőkanál=12;1 teáskanál=4
+10005|Tökmagolaj|olaj|Q250000|1 evőkanál=10
+10006|Lenmagolaj|olaj|Q160000|1 evőkanál=10
+10007|Szezámolaj|olaj|Q230000|1 teáskanál=4
+10008|Margarin, kenhető|csészés margarin, rama|Q4C2000|1 kenyérre=10
+10009|Margarin, light|csökkentett zsírtartalmú margarin|Q440000|1 kenyérre=10
+10010|Margarin, sütő|sütőmargarin, ráma|Q481000|1 adag=20;1 csomag=250
+10011|Ketchup||R141100|1 evőkanál=17
+10012|Mustár||R132000|1 teáskanál=8;1 evőkanál=17
+10013|Majonéz|majonéz 40%|~397;40;4.2;7.2;4.8;0;0.7;1.5|1 evőkanál=15
+10014|Majonéz, zsíros|majonéz 80%|Q991000|1 evőkanál=15
+10015|Majonéz, light|light majonéz, salátamajonéz|Q998000|1 evőkanál=15
+10016|Barbecue szósz|bbq szósz|R148200|1 evőkanál=17
+10017|Szójaszósz||R143000|1 evőkanál=15
+10018|Chiliszósz|csípős szósz, sambal|R146100|1 teáskanál=5
+10019|Pesto, zöld|genovai pesto, bazsalikomos pesto|~440;44;6.5;5.5;3;2;4.5;2.8|1 evőkanál=15
+10020|Paprikakrém|piros arany, erős pista|~51;1.4;0.2;5;4.4;4.3;2;11.5|1 teáskanál=6
+10021|Gulyáskrém||~122;8;0.9;8;7;4;2.2;11.5|1 evőkanál=17
+10022|Ecet||R122000|1 evőkanál=10
+10023|Balzsamecet||R125000|1 evőkanál=12
+10024|Almaecet||R123100|1 evőkanál=10
+10025|Só|konyhasó, jódozott só|R114000|1 csipet=0.5;1 teáskanál=6
+10026|Bors, fekete||R258100|1 teáskanál=2
+10027|Leveskocka|húsleveskocka, erőleveskocka, vegeta|R810000|1 kocka=10
+10028|Zselatin||R468000|1 lap=2
+10029|Sütőpor||R421100|1 teáskanál=4
+
+## Édesség, snack
+11001|Cukor|kristálycukor, fehér cukor|S111000|1 teáskanál=5;1 evőkanál=13;1 kocka=3
+11002|Cukor, barna|barna cukor, nádcukor|S112000|1 teáskanál=5;1 evőkanál=12
+11003|Porcukor||S111100|1 evőkanál=9
+11004|Vaníliás cukor|vaníliáscukor|R452000|1 tasak=10
+11005|Eritrit|édesítőszer eritrit|~0;0;0;0;0;0;0;0|1 teáskanál=5
+11006|Xilit|nyírfacukor, xilitol|S163000|1 teáskanál=5
+11007|Méz|virágméz, akácméz|S120000|1 teáskanál=8;1 evőkanál=21
+11008|Juharszirup||S151100|1 evőkanál=20
+11009|Lekvár|dzsem, eperlekvár, baracklekvár, szilvalekvár|S132000|1 teáskanál=8;1 evőkanál=20
+11010|Szilvalekvár, cukrozatlan|szilvalekvár|S161000|1 teáskanál=8;1 evőkanál=20
+11011|Mogyorókrém|nutella, csokikrém, kakaós mogyorókrém|S145000|1 teáskanál=8;1 evőkanál=20
+11012|Tejcsokoládé|tejcsoki, csoki|S530000|1 kocka=5;1 tábla=100
+11013|Étcsokoládé|étcsoki, csoki|S570000|1 kocka=5;1 tábla=100
+11014|Fehér csokoládé|fehércsoki, csoki|S580000|1 kocka=5;1 tábla=100
+11015|Mogyorós csokoládé|mogyorós csoki, csoki|S536000|1 kocka=6;1 tábla=100
+11016|Csokoládészelet, karamellás-mogyorós|snickers, csokiszelet|S581100|1 darab=50
+11017|Bonbon|praliné, desszert csokoládé|S620000|1 darab=12
+11018|Kakaópor, cukrozatlan|holland kakaópor|S711000|1 evőkanál=6
+11019|Kakaópor, cukrozott|instant kakaó, nesquik|S740000|1 evőkanál=8
+11020|Cukorka|kemény cukorka, savanyú cukor|S311000|1 darab=5
+11021|Gumicukor|gumimaci, zselécukor|S361000|1 darab=3;1 marék=30
+11022|Karamella|tejkaramella|S331000|1 darab=8
+11023|Pillecukor|mályvacukor|S372000|1 darab=5
+11024|Marcipán||S420000|1 darab=20
+11025|Nugát|nougat, törökméz|S450000|1 darab=20
+11026|Pudingpor|vaníliás pudingpor|R481100|1 tasak=40
+11027|Puding, vaníliás|vaníliapuding, pudingkrém|R481132|1 adag=150
+11028|Puding, csokoládés|csokipuding|R481232|1 adag=150
+11029|Fagylalt, vaníliás|jégkrém, fagyi|S241000|1 gombóc=50
+11030|Fagylalt, csokoládés|jégkrém, fagyi|S242000|1 gombóc=50
+11031|Fagylalt, gyümölcsös|jégkrém, fagyi|S220000|1 gombóc=50
+11032|Jégkrém, csokoládéval bevont|pálcikás jégkrém, magnum|S241500|1 darab=80
+11033|Szorbet||S201000|1 gombóc=50
+11034|Vajas keksz||D734600|1 darab=8
+11035|Háztartási keksz||~401;6.2;2.7;75.6;18.3;3.2;9;0.8|1 darab=6
+11036|Csokoládés keksz|csokis keksz|D630500|1 darab=12
+11037|Zabkeksz|zabos keksz|D701600|1 darab=12
+11038|Töltött keksz|krémes keksz, pilóta, oreo|D630600|1 darab=12
+11039|Sós keksz|kréker, tuc|D050000|1 darab=4
+11040|Nápolyi|ostya, mogyorós nápolyi|D630800|1 szelet=10;1 kis csomag=50
+11041|Piskóta|piskótalap|D077002|1 szelet=40
+11042|Babapiskóta||D710200|1 darab=8
+11043|Mézeskalács||D652400|1 darab=20
+11044|Habcsók||D610200|1 darab=8
+11045|Kuglóf|márványkuglóf, márvány sütemény|D431100|1 szelet=60
+11046|Muffin, csokoládés|csokis muffin|D400400|1 darab=80
+11047|Muffin, áfonyás|áfonyás muffin|D400800|1 darab=80
+11048|Brownie||D4A2000|1 darab=60
+11049|Sajttorta|cheesecake, túrótorta|D480200|1 szelet=120
+11050|Csokoládétorta|csokitorta|D330300|1 szelet=100
+11051|Sachertorta||D300200|1 szelet=100
+11052|Fekete-erdő torta|feketeerdő torta|D300600|1 szelet=120
+11053|Gyümölcstorta|epertorta|D200300|1 szelet=120
+11054|Fánk, lekváros|berliner, donut|D750300|1 darab=70
+11055|Donut, csokoládés|amerikai fánk, fánk csokis|D741000|1 darab=60
+11056|Gofri||D621000|1 darab=75
+11057|Amerikai palacsinta|pancake|X929212|1 darab=40
+11058|Tortilla chips|nachos, chips|C546000|1 marék=25
+11059|Kukoricasnack, földimogyorós|mogyorós pufi, pufi|D041000|1 marék=20
+11060|Fehérjepor, szója|szójafehérje|H011000|1 adag=30
+11061|Fehérjepor, tejsavó|proteinpor, whey, protein shake por|~387;5.5;3;8;5.5;1;75;0.6|1 adag=30
+11062|Fehérjeszelet|protein szelet, proteinszelet|~372;14;8;33;3;7.3;30;0.55|1 darab=50
+
+## Ital
+12001|Víz|csapvíz, ivóvíz|N110000|1 pohár=200ml;1 palack=500ml
+12002|Ásványvíz|szénsavas víz, szóda, mentes víz, ásványvíz szénsavas|N127000|1 pohár=200ml;1 palack=500ml
+12003|Kávé, fekete|feketekávé, hosszú kávé, americano, filteres kávé|N410100|1 csésze=125ml;1 bögre=250ml
+12004|Kávé, eszpresszó|espresso, presszókávé, rövid kávé|N411100|1 csésze=30ml
+12005|Kávé, tejes|tejeskávé, kávé tejjel|N491000|1 bögre=250ml
+12006|Kávé, tejes, cukros|tejeskávé cukorral, kávé tejjel cukorral|N410100*0.85+M111300*0.12+S111000*0.03|1 csésze=150ml
+12007|Cappuccino|kapucsínó|N414000|1 csésze=180ml
+12008|Latte macchiato|tejeskávé, caffe latte|N418000|1 pohár=250ml
+12009|Tea, fekete|cukor nélküli tea|N630000|1 bögre=250ml
+12010|Tea, zöld|zöld tea|N610100|1 bögre=250ml
+12011|Tea, gyümölcs|gyümölcstea|N710000|1 bögre=250ml
+12012|Tea, gyógynövény|kamillatea, borsmentatea, herbatea|N720100|1 bögre=250ml
+12013|Jeges tea, cukrozott|ice tea|N019000|1 pohár=250ml;1 palack=500ml
+12014|Kóla|coca cola, pepsi|N330000|1 pohár=250ml;1 doboz=330ml;1 palack=500ml
+12015|Kóla, cukormentes|kóla zéró, coca cola zero, light kóla, diétás kóla|N331000|1 pohár=250ml;1 doboz=330ml;1 palack=500ml
+12016|Üdítő, narancsos|fanta, narancsüdítő|N310300|1 pohár=250ml;1 doboz=330ml;1 palack=500ml
+12017|Üdítő, citromos|sprite, limonádé, citromüdítő|N310400|1 pohár=250ml;1 doboz=330ml;1 palack=500ml
+12018|Üdítő, cukormentes|light üdítő, zéró üdítő|N311000|1 pohár=250ml;1 palack=500ml
+12019|Tonik|tonic|N314000|1 pohár=250ml
+12020|Energiaital||~45;0;0;11;11;0;0;0.2|1 doboz=250ml;1 nagy doboz=500ml
+12021|Almalé|100%-os almalé|F110600|1 pohár=200ml
+12022|Narancslé|100%-os narancslé|F603600|1 pohár=200ml
+12023|Multivitamin gyümölcslé|100%-os gyümölcslé, vegyes gyümölcslé|F010600|1 pohár=200ml
+12024|Szőlőlé||F310600|1 pohár=200ml
+12025|Ananászlé||F501600|1 pohár=200ml
+12026|Grapefruitlé||F604600|1 pohár=200ml
+12027|Őszibaracknektár|őszibaracklé, baracklé|F203700|1 pohár=200ml
+12028|Almanektár|almaital|F110700|1 pohár=200ml
+12029|Meggynektár|meggylé|F212700|1 pohár=200ml
+12030|Citromlé||F601600|1 evőkanál=15ml
+12031|Paradicsomlé|paradicsomivólé|G560600|1 pohár=200ml
+12032|Répalé|sárgarépalé|G620600|1 pohár=200ml
+12033|Céklalé||G613600|1 pohár=200ml
+12034|Smoothie, gyümölcsös|turmix gyümölcs|F033600|1 pohár=250ml
+12035|Szörp, sűrített|málnaszörp, bodzaszörp, szörp hígítatlan|S154000|1 adag=30ml
+12036|Szörp, hígított|málnaszörp, bodzaszörp|S154000*0.13|1 pohár=200ml
+12037|Limonádé, házi|cukros limonádé|S111000*0.07+F601600*0.08|1 pohár=300ml
+12038|Szójaital, natúr|szójatej|H841100|1 pohár=200ml
+12039|Zabital, natúr|zabtej|C660000|1 pohár=200ml
+12040|Mandulaital, natúr|mandulatej|H800000|1 pohár=200ml
+12041|Rizsital|rizstej|C650000|1 pohár=200ml
+12042|Sör, világos|pilseni, lager, csapolt sör|P163000|1 korsó=500ml;1 pohár=300ml;1 doboz=500ml;1 üveg=500ml
+12043|Sör, barna|barna sör|P153000|1 korsó=500ml
+12044|Sör, búza|búzasör|P151100|1 korsó=500ml
+12045|Sör, alkoholmentes|alkoholmentes sör|P163100|1 doboz=500ml;1 üveg=330ml
+12046|Sör, citromos|radler, citromos sör|P192000|1 doboz=500ml
+12047|Bor, fehér, száraz|fehérbor, száraz fehérbor|P210000|1 dl=100ml;1 pohár=150ml
+12048|Bor, fehér, félédes|fehérbor, félédes fehérbor|P230000|1 dl=100ml;1 pohár=150ml
+12049|Bor, vörös, száraz|vörösbor, száraz vörösbor|P2A3000|1 dl=100ml;1 pohár=150ml
+12050|Bor, vörös, félédes|vörösbor, félédes vörösbor|P2A2000|1 dl=100ml;1 pohár=150ml
+12051|Bor, rozé|rozébor, rosé|P273000|1 dl=100ml;1 pohár=150ml
+12052|Bor, édes|édes bor, tokaji aszú|P232000|1 dl=100ml
+12053|Forralt bor||P281000|1 pohár=200ml
+12054|Fröccs|kisfröccs, nagyfröccs, bor szódával|P285000|1 kisfröccs=200ml;1 nagyfröccs=300ml
+12055|Pezsgő, száraz|pezsgő brut|P2A6000|1 pohár=100ml
+12056|Pezsgő, édes|pezsgő doux|P2A7000|1 pohár=100ml
+12057|Vermut, édes|martini|P341600|1 pohár=60ml
+12058|Pálinka, 40%-os|bolti pálinka, szilvapálinka, barackpálinka|P712000|1 feles=40ml;1 stampedli=20ml
+12059|Pálinka, 50%-os|házi pálinka, szilvapálinka, barackpálinka|P752100|1 feles=40ml;1 stampedli=20ml
+12060|Vodka||P712000|1 feles=40ml
+12061|Whisky|whiskey|P733000|1 feles=40ml
+12062|Rum||P741000|1 feles=40ml
+12063|Gin||P722000|1 feles=40ml
+12064|Gin-tonik|gin tonic|P9A4000|1 pohár=250ml
+12065|Keserűlikőr|unicum, jägermeister, gyomorkeserű|P560000|1 feles=40ml
+12066|Likőr, krém|baileys, krémlikőr|P5A1000|1 pohár=40ml
+12067|Tojáslikőr||P546000|1 pohár=40ml
+12068|Aperol spritz|spritz|P560100*0.3+P2A6000*0.45|1 pohár=250ml
+
+## Készétel, gyorsétel
+13001|Pizza, margherita|margaréta pizza, sajtos pizza, paradicsomos pizza|X912033|1 szelet=110;1 egész 32 cm=450
+13002|Pizza, sonkás|sonkás pizza, prosciutto pizza|X912412|1 szelet=120;1 egész 32 cm=480
+13003|Pizza, szalámis|szalámis pizza|X914133|1 szelet=120;1 egész 32 cm=480
+13004|Pizza, gombás|gombás pizza|X912133|1 szelet=120;1 egész 32 cm=480
+13005|Pizza, tonhalas|tonhalas pizza|X915233|1 szelet=120;1 egész 32 cm=480
+13006|Pizza, hawaii|hawaii pizza, ananászos pizza|X9A5010|1 szelet=120;1 egész 32 cm=480
+13007|Pizza, négysajtos|négysajtos pizza, quattro formaggi|X912233|1 szelet=120;1 egész 32 cm=460
+13008|Hamburger, sima|hambi|B511000*0.47+U013172*0.38+R141100*0.09+R132000*0.02+G480100*0.02+G520802*0.02|1 darab=110
+13009|Hamburger, sajtos|sajtburger, cheeseburger|B511000*0.43+U013172*0.35+M771600*0.11+R141100*0.07+R132000*0.02+G520802*0.02|1 darab=120
+13010|Hot dog||Y021512|1 darab=150
+13011|Falafel||Y9A1050|1 darab=20
+13012|Tavaszi tekercs, zöldséges|tavaszi tekercs|X9A3030|1 darab=60
+13013|Tavaszi tekercs, húsos|tavaszi tekercs|X922143|1 darab=60
+13014|Sushi, zöldséges|maki|X8A1090|1 darab=25;1 adag=200
+13015|Paella||X890933|1 adag=350
+13016|Rizottó, parmezános|risotto|X850133|1 adag=300
+13017|Ratatouille||X518543|1 adag=250
+13018|Burrito, marhahúsos||X9A4000|1 darab=300

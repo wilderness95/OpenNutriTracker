@@ -121,7 +121,11 @@ class SearchProductsUseCase {
         forResolution: forResolution,
       ),
     );
-    await _cacheRemoteResults(remote.meals);
+    // Foods on the phone come with every keystroke and need no copy.
+    final products = _productsRepository;
+    if (products is! HuProductsRepository || !products.foodsOnPhone) {
+      await _cacheRemoteResults(remote.meals);
+    }
     return _buildResult(searchString, remote.meals,
         remoteFailed: remote.failed, cacheSource: MealSourceEntity.fdc);
   }

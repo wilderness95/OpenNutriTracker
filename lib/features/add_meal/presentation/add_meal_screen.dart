@@ -894,12 +894,16 @@ class _AddMealScreenState extends State<AddMealScreen> {
     FoodState fs, {
     required bool pending,
   }) {
-    final foods = fs is FoodLoadedState && fs.query == ps.query
-        ? fs.food
-        : const <MealEntity>[];
+    final foodsIn = fs is FoodLoadedState && fs.query == ps.query;
+    final foods = foodsIn ? fs.food : const <MealEntity>[];
+    final onPhone = _foodBloc.onPhone;
     final meals = _steady.arrange(
       ps.query,
-      mergeAndRankMeals(ps.products, foods, ps.query),
+      // Between equals, a basic food before the products named after it.
+      onPhone
+          ? mergeAndRankMeals(foods, ps.products, ps.query)
+          : mergeAndRankMeals(ps.products, foods, ps.query),
+      settled: foodsIn || !onPhone,
     );
     final searching = pending || ps.searchingOnline;
     final failed =

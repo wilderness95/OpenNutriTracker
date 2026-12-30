@@ -15,6 +15,7 @@ import 'package:opennutritracker/features/add_meal/presentation/log_tray.dart';
 import 'package:opennutritracker/features/add_meal/presentation/add_meal_type.dart';
 import 'package:opennutritracker/features/add_meal/presentation/widgets/favourite_toggle_button.dart';
 import 'package:opennutritracker/features/add_meal/util/food_emoji_resolver.dart';
+import 'package:opennutritracker/features/hu_food/domain/hungarian_food_emoji.dart';
 import 'package:opennutritracker/features/meal_detail/meal_detail_screen.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 import 'package:opennutritracker/core/utils/extensions.dart';
@@ -60,7 +61,7 @@ class MealItemCard extends StatelessWidget {
     // OFF products are branded, so a head-noun match would often be
     // misleading; they keep the outline icon as a placeholder.
     final emoji = (mealEntity.thumbnailImageUrl == null && mealEntity.source == MealSourceEntity.fdc)
-        ? resolveFoodEmoji(mealEntity.name)
+        ? hungarianFoodEmoji(mealEntity.name ?? '') ?? resolveFoodEmoji(mealEntity.name)
         : null;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: Dimens.spacing8),

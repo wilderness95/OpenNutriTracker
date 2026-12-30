@@ -126,7 +126,7 @@ import 'package:opennutritracker/features/hu_body/data/body_store.dart';
 import 'package:opennutritracker/features/hu_body/presentation/body_cubit.dart';
 import 'package:opennutritracker/features/hu_export/domain/export_spreadsheet_usecase.dart';
 import 'package:opennutritracker/features/hu_export/domain/full_backup.dart';
-import 'package:opennutritracker/features/hu_food/data/disabled_sp_food_data_source.dart';
+import 'package:opennutritracker/features/hu_food/data/basic_foods_data_source.dart';
 import 'package:opennutritracker/features/hu_food/data/food_backend_config.dart';
 import 'package:opennutritracker/features/hu_food/data/food_country_store.dart';
 import 'package:opennutritracker/features/hu_food/data/hu_products_repository.dart';
@@ -410,7 +410,13 @@ Future<void> initLocator() async {
       searchOnPhone: locator<SearchProductsUseCase>().searchProductsOnPhone,
     ),
   );
-  locator.registerFactory<FoodBloc>(() => FoodBloc(locator(), locator()));
+  locator.registerFactory<FoodBloc>(
+    () => FoodBloc(
+      locator(),
+      locator(),
+      onPhone: locator<SpFoodDataSource>() is BasicFoodsDataSource,
+    ),
+  );
   locator.registerFactory(() => RecentMealBloc(locator(), locator()));
   // #1307: the add-food Favourites source. Factory, and closed by the screen,
   // because it holds a subscription to the favourites box.
@@ -738,7 +744,7 @@ Future<void> initLocator() async {
           anonKey: Env.supabaseProjectAnonKey,
         )
         ? SpFoodDataSource()
-        : DisabledSpFoodDataSource(),
+        : BasicFoodsDataSource(),
   );
   locator.registerLazySingleton(() => TrackedDayDataSource(hiveDBProvider));
   locator.registerLazySingleton<WeightLogDataSource>(

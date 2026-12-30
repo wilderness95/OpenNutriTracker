@@ -135,6 +135,8 @@
   "localProductsUpdatedLabel": "A terméklista frissült.",
   "localProductsUpToDateLabel": "Még nincs újabb terméklista.",
   "localProductsUpdateFailedLabel": "Nem sikerült letölteni a terméklistát. Próbálja újra később.",
+  "basicFoodsLabel": "Alapételek és magyar fogások",
+  "basicFoodsSubtitle": "{count} étel, internet nélkül is. Tápértékek: Bundeslebensmittelschlüssel (BLS) 4.0, Max Rubner-Institut, CC BY 4.0. A fogások értékei receptből számítottak.",
   "stepsLabel": "Lépések",
   "stepsOfGoalLabel": "{steps} / {goal} lépés",
   "stepsAverageLabel": "Napi átlag: {steps}",

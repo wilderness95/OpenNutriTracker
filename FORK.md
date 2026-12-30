@@ -10,7 +10,7 @@ Ez a [simonoppowa/OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTrac
 | Név | OpenNutriTracker | Kalórianapló |
 | Android-azonosító | `com.opennutritracker.ont.opennutritracker` | `io.github.wilderness95.kalorianaplo` |
 | Platform | Android, iOS | csak Android |
-| Alapétel-adatbázis | a projekt saját Supabase szervere | alapból kikapcsolva, mert a kulcsa nem nyilvános |
+| Alapétel-adatbázis | a projekt saját Supabase szervere | 717 alapétel és 221 magyar fogás a telefonon, szerver nélkül |
 | Lépésszám | nincs | napi lépések a Health Connectből (kezdőképernyő, napló, trendek) |
 | Termékkeresés | az eszköz országát részesíti előnyben | magyar terméktár a telefonon, választható ország, „Csak magyar termékek” szűrő |
 | Kezdőlap | gyűrű, gombok és négy külön lista egymás alatt | egy képernyőn a nap, lásd [Kezdőlap](#kezdőlap) |
@@ -52,6 +52,24 @@ megnyitásakor az app a friss adatot kéri le. Csak akkor használja, ha a keres
 - Az app egy hónapnál régebbi listánál, legfeljebb hetente, keresés közben nézi meg az újat (kb. 0,5 MB). Kézzel:
   *Beállítások → Élelmiszer-adatbázisok → Magyar termékek a telefonon*.
 - Az adat az Open Food Factsből származik, a licence [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+## Alapételek és magyar fogások
+
+Márka nélküli ételek és receptből számolt fogások, magyar névvel, szokásos adagokkal (`assets/hu_food/basics.tsv.gz`).
+Internet nélkül kereshetők, más nevükön is („krumpli” → „Krumpli (burgonya), főtt”). Az eredeti alapétel-szerver helyére
+kerültek: ugyanott jelennek meg, és a szöveges bevitel is ezekből dolgozik.
+
+- Tartalma a `tool/hu_food/` mappában szerkeszthető: `basics.txt` (alapételek), `dishes.txt` (fogások receptje) és
+  `ingredients.txt` (a hozzávalók). A sorok felépítését a fájlok eleje írja le. Egy étel azonosítója ne változzon, mert a
+  napló erre hivatkozik.
+- Újraépítés: a BLS 4.0 zipje a <https://blsdb.de/download> oldalról, majd
+  `python3 tool/hu_food/build_basics.py <zip> assets/hu_food/basics.tsv.gz` (kell hozzá: `pip install openpyxl`).
+- A tápértékek forrása, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licenccel, átdolgozva: Max Rubner-Institut
+  (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0 – Deutsche Nährstoffdatenbank. Karlsruhe.
+  DOI: [10.25826/Data20251217-134202-0](https://doi.org/10.25826/Data20251217-134202-0).
+- Ami abban a táblában nincs meg (például Túró Rudi, párizsi), ott a magyar termékek címkéinek jellemző értéke áll, az
+  Open Food Facts alapján.
+- A fogások értéke a recepttől függ, a saját konyhában készülté ettől eltérhet.
 
 ## Gyorsabb kezelés
 
@@ -137,4 +155,5 @@ flutter pub get && flutter gen-l10n && dart run build_runner build
 flutter run --flavor develop
 ```
 
-A rögzített Flutter-verzió a `.fvmrc` fájlban van. Ha a `.env` a mintaértékeket tartalmazza, az app alapétel-szerver nélkül indul.
+A rögzített Flutter-verzió a `.fvmrc` fájlban van. Ha a `.env` a mintaértékeket tartalmazza, az app alapétel-szerver nélkül indul,
+a telefonon lévő alapételekkel.

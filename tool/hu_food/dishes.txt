@@ -1,0 +1,250 @@
+# Magyar fogások receptjei. A tápértéket a build_basics.py számolja a hozzávalók BLS-adataiból.
+#
+# azonosító|név|más nevek|kész tömeg (g)|adag=gramm|hozzávaló gramm, …
+#
+# Az azonosító végleges: a naplóbejegyzések és a kedvencek erre hivatkoznak. Törölt azonosítót nem adunk ki újra.
+# A mennyiségek saját becslések szokásos házi adagokból, nyers, tisztított tömegben. Bő olajban sült ételnél csak a felvett
+# olaj szerepel. A kész tömeg a főzési veszteséget (párolgás, kisült lé) tartalmazza.
+
+## Levesek
+900001|Gulyásleves|gulyás, bográcsgulyás, marhagulyás leves|2500|1 tányér=450|marhalábszár 600, burgonya 500, hagyma 200, sárgarépa 150, petrezselyemgyökér 80, zöldpaprika 100, paradicsom 100, zsír 40, paprikapor 12, fokhagyma 8, liszt 80, tojás 50, só 16, víz 900
+900002|Babgulyás|babgulyás leves, füstölt húsos bableves|2600|1 tányér=450|marhalábszár 500, szárazbab 250, füstölt tarja 150, hagyma 200, sárgarépa 150, petrezselyemgyökér 80, zöldpaprika 80, paradicsom 80, zsír 40, paprikapor 12, fokhagyma 8, só 12, víz 1300
+900003|Jókai bableves|bableves csülökkel|2600|1 tányér=450|szárazbab 300, füstölt csülök 350, kolbász 120, sárgarépa 200, petrezselyemgyökér 100, hagyma 100, tejföl 200, zsír 30, liszt 60, tojás 50, paprikapor 8, fokhagyma 8, só 6, víz 1400
+900004|Bableves|szárazbableves, paraszt bableves|2200|1 tányér=400|szárazbab 250, sárgarépa 150, petrezselyemgyökér 80, hagyma 100, füstölt szalonna 60, olaj 20, liszt 30, tejföl 100, paprikapor 6, fokhagyma 6, só 14, víz 1700
+900005|Húsleves zöldséggel, tésztával|csirkehúsleves, tyúkhúsleves, vasárnapi húsleves|2300|1 tányér=450|csirkehús bőrrel 500, sárgarépa 250, petrezselyemgyökér 120, zeller 80, hagyma 60, tészta 80, só 16, víz 1600
+900006|Húsleves hús és tészta nélkül|erőleves, alaplé|2000|1 csésze=250|csirkehús bőrrel 80, marhalábszár 40, sárgarépa 40, só 15, víz 1900
+900007|Újházi tyúkhúsleves|tyúkhúsleves|2500|1 tányér=450|csirkehús bőrrel 800, sárgarépa 200, petrezselyemgyökér 100, zeller 80, zöldborsó 120, csiperke 100, tészta 80, hagyma 50, só 16, víz 1500
+900008|Marhahúsleves|főtt marhahúsos leves|2400|1 tányér=450|marhalábszár 600, sárgarépa 250, petrezselyemgyökér 120, zeller 80, hagyma 60, tészta 80, só 16, víz 1600
+900009|Májgombócleves|májgaluskaleves|2000|1 tányér=400|csirkemáj 200, zsemlemorzsa 80, tojás 50, petrezselyem 10, zsír 20, sárgarépa 150, petrezselyemgyökér 80, zeller 50, só 14, víz 1600
+900010|Halászlé|szegedi halászlé, pontyhalászlé, bajai halászlé|2200|1 tányér=450|ponty 1000, hagyma 350, paprikapor 20, zöldpaprika 80, paradicsom 80, só 16, víz 1400
+900011|Paradicsomleves|betűtésztás paradicsomleves|1500|1 tányér=350|paradicsomlé 1000, olaj 25, liszt 30, cukor 45, tészta 60, hagyma 40, só 6, víz 450
+900012|Gombaleves|tejfölös gombaleves|1700|1 tányér=350|csiperke 500, hagyma 100, sárgarépa 80, olaj 30, liszt 40, tejföl 150, petrezselyem 10, paprikapor 5, só 12, víz 1100
+900013|Karfiolleves|tejfölös karfiolleves|1700|1 tányér=350|karfiol 600, sárgarépa 100, hagyma 60, olaj 30, liszt 40, tejföl 120, petrezselyem 10, paprikapor 4, só 12, víz 1000
+900014|Zöldborsóleves|borsóleves galuskával|1700|1 tányér=350|zöldborsó 450, sárgarépa 120, petrezselyemgyökér 50, vaj 25, liszt 80, tojás 50, petrezselyem 10, só 12, víz 1100
+900015|Zöldségleves|vegyes zöldségleves|1800|1 tányér=350|sárgarépa 200, petrezselyemgyökér 80, zeller 60, burgonya 200, karfiol 150, zöldborsó 120, karalábé 120, olaj 25, liszt 20, petrezselyem 10, só 13, víz 1000
+900016|Karalábéleves||1700|1 tányér=350|karalábé 600, sárgarépa 100, burgonya 150, olaj 30, liszt 35, tejföl 100, petrezselyem 10, só 12, víz 1000
+900017|Zöldbableves|tejfölös zöldbableves|1700|1 tányér=350|zöldbab 500, burgonya 200, sárgarépa 80, hagyma 60, olaj 30, liszt 40, tejföl 150, paprikapor 4, fokhagyma 5, só 12, víz 950
+900018|Lencseleves|lencseleves kolbásszal|2000|1 tányér=400|lencse 250, sárgarépa 120, hagyma 100, kolbász 120, olaj 20, liszt 25, tejföl 100, paprikapor 5, fokhagyma 5, mustár 10, só 10, víz 1600
+900019|Sárgaborsóleves|borsóleves füstölt hússal|2000|1 tányér=400|sárgaborsó 300, füstölt tarja 200, sárgarépa 100, hagyma 100, olaj 20, fokhagyma 5, paprikapor 4, só 8, víz 1600
+900020|Burgonyaleves|krumplileves, kolbászos krumplileves|1900|1 tányér=400|burgonya 700, sárgarépa 120, petrezselyemgyökér 60, hagyma 100, kolbász 100, olaj 20, liszt 20, tejföl 120, paprikapor 5, só 12, víz 900
+900021|Tárkonyos raguleves|tárkonyos csirkeraguleves, tárkonyos vadraguleves|2000|1 tányér=400|csirkemell 400, sárgarépa 180, petrezselyemgyökér 80, zöldborsó 150, csiperke 200, hagyma 80, tejszín 150, liszt 35, olaj 30, citromlé 10, só 14, víz 1000
+900022|Palócleves||2300|1 tányér=450|sertéslapocka 500, zöldbab 400, burgonya 400, hagyma 120, tejföl 200, zsír 30, liszt 30, paprikapor 10, fokhagyma 6, só 15, víz 900
+900023|Lebbencsleves|betyárleves|1800|1 tányér=400|füstölt szalonna 80, tészta 150, burgonya 350, hagyma 100, zöldpaprika 60, paradicsom 60, paprikapor 8, só 14, víz 1200
+900024|Köménymagleves|köménymagos leves, rántott leves|1500|1 tányér=350|olaj 40, liszt 50, tojás 100, paprikapor 4, só 13, víz 1400
+900025|Fokhagymakrémleves|sajtos fokhagymakrémleves|1500|1 tányér=350|fokhagyma 60, hagyma 80, vaj 40, liszt 40, tejszín 200, tej 300, trappista 60, só 11, víz 850
+900026|Gulyásleves csülökből|csülkös gulyásleves|2500|1 tányér=450|sertéstarja 600, burgonya 500, hagyma 200, sárgarépa 150, petrezselyemgyökér 80, zöldpaprika 80, paradicsom 80, zsír 30, paprikapor 12, fokhagyma 8, só 16, víz 950
+900027|Meggyleves|hideg gyümölcsleves|1700|1 tányér=300|meggy 700, cukor 130, tejszín 150, tejföl 100, liszt 25, víz 700
+900028|Gyümölcsleves|vegyes gyümölcsleves, almaleves|1700|1 tányér=300|alma 400, őszibarack 250, meggy 200, cukor 110, tejszín 150, liszt 25, víz 650
+900029|Tojásleves|savanyú tojásleves|1500|1 tányér=350|tojás 200, olaj 30, liszt 40, hagyma 60, tejföl 120, paprikapor 5, ecet 15, só 12, víz 1150
+900030|Kelkáposztaleves||1900|1 tányér=400|kelkáposzta 600, burgonya 300, sárgarépa 80, kolbász 100, hagyma 80, olaj 20, paprikapor 5, fokhagyma 5, só 13, víz 900
+900031|Korhelyleves|savanyúkáposzta-leves|2000|1 tányér=400|savanyú káposzta 500, füstölt tarja 200, kolbász 150, hagyma 100, tejföl 200, zsír 20, liszt 25, paprikapor 8, víz 1000
+900032|Tejfölös spárgaleves|spárgakrémleves|1500|1 tányér=350|spárga 500, vaj 35, liszt 35, tejszín 150, tojássárgája 20, só 11, víz 900
+
+## Főzelékek
+900101|Borsófőzelék|zöldborsófőzelék|1300|1 adag=300|zöldborsó 750, vaj 30, liszt 35, tej 200, cukor 10, petrezselyem 10, só 8, víz 350
+900102|Spenótfőzelék|parajfőzelék, spenót|1200|1 adag=300|spenót 800, olaj 30, liszt 40, tej 300, fokhagyma 10, zsemle 40, só 8, víz 100
+900103|Tökfőzelék|kapros tökfőzelék|1300|1 adag=300|főzőtök 900, olaj 25, liszt 35, tejföl 200, hagyma 60, kapor 15, cukor 15, ecet 10, paprikapor 3, só 8, víz 200
+900104|Burgonyafőzelék|krumplifőzelék|1300|1 adag=300|burgonya 900, olaj 30, liszt 35, tejföl 150, hagyma 50, ecet 8, só 9, víz 450
+900105|Lencsefőzelék||1400|1 adag=300|lencse 400, olaj 35, liszt 30, hagyma 80, tejföl 100, mustár 20, cukor 10, ecet 10, fokhagyma 6, só 9, víz 1000
+900106|Zöldbabfőzelék||1300|1 adag=300|zöldbab 850, olaj 25, liszt 35, tejföl 200, fokhagyma 8, paprikapor 4, ecet 8, cukor 5, só 8, víz 300
+900107|Kelkáposzta-főzelék|kelfőzelék|1400|1 adag=300|kelkáposzta 800, burgonya 300, olaj 30, liszt 30, hagyma 60, fokhagyma 8, paprikapor 4, só 9, víz 400
+900108|Sóskafőzelék|sóskamártás|1000|1 adag=250|sóska 500, vaj 40, liszt 40, tejföl 150, tej 200, cukor 50, só 5, víz 100
+900109|Finomfőzelék||1300|1 adag=300|sárgarépa 250, zöldborsó 250, karalábé 200, karfiol 200, vaj 30, liszt 40, tej 250, petrezselyem 10, cukor 8, só 8, víz 250
+900110|Sárgaborsófőzelék|sárgaborsópüré|1300|1 adag=300|sárgaborsó 450, zsír 35, hagyma 100, liszt 15, fokhagyma 6, só 9, víz 1000
+900111|Babfőzelék|szárazbabfőzelék|1400|1 adag=300|szárazbab 420, olaj 35, liszt 35, hagyma 80, tejföl 100, paprikapor 5, ecet 10, fokhagyma 8, só 9, víz 1000
+900112|Káposztafőzelék|édeskáposzta-főzelék|1300|1 adag=300|fejes káposzta 900, olaj 30, liszt 35, paradicsomlé 150, cukor 15, só 9, víz 300
+900113|Karfiolfőzelék||1300|1 adag=300|karfiol 850, vaj 30, liszt 35, tejföl 150, tej 100, petrezselyem 10, só 8, víz 250
+900114|Paradicsomos káposzta||1300|1 adag=300|fejes káposzta 800, paradicsomlé 400, olaj 30, liszt 30, cukor 35, hagyma 50, só 9, víz 150
+900115|Karalábéfőzelék||1300|1 adag=300|karalábé 900, vaj 30, liszt 35, tej 200, tejföl 60, petrezselyem 10, cukor 8, só 8, víz 200
+900116|Sárgarépafőzelék||1200|1 adag=300|sárgarépa 850, vaj 30, liszt 30, tej 200, cukor 10, petrezselyem 10, só 7, víz 200
+
+## Pörköltek és raguk
+900201|Marhapörkölt|marhahúspörkölt|1100|1 adag=250|marhalábszár 1000, hagyma 300, zsír 50, zöldpaprika 80, paradicsom 80, paprikapor 15, fokhagyma 8, só 13, víz 200
+900202|Sertéspörkölt|disznópörkölt|1050|1 adag=250|sertéslapocka 1000, hagyma 250, zsír 40, zöldpaprika 80, paradicsom 80, paprikapor 15, fokhagyma 8, só 13, víz 150
+900203|Csirkepörkölt||1150|1 adag=300|csirkecomb 1000, hagyma 250, olaj 40, zöldpaprika 80, paradicsom 80, paprikapor 15, fokhagyma 8, só 13, víz 150
+900204|Csirkepaprikás|paprikás csirke, tejfölös csirkepaprikás|1300|1 adag=300|csirkecomb 1000, hagyma 220, olaj 40, zöldpaprika 80, paradicsom 80, tejföl 250, liszt 20, paprikapor 15, só 13, víz 150
+900205|Csirkepaprikás csirkemellből|paprikás csirkemell|1250|1 adag=300|csirkemell 900, hagyma 200, olaj 40, zöldpaprika 80, paradicsom 80, tejföl 200, liszt 20, paprikapor 15, só 12, víz 200
+900206|Borjúpaprikás||1200|1 adag=280|borjúhús 1000, hagyma 220, zsír 40, zöldpaprika 60, paradicsom 60, tejföl 200, liszt 15, paprikapor 15, só 13, víz 150
+900207|Pacalpörkölt|pacal|1200|1 adag=300|pacal 1200, hagyma 250, zsír 60, paprikapor 18, zöldpaprika 60, paradicsom 60, fokhagyma 12, só 15, víz 300
+900208|Gombapörkölt|gombapaprikás|900|1 adag=250|csiperke 900, hagyma 200, olaj 45, zöldpaprika 80, paradicsom 80, tejföl 100, paprikapor 10, fokhagyma 5, só 9
+900209|Birkapörkölt|báránypörkölt|1050|1 adag=250|birkahús 1000, hagyma 300, zsír 40, paprikapor 15, fokhagyma 10, zöldpaprika 60, paradicsom 60, vörösbor 100, só 13, víz 100
+900210|Vadpörkölt|szarvaspörkölt, vaddisznópörkölt|1050|1 adag=250|szarvashús 1000, hagyma 300, zsír 50, paprikapor 15, fokhagyma 8, vörösbor 150, só 13, víz 100
+900211|Csirkemájpörkölt|májpörkölt|850|1 adag=220|csirkemáj 700, hagyma 200, olaj 40, zöldpaprika 60, paradicsom 60, paprikapor 10, só 9, víz 50
+900212|Paprikás krumpli|kolbászos paprikás krumpli, krumplipaprikás|1700|1 adag=400|burgonya 1200, kolbász 200, hagyma 200, zsír 30, zöldpaprika 80, paradicsom 80, paprikapor 12, fokhagyma 5, só 12, víz 500
+900213|Lecsó|paprikás-paradicsomos lecsó|1050|1 adag=300|zöldpaprika 800, paradicsom 400, hagyma 200, zsír 40, paprikapor 8, só 8
+900214|Kolbászos lecsó||1200|1 adag=300|zöldpaprika 800, paradicsom 400, hagyma 200, kolbász 200, zsír 20, paprikapor 8, só 7
+900215|Tojásos lecsó||1250|1 adag=300|zöldpaprika 800, paradicsom 400, hagyma 200, tojás 250, zsír 40, paprikapor 8, só 9
+900216|Slambuc||1500|1 adag=400|tészta 400, burgonya 500, füstölt szalonna 150, hagyma 100, paprikapor 8, só 12, víz 800
+900217|Bográcsos halpaprikás|harcsapaprikás|1250|1 adag=300|harcsa 1000, hagyma 220, olaj 40, zöldpaprika 60, paradicsom 60, tejföl 200, liszt 15, paprikapor 15, só 13, víz 150
+900218|Tejszínes csirkeragu|tejszínes csirkemell gombával|1150|1 adag=280|csirkemell 700, csiperke 250, hagyma 80, olaj 30, tejszín 250, liszt 10, fokhagyma 5, só 10, víz 50
+900219|Brassói aprópecsenye|brassói|1150|1 adag=350|sertéslapocka 600, burgonya 700, olaj 90, fokhagyma 15, paprikapor 5, só 12
+900220|Székelykáposzta|székelygulyás|1700|1 adag=400|sertéslapocka 700, savanyú káposzta 800, hagyma 150, zsír 40, tejföl 250, liszt 20, paprikapor 15, víz 200
+900221|Töltött káposzta|szárma, töltike|2000|1 adag=400|darált sertéshús 600, rizs 120, savanyú káposzta 900, füstölt tarja 200, hagyma 120, tojás 50, zsír 30, tejföl 200, liszt 20, paprikapor 12, fokhagyma 6, só 8, víz 300
+900222|Töltött paprika|paradicsomos töltött paprika|2000|2 db szósszal=400|darált sertéshús 500, rizs 120, zöldpaprika 600, paradicsomlé 800, tojás 50, hagyma 80, olaj 25, liszt 35, cukor 45, só 12, víz 200
+900223|Rakott káposzta|kolozsvári rakott káposzta|1800|1 adag=350|savanyú káposzta 800, darált sertéshús 500, rizs 150, kolbász 150, tejföl 350, hagyma 100, zsír 30, paprikapor 10, só 4, víz 250
+900224|Lucskos káposzta||1900|1 adag=400|sertéslapocka 700, fejes káposzta 1000, hagyma 80, tejföl 200, zsír 20, liszt 30, kapor 10, só 14, víz 400
+900225|Vadas marha|vadas|1700|1 adag mártással=350|marhalábszár 800, sárgarépa 400, petrezselyemgyökér 150, hagyma 120, olaj 50, mustár 40, cukor 50, tejföl 150, liszt 20, citromlé 20, só 13, víz 400
+900226|Bakonyi sertésragu|bakonyi sertésszelet|1250|1 adag=300|sertéskaraj 700, csiperke 250, hagyma 120, füstölt szalonna 50, tejföl 200, olaj 30, liszt 20, paprikapor 8, zöldpaprika 60, só 11, víz 150
+
+## Húsok, halak, rántottak
+900301|Rántott csirkemell|rántott hús, bécsi szelet csirkéből, csirkemell rántva|880|1 szelet=150|csirkemell 600, liszt 50, tojás 90, zsemlemorzsa 110, olaj 100, só 8
+900302|Rántott sertéskaraj|rántott hús, rántott szelet|900|1 szelet=150|sertéskaraj 600, liszt 50, tojás 90, zsemlemorzsa 110, olaj 110, só 8
+900303|Rántott sajt|rántott trappista|640|1 szelet=120|trappista 400, liszt 50, tojás 80, zsemlemorzsa 100, olaj 80
+900304|Rántott gomba|rántott csiperke|640|1 adag=200|csiperke 400, liszt 60, tojás 90, zsemlemorzsa 100, olaj 100, só 5
+900305|Rántott karfiol||800|1 adag=250|karfiol 600, liszt 50, tojás 90, zsemlemorzsa 90, olaj 90, só 6
+900306|Rántott hal|rántott hekk, rántott pangasius|830|1 szelet=150|hekk 600, liszt 50, tojás 80, zsemlemorzsa 90, olaj 90, só 7
+900307|Rántott cukkini||780|1 adag=200|cukkini 600, liszt 50, tojás 90, zsemlemorzsa 90, olaj 100, só 6
+900308|Rántott csirkecomb|rántott comb|900|1 darab=170|csirkecomb 650, liszt 50, tojás 90, zsemlemorzsa 100, olaj 90, só 9
+900309|Cordon bleu|sajttal, sonkával töltött rántott hús|1000|1 darab=200|sertéskaraj 500, sonka 100, trappista 120, liszt 50, tojás 90, zsemlemorzsa 110, olaj 110, só 5
+900310|Párizsi csirkemell|párizsi szelet|800|1 szelet=140|csirkemell 600, liszt 70, tojás 120, olaj 80, só 8
+900311|Fasírt|fasírozott, húspogácsa, vagdalt|880|1 darab=70|darált sertéshús 600, zsemle 80, tojás 60, hagyma 60, zsemlemorzsa 60, olaj 60, fokhagyma 6, paprikapor 4, só 10, víz 60
+900312|Stefánia vagdalt|stefánia szelet|950|1 szelet=120|darált sertéshús 700, tojás 260, zsemle 70, hagyma 50, zsemlemorzsa 20, olaj 15, fokhagyma 5, só 11, víz 40
+900313|Sült csirkecomb bőrrel|csirkecomb sütve|650|1 darab=130|csirkecomb bőrrel 1000, olaj 10, paprikapor 4, só 11
+900314|Grillezett csirkemell|natúr csirkemell, serpenyős csirkemell|445|1 szelet=130|csirkemell 600, olaj 12, só 7
+900315|Csülök pékné módra|sült csülök hagymás burgonyával|1500|1 adag=400|sertéscsülök 1000, burgonya 700, hagyma 250, zsír 30, fokhagyma 10, paprikapor 4, só 16
+900316|Sült kacsacomb|kacsasült|650|1 darab=180|kacsacomb bőrrel 1000, só 12
+900317|Sült libacomb|libasült|650|1 darab=220|libacomb bőrrel 1000, só 12
+900318|Sült oldalas|sertésoldalas sütve|640|1 adag=200|sertésoldalas 900, olaj 10, fokhagyma 8, paprikapor 4, só 12
+900319|Sült sertéstarja|tarja sütve, cigánypecsenye|650|1 szelet=150|sertéstarja 900, olaj 25, fokhagyma 10, paprikapor 5, só 11
+900320|Sült kolbász|sütőkolbász|390|1 szál=130|sütőkolbász 500
+900321|Sült hurka, májas|májas hurka|420|1 darab=140|májas hurka 500
+900322|Sült hurka, véres|véres hurka|420|1 darab=140|véres hurka 500
+900323|Tejszínes-sajtos csirkemell|rakott csirkemell, sajtos csirkemell|900|1 adag=250|csirkemell 700, tejszín 200, trappista 150, olaj 10, fokhagyma 5, só 8
+900324|Sült hekk|büfés hekk|560|1 darab=250|hekk 700, liszt 50, olaj 60, paprikapor 4, só 10
+900325|Roston sült ponty|sült ponty, pontyszelet|560|1 szelet=170|ponty 700, liszt 30, olaj 40, paprikapor 4, só 9
+900326|Rakott karfiol||1500|1 adag=350|karfiol 800, darált sertéshús 400, rizs 100, tejföl 300, trappista 80, hagyma 80, olaj 25, paprikapor 5, só 10, víz 150
+900327|Töltött csirkecomb|májjal töltött csirkecomb|900|1 darab=200|csirkecomb bőrrel 800, csirkemáj 80, zsemle 80, tojás 60, hagyma 40, petrezselyem 10, olaj 15, só 10
+900328|Magyaros tokány|borsos tokány|1000|1 adag=250|marhalábszár 900, hagyma 200, zsír 40, füstölt szalonna 50, tejföl 100, fokhagyma 6, só 11, víz 150
+900329|Milánói sertésborda|milánói|1700|1 adag=450|sertéskaraj 500, liszt 40, tojás 80, zsemlemorzsa 80, olaj 90, tészta 350, paradicsompüré 80, csiperke 150, sonka 100, trappista 80, hagyma 60, cukor 10, só 14, víz 700
+
+## Köretek
+900401|Nokedli|galuska|1050|1 adag=200|liszt 500, tojás 150, olaj 25, só 10, víz 400
+900402|Tarhonya, párolt|pörkölthöz tarhonya|1150|1 adag=200|tarhonya 400, olaj 30, paprikapor 3, só 8, víz 850
+900403|Burgonyapüré|krumplipüré|1050|1 adag=250|burgonya 900, tej 150, vaj 40, só 7
+900404|Petrezselymes burgonya|petrezselymes krumpli|920|1 adag=200|burgonya 900, olaj 30, petrezselyem 10, só 7
+900405|Hasábburgonya, házi|sült krumpli, olajban sült burgonya|520|1 adag=150|burgonya 900, olaj 75, só 6
+900406|Sült burgonya sütőben|tepsis burgonya, steak burgonya|680|1 adag=200|burgonya 900, olaj 35, paprikapor 3, só 7
+900407|Hagymás tört burgonya|tört krumpli|1000|1 adag=250|burgonya 900, hagyma 150, zsír 50, só 8
+900408|Rizibizi|rizses borsó|1150|1 adag=200|rizs 300, zöldborsó 250, olaj 30, petrezselyem 5, só 8, víz 620
+900409|Párolt rizs|köretrizs|900|1 adag=180|rizs 300, olaj 25, só 7, víz 620
+900410|Párolt káposzta|párolt lila káposzta, vörös káposzta párolva|850|1 adag=150|vöröskáposzta 900, zsír 40, cukor 50, hagyma 60, ecet 20, só 8
+900411|Zsemlegombóc|knédli|850|1 adag=200|zsemle 350, tej 250, tojás 100, liszt 100, zsír 30, petrezselyem 10, só 7
+900412|Puliszka|polenta|1200|1 adag=250|kukoricadara 250, vaj 20, só 9, víz 1000
+900413|Burgonyakrokett||620|1 adag=150|burgonya 600, liszt 60, tojás 60, zsemlemorzsa 60, olaj 60, só 6
+900414|Majonézes burgonya|majonézes krumplisaláta, krumplisaláta|1200|1 adag=200|burgonya 900, majonéz 180, joghurt 100, hagyma 40, mustár 15, cukor 10, ecet 8, só 7
+900415|Ecetes hagymás krumplisaláta|német krumplisaláta|1150|1 adag=200|burgonya 900, hagyma 120, ecet 25, olaj 30, cukor 25, só 8, víz 100
+900416|Tócsni|lapcsánka, tócsi, macok, krumpliprósza, beré|850|1 darab=80|burgonya 900, tojás 60, liszt 100, fokhagyma 8, olaj 90, só 10
+
+## Tészták és egytálételek
+900501|Rakott krumpli|rakott burgonya|1500|1 adag=350|burgonya 900, tojás 300, kolbász 180, tejföl 350, vaj 20, zsemlemorzsa 15, só 8
+900502|Túrós csusza|túrós tészta, szalonnás túrós csusza|1400|1 adag=350|tészta 400, túró 400, tejföl 250, füstölt szalonna 120, só 8, víz 500
+900503|Káposztás tészta|káposztás kocka|1500|1 adag=300|tészta 400, fejes káposzta 900, zsír 60, cukor 30, só 11, víz 550
+900504|Krumplis tészta|gránátos kocka, krumplistészta|1550|1 adag=350|tészta 350, burgonya 600, hagyma 120, zsír 60, paprikapor 8, só 11, víz 480
+900505|Mákos tészta|mákos metélt|1250|1 adag=300|tészta 400, mák 120, porcukor 130, vaj 20, víz 580
+900506|Diós tészta||1250|1 adag=300|tészta 400, dió 140, porcukor 120, vaj 20, víz 580
+900507|Grízes tészta|darás tészta|1300|1 adag=300|tészta 350, búzadara 150, olaj 50, cukor 60, baracklekvár 100, víz 700
+900508|Lekváros tészta||1200|1 adag=300|tészta 400, baracklekvár 200, vaj 20, víz 580
+900509|Tejfölös-túrós tészta cukorral|édes túrós tészta|1350|1 adag=300|tészta 400, túró 350, tejföl 150, porcukor 80, víz 560
+900510|Bolognai spagetti|spagetti bolognese, bolognai|1900|1 adag=400|tészta 400, darált marhahús 400, paradicsompüré 80, paradicsom 400, hagyma 100, sárgarépa 80, olaj 25, fokhagyma 6, trappista 80, só 13, víz 580
+900511|Carbonara spagetti|tejszínes-szalonnás spagetti|1500|1 adag=350|tészta 400, bacon 200, tojás 100, tejszín 200, parmezán 60, fokhagyma 5, só 6, víz 580
+900512|Milánói makaróni|milánói spagetti|1700|1 adag=350|tészta 400, sonka 150, csiperke 200, paradicsompüré 100, trappista 80, hagyma 80, olaj 30, cukor 15, só 12, víz 750
+900513|Tojásos nokedli|tojásos galuska|1300|1 adag=350|liszt 450, tojás 450, olaj 40, só 12, víz 380
+900514|Rakott tészta darált hússal|lasagne, rakott makaróni|1900|1 adag=350|tészta 350, darált sertéshús 500, paradicsompüré 80, tej 500, liszt 40, vaj 40, trappista 150, hagyma 100, olaj 20, só 14, víz 300
+900515|Rizses hús|bácskai rizses hús|1500|1 adag=350|sertéslapocka 600, rizs 350, hagyma 150, zöldpaprika 100, paradicsom 80, zöldborsó 120, zsír 40, paprikapor 10, só 13, víz 700
+900516|Lecsós szelet|sertésszelet lecsóval|1150|1 adag=280|sertéskaraj 600, zöldpaprika 350, paradicsom 200, hagyma 120, olaj 40, paprikapor 6, só 10
+900517|Hortobágyi palacsinta|húsos palacsinta|1700|2 darab=350|liszt 250, tojás 100, tej 400, olaj 50, csirkecomb 600, hagyma 150, tejföl 250, paprikapor 12, só 14, víz 150
+900518|Töltött cukkini|töltött tök|1500|1 adag=350|cukkini 900, darált sertéshús 400, rizs 80, tejföl 200, hagyma 80, olaj 20, trappista 60, só 11, víz 100
+900519|Rakott cukkini||1500|1 adag=350|cukkini 900, darált sertéshús 400, rizs 100, tejföl 250, trappista 80, hagyma 80, olaj 20, só 11, víz 120
+900520|Rakott padlizsán|muszaka|1600|1 adag=350|padlizsán 800, burgonya 300, darált marhahús 400, paradicsom 250, hagyma 100, tej 250, liszt 30, trappista 80, olaj 60, tojás 50, só 12
+900521|Chilis bab|chili con carne|1600|1 adag=350|darált marhahús 500, szárazbab 200, kukorica 150, paradicsom 400, paradicsompüré 50, hagyma 150, zöldpaprika 120, olaj 25, fokhagyma 8, paprikapor 6, só 13, víz 450
+900522|Zöldséges rizottó csirkével|csirkés rizottó|1500|1 adag=350|csirkemell 450, rizs 300, sárgarépa 120, zöldborsó 150, kukorica 100, hagyma 80, olaj 35, trappista 40, só 12, víz 700
+900523|Csirkés gyros tál|gyros tál, gíros tál|600|1 tál=550|csirkecomb 180, hasábburgonya 180, saláta 50, paradicsom 60, uborka 60, hagyma 20, joghurt 70, majonéz 20, olaj 12, só 4
+900524|Csirkés gyros pitában|gyros, gíros, döner|440|1 darab=430|csirkecomb 130, pita 120, saláta 35, paradicsom 45, uborka 45, hagyma 15, joghurt 55, majonéz 15, olaj 8, só 3
+
+## Lángos, palacsinta, pékség
+900601|Lángos, natúr|fokhagymás lángos|920|1 darab=160|liszt 500, tej 150, élesztő 20, cukor 8, olaj 100, só 10, víz 200
+900602|Sajtos-tejfölös lángos|lángos sajttal, tejföllel|1330|1 darab=230|liszt 500, tej 150, élesztő 20, cukor 8, olaj 100, tejföl 250, trappista 160, fokhagyma 5, só 10, víz 200
+900603|Palacsinta, üres|natúr palacsinta|730|1 darab=45|liszt 250, tojás 100, tej 400, olaj 50, cukor 10, só 2, víz 100
+900604|Túrós palacsinta||1250|1 darab=85|liszt 250, tojás 100, tej 400, olaj 50, túró 400, porcukor 100, tojássárgája 20, só 2, víz 100
+900605|Kakaós palacsinta||840|1 darab=52|liszt 250, tojás 100, tej 400, olaj 50, kakaópor 30, porcukor 80, só 2, víz 100
+900606|Lekváros palacsinta|ízes palacsinta|1030|1 darab=65|liszt 250, tojás 100, tej 400, olaj 50, cukor 10, baracklekvár 300, só 2, víz 100
+900607|Nutellás palacsinta|mogyorókrémes palacsinta|970|1 darab=60|liszt 250, tojás 100, tej 400, olaj 50, mogyorókrém 240, só 2, víz 100
+900608|Diós palacsinta|gundel palacsinta|1150|1 darab=95|liszt 250, tojás 100, tej 500, olaj 50, dió 150, porcukor 100, étcsokoládé 100, tejszín 100, só 2, víz 80
+900609|Pogácsa, sajtos|sajtos pogácsa, leveles pogácsa|930|1 darab=30|liszt 500, margarin 150, tejföl 150, trappista 150, tojás 50, élesztő 20, só 14
+900610|Pogácsa, tepertős|töpörtyűs pogácsa, tepertős pogácsa|980|1 darab=40|liszt 500, tepertő 250, tejföl 150, tojás 60, zsír 40, élesztő 20, fehérbor 40, só 16
+900611|Pogácsa, burgonyás|krumplis pogácsa|1000|1 darab=40|liszt 450, burgonya 300, margarin 150, tejföl 100, tojás 50, élesztő 20, só 15
+900612|Bundás kenyér|bundáskenyér|640|1 szelet=70|kenyér 350, tojás 200, tej 60, olaj 90, só 4
+900613|Melegszendvics|sonkás-sajtos melegszendvics|560|1 szelet=90|kenyér 300, sonka 120, trappista 100, vaj 40, ketchup 30
+900614|Zsíros kenyér lilahagymával|zsíros kenyér|100|1 szelet=90|kenyér 70, zsír 15, hagyma 15, paprikapor 0.3, só 0.5
+900615|Kenyérlángos|töki pompos, langalló|1050|1 adag=300|liszt 500, tejföl 250, füstölt szalonna 150, hagyma 150, trappista 100, élesztő 20, olaj 20, só 12, víz 280
+
+## Tojásételek, krémek, hideg ételek
+900701|Rántotta|tojásrántotta, sült tojás|185|2 tojásból=125|tojás 180, olaj 12, só 1.5
+900702|Hagymás-szalonnás rántotta|szalonnás rántotta, parasztrántotta|290|1 adag=200|tojás 200, füstölt szalonna 40, hagyma 60, olaj 5, só 1.5
+900703|Tükörtojás||110|1 darab=50|tojás 110, olaj 7, só 1
+900704|Sonkás-sajtos omlett|omlett|280|1 adag=200|tojás 180, sonka 50, trappista 40, olaj 12, tej 20, só 1
+900705|Körözött|liptói túró, liptói|420|1 adag=50|túró 250, tejföl 50, vaj 60, hagyma 40, paprikapor 6, mustár 5, só 4
+900706|Tojáskrém|tojássaláta, tojáspástétom|440|1 adag=50|tojás 300, vaj 60, tejföl 50, mustár 10, hagyma 20, só 4
+900707|Májkrém, házi|házi májpástétom, májpástétom|560|1 adag=40|csirkemáj 400, vaj 120, hagyma 80, zsír 30, só 7
+900708|Padlizsánkrém|vinetta, padlizsánpástétom|480|1 adag=60|padlizsán 600, majonéz 100, hagyma 40, fokhagyma 5, citromlé 10, só 5
+900709|Kaszinótojás|majonézes töltött tojás|480|2 fél=90|tojás 330, majonéz 100, mustár 10, tejföl 40, só 3
+900710|Franciasaláta|majonézes zöldségsaláta|1000|1 adag=150|burgonya 300, sárgarépa 150, zöldborsó 150, savanyú uborka 120, alma 80, majonéz 180, mustár 10, citromlé 5, só 6
+900711|Kocsonya|disznókocsonya|1500|1 tányér=350|sertéscsülök 700, sárgarépa 80, fokhagyma 15, hagyma 40, só 16, víz 1100
+900712|Tzatziki|uborkás joghurt|480|1 adag=80|görög joghurt 300, uborka 200, fokhagyma 6, olaj 10, só 3
+900713|Csirkesaláta majonézes|hawaii saláta|900|1 adag=200|csirkemell 350, kukorica 150, ananász 150, majonéz 120, joghurt 150, sajt félkemény 60, só 4
+
+## Saláták, savanyúságok
+900801|Uborkasaláta|ecetes uborkasaláta|900|1 adag=150|uborka 700, ecet 20, cukor 25, hagyma 30, fokhagyma 3, só 6, víz 150
+900802|Tejfölös uborkasaláta||950|1 adag=150|uborka 700, tejföl 150, ecet 15, cukor 15, fokhagyma 4, só 6, víz 70
+900803|Paradicsomsaláta|hagymás paradicsomsaláta|850|1 adag=150|paradicsom 600, hagyma 80, ecet 15, cukor 20, só 4, víz 130
+900804|Káposztasaláta|ecetes káposztasaláta|900|1 adag=150|fejes káposzta 600, ecet 30, cukor 40, só 9, víz 230
+900805|Csalamádé|vegyes savanyúság|1000|1 adag=100|fejes káposzta 500, uborka 150, zöldpaprika 100, sárgarépa 80, hagyma 80, cukor 60, ecet 40, só 20, víz 100
+900806|Coleslaw|majonézes káposztasaláta|900|1 adag=150|fejes káposzta 550, sárgarépa 120, majonéz 150, joghurt 60, cukor 15, ecet 10, só 5
+900807|Görög saláta||900|1 adag=300|paradicsom 300, uborka 250, feta 180, zöldpaprika 80, hagyma 50, olajbogyó 60, olívaolaj 35, só 1
+900808|Cézár saláta csirkével|cézársaláta|850|1 adag=350|csirkemell 300, saláta 280, kenyér 80, parmezán 40, majonéz 90, joghurt 50, olaj 20, só 3
+900809|Céklasaláta|ecetes cékla|950|1 adag=120|cékla 800, cukor 45, ecet 40, só 8, víz 150
+
+## Mártások
+900851|Paradicsommártás|paradicsomszósz házi|900|1 adag=150|paradicsomlé 800, olaj 25, liszt 30, cukor 45, só 6, víz 100
+900852|Besamel|besamelmártás|600|1 adag=100|tej 550, vaj 40, liszt 40, só 5
+900853|Kapormártás||650|1 adag=150|tejföl 250, tej 250, vaj 30, liszt 30, kapor 25, cukor 15, citromlé 8, só 5, víz 80
+900854|Gombamártás|tejszínes gombamártás|700|1 adag=150|csiperke 350, tejszín 250, hagyma 60, vaj 25, liszt 15, só 6, víz 100
+900855|Tartármártás|tartár|400|1 adag=50|majonéz 220, tejföl 130, mustár 25, porcukor 15, citromlé 10, só 2
+900856|Meggymártás|meggyszósz|900|1 adag=150|meggy 600, cukor 80, tejföl 100, liszt 25, víz 200
+
+## Desszertek
+900901|Somlói galuska|somlói|1700|1 adag=200|tojás 300, cukor 220, liszt 150, tej 500, dió 60, kakaópor 25, étcsokoládé 80, tejszín 250, mazsola 40, keményítő 40, víz 150
+900902|Túrógombóc|túrógombóc morzsával|1150|2 darab=200|túró 500, búzadara 130, tojás 120, zsemlemorzsa 100, vaj 50, cukor 40, porcukor 40, tejföl 150, só 2, víz 60
+900903|Szilvás gombóc|gombóc szilvával|1500|2 darab=220|burgonya 700, liszt 250, tojás 50, szilva 350, zsemlemorzsa 120, vaj 60, cukor 80, só 3
+900904|Aranygaluska|aranygaluska vaníliasodóval|1450|1 adag=220|liszt 500, tej 700, tojás 60, tojássárgája 60, vaj 130, cukor 200, dió 150, élesztő 25, keményítő 25, só 3
+900905|Mákos guba|mákos guba vaníliasodóval|1300|1 adag=250|kifli 400, tej 700, mák 120, cukor 130, vaj 40, tojássárgája 40, keményítő 20
+900906|Máglyarakás||1500|1 adag=250|kifli 350, tej 500, tojás 200, cukor 150, alma 400, baracklekvár 120, vaj 30, mazsola 40
+900907|Rétes, almás|almás rétes|1000|1 szelet=120|réteslap 250, alma 800, cukor 100, zsemlemorzsa 40, dió 40, vaj 50
+900908|Rétes, túrós|túrós rétes|1050|1 szelet=120|réteslap 250, túró 550, tojás 100, cukor 120, búzadara 30, tejföl 100, mazsola 40, vaj 50
+900909|Rétes, meggyes|meggyes rétes, cseresznyés rétes|1000|1 szelet=120|réteslap 250, meggy 700, cukor 130, zsemlemorzsa 50, dió 50, vaj 50
+900910|Rétes, mákos|mákos rétes|950|1 szelet=120|réteslap 250, mák 250, cukor 180, tej 200, alma 150, vaj 50
+900911|Almás pite|almás lepény|1400|1 szelet=120|liszt 400, margarin 200, cukor 150, tojás 60, alma 900, tejföl 50, só 2
+900912|Zserbó|zserbószelet, gerbeaud|1500|1 szelet=50|liszt 500, margarin 250, dió 250, cukor 250, baracklekvár 350, tojás 50, tej 80, étcsokoládé 120, élesztő 10
+900913|Bejgli, diós|diós beigli, diós tekercs|1150|1 szelet=40|liszt 400, vaj 100, zsír 60, tojás 60, tej 100, dió 320, cukor 200, mazsola 50, élesztő 10, só 2
+900914|Bejgli, mákos|mákos beigli, mákos tekercs|1150|1 szelet=40|liszt 400, vaj 100, zsír 60, tojás 60, tej 170, mák 270, cukor 210, mazsola 50, élesztő 10, só 2
+900915|Dobostorta||1400|1 szelet=110|tojás 360, cukor 380, liszt 120, vaj 280, étcsokoládé 200, kakaópor 20, víz 50
+900916|Eszterházy-torta||1400|1 szelet=110|tojásfehérje 280, tojássárgája 120, cukor 350, dió 300, vaj 250, tej 200, liszt 30, baracklekvár 50
+900917|Rigó Jancsi||1300|1 szelet=100|tojás 300, cukor 220, liszt 100, kakaópor 40, étcsokoládé 200, tejszín 500, vaj 30, baracklekvár 40
+900918|Krémes|francia krémes, vaníliás krémes|1600|1 szelet=130|leveles tészta 400, tej 900, tojás 240, cukor 220, liszt 60, keményítő 40
+900919|Képviselőfánk||1100|1 darab=80|víz 200, vaj 120, liszt 130, tojás 280, tej 400, cukor 130, keményítő 40, tejszín 150
+900920|Madártej||1200|1 adag=250|tej 1000, tojás 220, cukor 110, keményítő 10
+900921|Rizsfelfújt|rizskoch|1300|1 szelet=200|rizs 200, tej 900, tojás 180, cukor 120, vaj 40, mazsola 40
+900922|Tejberizs|rizskása, tejbe rizs|1250|1 adag=300|rizs 200, tej 1000, cukor 60, vaj 10
+900923|Tejbegríz|grízpapi, darakása|1150|1 adag=300|búzadara 120, tej 1000, cukor 50, kakaópor 10
+900924|Farsangi fánk|szalagos fánk|900|1 darab=60|liszt 500, tej 250, tojássárgája 80, vaj 60, cukor 40, élesztő 25, olaj 80, só 4
+900925|Csörögefánk|forgácsfánk|480|1 darab=20|liszt 300, tojássárgája 80, tejföl 120, porcukor 40, olaj 70, só 2
+900926|Kürtőskalács||950|1/2 darab=150|liszt 500, tej 230, tojás 60, vaj 100, cukor 180, élesztő 20, só 4
+900927|Piskótatekercs lekvárral|lekváros tekercs|620|1 szelet=50|tojás 260, cukor 110, liszt 110, baracklekvár 200
+900928|Kakaós csiga||950|1 darab=80|liszt 500, tej 230, margarin 150, cukor 130, kakaópor 30, tojás 40, élesztő 20, só 4
+900929|Gesztenyepüré tejszínhabbal|gesztenyepüré|320|1 adag=160|gesztenyepüré 220, tejszín 90, porcukor 10
+900930|Lekváros bukta|bukta|1000|1 darab=70|liszt 500, tej 250, vaj 80, cukor 50, tojássárgája 40, szilvalekvár 250, élesztő 20, só 4
+900931|Vargabéles||1500|1 szelet=200|réteslap 150, tészta 200, túró 500, tejföl 200, tojás 240, cukor 150, mazsola 60, vaj 60, víz 220
+900932|Meggyes pite|kevert meggyes sütemény, meggyes lepény|1200|1 szelet=90|liszt 300, cukor 200, tojás 160, olaj 120, tej 150, meggy 400
+900933|Kókuszgolyó|kekszgolyó|700|1 darab=20|háztartási keksz 350, vaj 120, porcukor 110, kakaópor 25, kókuszreszelék 40, tej 80
+900934|Mézes krémes|mézeskrémes, mézes zserbó|1300|1 szelet=60|liszt 450, cukor 180, méz 80, vaj 230, tojás 50, tej 500, búzadara 50, baracklekvár 80
+900935|Banánkenyér||850|1 szelet=70|banán 350, liszt 220, tojás 110, cukor 90, vaj 90, dió 60
